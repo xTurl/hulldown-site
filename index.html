@@ -443,18 +443,20 @@ const i18n = {
     f1badge:  'AI-POWERED · EXCLUSIVE',
     f1title:  'AI Battle Tips',
     f1desc:   'Personalized improvement tips generated from your actual replay data. Real mistakes, real patterns — not generic advice. Strengths, weaknesses, map tendencies, and exactly what to fix next.',
-    f1note:   'AI Tips uses <strong>Claude AI</strong> by Anthropic. Only aggregated match statistics are sent for analysis — your replay files never leave your computer.',
+    f1note:   'AI Tips uses <strong>Claude AI</strong> by Anthropic. Only aggregated match statistics are sent for analysis — your replay files never leave your computer. Requires a Claude AI API key — optional feature, the rest of the app works without it.',
     f2title:  'Player Statistics',
     f2desc:   'WN8, WNX, win rate, average damage, spotting and blocking tracked per tank and per session. Daily summaries with full history included.',
     f3title:  'Economy Tracker',
-    f3desc:   'Credits earned charted over time. Filter by 7, 14, 30 or 90-day windows and track per-battle earnings and repairs at a glance.',
+    f3desc:   'Track net credits, repair costs and per-battle earnings charted day-by-day. Filter by 7, 14, 30 or 90-day windows. Session breakdowns with win rate and average damage included.',
     f4title:  'Guides & Mechanics',
-    f4desc:   'Core WoT mechanics explained in plain language — and the app highlights which ones to focus on based on your own stats.',
+    f4desc:   '8 in-depth guides on ammo types, armor overmatch, spotting, hull-down play, sidescraping and more — the app highlights which ones to focus on based on your own weak points.',
     f5title:  'Event Tracker',
     f5desc:   'Active and upcoming in-game events listed automatically. Free reward events are specially highlighted so you never miss a drop.',
     f6badge:  'KEY ADVANTAGE',
     f6title:  'No Login Required',
     f6desc:   "Just point the app at your replays folder and you're done. No Wargaming account login, no browser, no ads. Everything runs locally on your machine.",
+    f7title:  'Tank Comparison',
+    f7desc:   'Compare any two of your tanks side-by-side across 12 metrics — battles, win rate, WN8, WNX, average damage, spotting, tracking assist, blocked damage and more.',
     scrAI:    'AI Tips',
     scrEcon:  'Economy Analytics',
     scrBattle:'Battle History',
@@ -501,18 +503,20 @@ const i18n = {
     f1badge:  'ZASILANE AI · EKSKLUZYWNE',
     f1title:  'Podpowiedzi AI',
     f1desc:   'Spersonalizowane wskazówki do poprawy gry generowane na podstawie Twoich prawdziwych powtórek. Prawdziwe błędy, prawdziwe wzorce — nie generyczne porady. Mocne strony, słabości, tendencje na mapach i dokładnie to, co warto poprawić.',
-    f1note:   'Podpowiedzi AI korzystają z <strong>Claude AI</strong> od Anthropic. Wysyłane są wyłącznie zagregowane statystyki — pliki powtórek nigdy nie opuszczają Twojego komputera.',
+    f1note:   'Podpowiedzi AI korzystają z <strong>Claude AI</strong> od Anthropic. Wysyłane są wyłącznie zagregowane statystyki — pliki powtórek nigdy nie opuszczają Twojego komputera. Wymaga klucza API Claude AI — funkcja opcjonalna, reszta aplikacji działa bez niego.',
     f2title:  'Statystyki gracza',
     f2desc:   'WN8, WNX, procent zwycięstw, średnie obrażenia, spotting i blokowanie — śledzone dla każdego czołgu i sesji. Dzienne podsumowania z pełną historią.',
     f3title:  'Tracker ekonomii',
-    f3desc:   'Zarobione kredyty przedstawione na wykresie w czasie. Filtruj według okresu 7, 14, 30 lub 90 dni i śledź zarobki i koszty napraw na jednym ekranie.',
+    f3desc:   'Śledź kredyty netto, koszty napraw i zarobki na bitwę na wykresie dzień po dniu. Filtruj według okresu 7, 14, 30 lub 90 dni. Dostępne też podsumowania sesji ze statystykami.',
     f4title:  'Poradniki i mechaniki',
-    f4desc:   'Kluczowe mechaniki WoT wyjaśnione prostym językiem — aplikacja podpowiada, które z nich warto poprawić na podstawie Twoich statystyk.',
+    f4desc:   '8 szczegółowych poradników o typach amunicji, overmatch, spottingu, pozycjonowaniu hull-down, sidescraping i nie tylko — aplikacja podpowiada, które z nich warto przeczytać na podstawie Twoich słabych stron.',
     f5title:  'Tracker eventów',
     f5desc:   'Aktywne i nadchodzące eventy w grze wyświetlane automatycznie. Eventy z darmowymi nagrodami są specjalnie wyróżnione — nie przegapisz żadnego.',
     f6badge:  'KLUCZOWA ZALETA',
     f6title:  'Bez logowania',
     f6desc:   'Wystarczy wskazać folder z powtórkami i gotowe. Bez logowania do konta Wargaming, bez przeglądarki, bez reklam. Wszystko działa lokalnie na Twoim komputerze.',
+    f7title:  'Porównanie czołgów',
+    f7desc:   'Porównaj dowolne dwa swoje czołgi obok siebie według 12 metryk — bitwy, procent zwycięstw, WN8, WNX, średnie obrażenia, spotting, assist torami, zablokowane obrażenia i więcej.',
     scrAI:    'Podpowiedzi AI',
     scrEcon:  'Analiza ekonomii',
     scrBattle:'Historia bitew',
@@ -588,6 +592,7 @@ function applyLang(lang) {
   setText('[data-i18n="f5title"]',        t.f5title); setText('[data-i18n="f5desc"]', t.f5desc);
   setText('[data-i18n="f6badge"]',        t.f6badge);
   setText('[data-i18n="f6title"]',        t.f6title); setText('[data-i18n="f6desc"]', t.f6desc);
+  setText('[data-i18n="f7title"]',        t.f7title); setText('[data-i18n="f7desc"]', t.f7desc);
   setText('[data-i18n="scrAI"]',          t.scrAI);
   setText('[data-i18n="scrEcon"]',        t.scrEcon);
   setText('[data-i18n="scrBattle"]',      t.scrBattle);
@@ -846,6 +851,11 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="feature-badge" data-i18n="f6badge">KEY ADVANTAGE</div>
         <div class="feature-title" data-i18n="f6title">No Login Required</div>
         <p class="feature-desc" data-i18n="f6desc">Just point the app at your replays folder and you're done.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚔️</div>
+        <div class="feature-title" data-i18n="f7title">Tank Comparison</div>
+        <p class="feature-desc" data-i18n="f7desc">Compare any two of your tanks side-by-side across 12 metrics.</p>
       </div>
     </div>
   </div>
