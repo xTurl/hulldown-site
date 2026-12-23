@@ -51,6 +51,8 @@ function showBattle(index) {
 byId('prev').onclick = () => showBattle(selectedBattle - 1);
 byId('next').onclick = () => showBattle(selectedBattle + 1);
 
+// Keep every gallery image on the same revision as the initial preview.
+const galleryVersion = new URL(byId('shot').src).search;
 let selectedView = 0;
 const dialog = byId('lightbox');
 const scrollArea = dialog.querySelector('.scroll');
@@ -74,7 +76,7 @@ function actualSize(enabled) {
 function showView(index) {
   selectedView = (index + views.length) % views.length;
   const [file, name, title, info] = views[selectedView];
-  const src = 'screenshots/' + file + '.png';
+  const src = 'screenshots/' + file + '.png' + galleryVersion;
   byId('viewTitle').textContent = local(title);
   byId('viewInfo').textContent = local(info);
   byId('shot').src = src;

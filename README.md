@@ -2,6 +2,12 @@
 
 Open `index.html` in a browser. The site uses static HTML, CSS and JavaScript with no build step. Text and gallery entries live in `js/i18n.js`. The two languages share the example battles in `js/sample.js`.
 
+## Publish to GitHub Pages
+
+Run `node scripts/version-assets.mjs` after changing styles, scripts, artwork or screenshots. Commit the updated HTML files with those changes. The script adds content-based versions to asset URLs so returning visitors get the matching styles and scripts. It does not change the app release number.
+
+Use `node scripts/version-assets.mjs --check` to check the URLs without writing files. When testing a redesign, also load the previous site first and visit the new page in the same browser profile with caching enabled.
+
 ## Refresh the screenshots
 
 Run `npm run package` in the Hulldown app repository to build the current Vue renderer. From this site's root, use Node 22+ with Playwright Core and a compatible Chromium browser. For example, on Linux with Chromium installed:
