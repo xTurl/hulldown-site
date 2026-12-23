@@ -1,60 +1,123 @@
-// ── Hamburger ──────────────────────────────────────────────
-const btn  = document.getElementById('hamburger');
-const menu = document.getElementById('mobileMenu');
-btn.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
-  btn.classList.toggle('open', open);
-  btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+const byId = id => document.getElementById(id);
+const menu = byId('navigation');
+const hamburger = byId('hamburger');
+
+function toggleMenu(open) {
+  menu.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+}
+hamburger.onclick = () => toggleMenu(!menu.classList.contains('open'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    toggleMenu(false);
+    hamburger.focus();
+  }
 });
-function closeMenu() {
-  menu.classList.remove('open');
-  btn.classList.remove('open');
-  btn.setAttribute('aria-label', 'Open menu');
+document.addEventListener('click', event => {
+  if (!hamburger.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!menu.contains(event.target) && !hamburger.contains(event.target)) toggleMenu(false);
+});
+matchMedia('(max-width: 900px)').addEventListener('change', () => toggleMenu(false));
+
+// The gallery capture script uses the same fictional session as this chart.
+const battles = globalThis.sampleSession;
+let selectedBattle = battles.length - 1;
+const bars = battles.map(([, , damage, won], i) => {
+  const button = document.createElement('button');
+  button.className = won ? 'win' : 'loss';
+  button.style.setProperty('--height', damage / 50 + '%');
+  button.textContent = String(i + 1).padStart(2, '0');
+  button.onclick = () => showBattle(i);
+  byId('plot').append(button);
+  return button;
+});
+
+function showBattle(index) {
+  selectedBattle = (index + battles.length) % battles.length;
+  const format = value => value.toLocaleString(currentLang === 'pl' ? 'pl-PL' : 'en-US');
+  const label = ([tank, map, damage, won]) => [tank, map, t(won ? 'win' : 'loss'), format(damage) + ' DMG'];
+  byId('avg').textContent = format(Math.round(battles.reduce((n, b) => n + b[2], 0) / battles.length));
+  byId('wr').textContent = format(Math.round(battles.filter(b => b[3]).length / battles.length * 1000) / 10) + '%';
+  bars.forEach((bar, i) => {
+    bar.setAttribute('aria-pressed', String(i === selectedBattle));
+    bar.setAttribute('aria-label', (i + 1) + '. ' + label(battles[i]).join(', '));
+  });
+  const [tank, map, result, damage] = label(battles[selectedBattle]);
+  byId('battle').innerHTML = `<span><b>${tank}</b> · ${map}</span><strong>${damage}</strong><span class="${bars[selectedBattle].className}">${result}</span>`;
 }
 
-// ── Lang dropdown toggle ───────────────────────────────────
-const langDropdown = document.getElementById('langDropdown');
-const langBtn      = document.getElementById('langBtn');
-langBtn.addEventListener('click', e => {
-  e.stopPropagation();
-  langDropdown.classList.toggle('open');
+byId('prev').onclick = () => showBattle(selectedBattle - 1);
+byId('next').onclick = () => showBattle(selectedBattle + 1);
+
+let selectedView = 0;
+const dialog = byId('lightbox');
+const scrollArea = dialog.querySelector('.scroll');
+const zoom = new Image(1360, 880);
+zoom.id = 'zoom';
+const tabs = views.map((view, i) => {
+  const tab = document.createElement('button');
+  tab.dataset.number = String(i + 1).padStart(2, '0');
+  tab.innerHTML = '<span></span><svg aria-hidden="true"><use href="#arrow"/></svg>';
+  tab.onclick = () => showView(i);
+  byId('views').append(tab);
+  return tab;
 });
 
-// ── Close dropdown & menu on outside click ─────────────────
-document.addEventListener('click', e => {
-  if (!langDropdown.contains(e.target)) langDropdown.classList.remove('open');
-  if (!btn.contains(e.target) && !menu.contains(e.target)) closeMenu();
-});
+function actualSize(enabled) {
+  byId('size').setAttribute('aria-pressed', String(enabled));
+  scrollArea.classList.toggle('actual', enabled);
+  scrollArea.scrollTo(0, 0);
+}
 
-// ── Hero screenshot ────────────────────────────────────────
-(function () {
-  var img = document.getElementById('heroScreenshot');
-  if (img) img.src = 'screenshots/dashboard.png';
-})();
-
-// ── Lightbox ───────────────────────────────────────────────
-(function () {
-  var lb      = document.getElementById('lightbox');
-  var lbImg   = document.getElementById('lightbox-img');
-  var lbClose = document.getElementById('lightbox-close');
-
-  function open(src, alt) {
-    lbImg.src = src;
-    lbImg.alt = alt || '';
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function close() {
-    lb.classList.remove('open');
-    document.body.style.overflow = '';
-    lbImg.src = '';
-  }
-
-  document.querySelectorAll('.screen-img, #heroScreenshot').forEach(function (img) {
-    img.addEventListener('click', function () { open(img.src, img.alt); });
+function showView(index) {
+  selectedView = (index + views.length) % views.length;
+  const [file, name, title, info] = views[selectedView];
+  const src = 'screenshots/' + file + '.png';
+  byId('viewTitle').textContent = local(title);
+  byId('viewInfo').textContent = local(info);
+  byId('shot').src = src;
+  byId('shot').alt = 'Hulldown · ' + local(name);
+  tabs.forEach((tab, i) => {
+    tab.querySelector('span').textContent = local(views[i][1]);
+    tab.setAttribute('aria-pressed', String(i === selectedView));
   });
+  if (dialog.open) {
+    zoom.src = src;
+    zoom.alt = byId('shot').alt;
+    byId('modalName').textContent = local(name);
+    actualSize(false);
+  }
+}
 
-  lbClose.addEventListener('click', close);
-  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-})();
+byId('preview').onclick = () => {
+  scrollArea.append(zoom);
+  dialog.showModal();
+  showView(selectedView);
+};
+byId('size').onclick = () => actualSize(!scrollArea.classList.contains('actual'));
+zoom.onclick = byId('size').onclick;
+byId('close').onclick = () => dialog.close();
+byId('previousView').onclick = () => showView(selectedView - 1);
+byId('nextView').onclick = () => showView(selectedView + 1);
+dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+dialog.onkeydown = event => {
+  if (scrollArea.classList.contains('actual')) return;
+  if (event.key === 'ArrowLeft') showView(selectedView - 1);
+  if (event.key === 'ArrowRight') showView(selectedView + 1);
+};
+
+document.querySelectorAll('a[href="#screenshots"]').forEach(link => {
+  link.onclick = () => showView(0);
+});
+function switchLang(lang, remember = false) {
+  setLanguage(lang, remember);
+  renderRelease();
+  showBattle(selectedBattle);
+  showView(selectedView);
+}
+document.querySelectorAll('[data-lang]').forEach(button => {
+  button.onclick = () => switchLang(button.dataset.lang, true);
+});
+switchLang(currentLang);

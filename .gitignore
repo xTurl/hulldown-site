@@ -11,3 +11,7 @@ Thumbs.db
 
 # Claude Code
 CLAUDE.md
+
+# Local screenshot tooling
+node_modules/
+.agents/

@@ -1,236 +1,161 @@
-const i18n = {
-  en: {
-    pageTitle:        'Hulldown — Advanced Stats Tracker for World of Tanks',
-    navFeatures:      'Features',
-    navScreenshots:   'Screenshots',
-    navDownload:      'Download',
-    navGuide:         'Guide',
-    navDl:            '⬇ Download',
-    heroTag:          'Desktop App · Windows · Free',
-    heroH1a:          'Know Your',
-    heroH1b:          'Battlefield.',
-    heroSub:          'Advanced stats tracker for World of Tanks. AI-powered replay analysis, economy analytics, tank comparison, session tracking and event alerts — all in a native Windows app.',
-    heroCta:          '⬇ Download for Windows',
-    heroGhost:        'Explore Features →',
-    connOffline:      'Works offline',
-    connOnline:       'Needs internet',
-    connStat:         'Player & tank statistics',
-    connAI:           'AI Battle Tips',
-    connBattle:       'Battle history & replays',
-    connEvents:       'Live event data',
-    connEcon:         'Economy tracker',
-    connGuides:       'Guides & mechanics',
-    s1num: '01 /', s1title: 'Features',
-    s2num: '02 /', s2title: 'Screenshots',
-    s3num: '03 /', s3title: 'Download',
-    s4num: '04 /', s4title: 'Getting Started',
-    f1badge:  'AI-POWERED · EXCLUSIVE',
-    f1title:  'AI Battle Tips',
-    f1desc:   'Personalized improvement tips generated from your actual replay data. Real mistakes, real patterns — not generic advice. Strengths, weaknesses, map tendencies, and exactly what to fix next.',
-    f1note:   'AI Tips uses <strong>Claude AI</strong> by Anthropic. Only aggregated match statistics are sent for analysis — your replay files never leave your computer. Requires a Claude AI API key — optional feature, the rest of the app works without it.',
-    f2title:  'Player Statistics',
-    f2desc:   'WN8, WNX, win rate, average damage, spotting and blocking tracked per tank and per session. Daily summaries with full history included.',
-    f3title:  'Economy Tracker',
-    f3desc:   'Track net credits, repair costs and per-battle earnings on an interactive chart — daily bars plus a cumulative earnings line. Filter by 7, 14, 30 or 90 days. Net credits shown per battle in your replay history.',
-    f4title:  'Guides & Mechanics',
-    f4desc:   '8 in-depth guides on ammo types, armor overmatch, spotting, hull-down play, sidescraping and more — the app highlights which ones to focus on based on your own weak points.',
-    f5title:  'Event Tracker',
-    f5desc:   'Active and upcoming in-game events listed automatically. Free reward events are specially highlighted so you never miss a drop.',
-    f6badge:  'KEY ADVANTAGE',
-    f6title:  'No Login Required',
-    f6desc:   "Just point the app at your replays folder and you're done. No Wargaming account login, no browser, no ads. Everything runs locally on your machine.",
-    f7title:  'Tank Comparison',
-    f7desc:   'Compare any two of your tanks side-by-side across 12 metrics — battles, win rate, WN8, WNX, average damage, spotting, tracking assist, blocked damage and more.',
-    scrDash:    'Dashboard',
-    scrEcon:    'Economy Analytics',
-    scrAI:      'AI Tips',
-    scrCompare: 'Compare Tanks',
-    scrTanks:   'Tank Analytics',
-    scrNews:    'News & Events',
-    dlTitle:  'Hulldown for Windows',
-    dlReq1: 'Windows 10 / 11', dlReq2: '64-bit', dlReq3: 'Free',
-    dlBtn:    '⬇ Download .exe',
-    g1title:  'Download & Install',
-    g1desc:   'Download the <code>.exe</code> installer and run it. The setup wizard completes in under a minute — no additional software required.',
-    g2title:  'Set Your Replays Folder',
-    g2desc:   "On first launch, point the app to your WoT replays directory. By default it's at <code>C:\\Games\\World_of_Tanks\\replays</code>. No account login needed.",
-    g3title:  'Explore Your Stats',
-    g3desc:   'Hulldown reads your replay files and populates stats, battle history and economy data automatically. Browse by tank, session or time period.',
-    g4title:  'Get AI Tips',
-    g4desc:   'Open any tank\'s detail view and go to the <code>AI Tips</code> tab. Claude AI analyzes your match statistics and delivers personalized, actionable tips based on your actual playstyle.',
-    guideNote:'<strong>One-time setup only.</strong> Make sure <em>Enable replays</em> is turned on in your World of Tanks game settings — Hulldown needs replay files to work. After that, everything is automatic.',
-    navDiscord:   'Discord',
-    discordTag:   'COMMUNITY',
-    discordH2:    'Join the Community',
-    discordSub:   'Report bugs, suggest features, share your stats and chat with other players.',
-    discordBtn:   'Join Discord →',
-    footerCopy:'© 2026 Hulldown · Not affiliated with Wargaming.net',
-  },
-  pl: {
-    pageTitle:        'Hulldown — Zaawansowany tracker statystyk World of Tanks',
-    navFeatures:      'Funkcje',
-    navScreenshots:   'Zrzuty ekranu',
-    navDownload:      'Pobierz',
-    navGuide:         'Poradnik',
-    navDl:            '⬇ Pobierz',
-    heroTag:          'Aplikacja na Windows · Darmowa',
-    heroH1a:          'Poznaj swoje',
-    heroH1b:          'Pole bitwy.',
-    heroSub:          'Zaawansowany tracker statystyk World of Tanks. Analiza powtórek przez AI, analityka ekonomii, porównywanie czołgów, śledzenie sesji i powiadomienia o eventach — wszystko w natywnej aplikacji na Windows.',
-    heroCta:          '⬇ Pobierz na Windows',
-    heroGhost:        'Poznaj funkcje →',
-    connOffline:      'Działa offline',
-    connOnline:       'Wymaga internetu',
-    connStat:         'Statystyki gracza i czołgów',
-    connAI:           'Podpowiedzi AI',
-    connBattle:       'Historia bitew i powtórki',
-    connEvents:       'Aktualne dane eventów',
-    connEcon:         'Tracker ekonomii',
-    connGuides:       'Poradniki i mechaniki',
-    s1num: '01 /', s1title: 'Funkcje',
-    s2num: '02 /', s2title: 'Zrzuty ekranu',
-    s3num: '03 /', s3title: 'Pobierz',
-    s4num: '04 /', s4title: 'Pierwsze kroki',
-    f1badge:  'ZASILANE AI · EKSKLUZYWNE',
-    f1title:  'Podpowiedzi AI',
-    f1desc:   'Spersonalizowane wskazówki do poprawy gry generowane na podstawie Twoich prawdziwych powtórek. Prawdziwe błędy, prawdziwe wzorce — nie generyczne porady. Mocne strony, słabości, tendencje na mapach i dokładnie to, co warto poprawić.',
-    f1note:   'Podpowiedzi AI korzystają z <strong>Claude AI</strong> od Anthropic. Wysyłane są wyłącznie zagregowane statystyki — pliki powtórek nigdy nie opuszczają Twojego komputera. Wymaga klucza API Claude AI — funkcja opcjonalna, reszta aplikacji działa bez niego.',
-    f2title:  'Statystyki gracza',
-    f2desc:   'WN8, WNX, procent zwycięstw, średnie obrażenia, spotting i blokowanie — śledzone dla każdego czołgu i sesji. Dzienne podsumowania z pełną historią.',
-    f3title:  'Tracker ekonomii',
-    f3desc:   'Śledź kredyty netto, koszty napraw i zarobki na bitwę na interaktywnym wykresie — dzienne słupki oraz linia skumulowanych zarobków. Filtruj według 7, 14, 30 lub 90 dni. Zarobki netto widoczne przy każdej bitwie w historii powtórek.',
-    f4title:  'Poradniki i mechaniki',
-    f4desc:   '8 szczegółowych poradników o typach amunicji, overmatch, spottingu, pozycjonowaniu hull-down, sidescraping i nie tylko — aplikacja podpowiada, które z nich warto przeczytać na podstawie Twoich słabych stron.',
-    f5title:  'Tracker eventów',
-    f5desc:   'Aktywne i nadchodzące eventy w grze wyświetlane automatycznie. Eventy z darmowymi nagrodami są specjalnie wyróżnione — nie przegapisz żadnego.',
-    f6badge:  'KLUCZOWA ZALETA',
-    f6title:  'Bez logowania',
-    f6desc:   'Wystarczy wskazać folder z powtórkami i gotowe. Bez logowania do konta Wargaming, bez przeglądarki, bez reklam. Wszystko działa lokalnie na Twoim komputerze.',
-    f7title:  'Porównanie czołgów',
-    f7desc:   'Porównaj dowolne dwa swoje czołgi obok siebie według 12 metryk — bitwy, procent zwycięstw, WN8, WNX, średnie obrażenia, spotting, assist torami, zablokowane obrażenia i więcej.',
-    scrDash:    'Dashboard',
-    scrEcon:    'Analiza ekonomii',
-    scrAI:      'Podpowiedzi AI',
-    scrCompare: 'Porównaj czołgi',
-    scrTanks:   'Analiza czołgów',
-    scrNews:    'Newsy i eventy',
-    dlTitle:  'Hulldown na Windows',
-    dlReq1: 'Windows 10 / 11', dlReq2: '64-bit', dlReq3: 'Darmowy',
-    dlBtn:    '⬇ Pobierz .exe',
-    g1title:  'Pobierz i zainstaluj',
-    g1desc:   'Pobierz instalator <code>.exe</code> i uruchom go. Kreator instalacji kończy się w mniej niż minutę — nie wymaga dodatkowego oprogramowania.',
-    g2title:  'Ustaw folder z powtórkami',
-    g2desc:   'Przy pierwszym uruchomieniu wskaż aplikacji folder z powtórkami World of Tanks. Domyślnie znajduje się w <code>C:\\Games\\World_of_Tanks\\replays</code>. Nie potrzeba żadnego logowania.',
-    g3title:  'Przeglądaj statystyki',
-    g3desc:   'Hulldown odczytuje Twoje pliki powtórek i automatycznie wypełnia statystyki, historię bitew i dane ekonomiczne. Przeglądaj według czołgu, sesji lub okresu.',
-    g4title:  'Skorzystaj z podpowiedzi AI',
-    g4desc:   'Otwórz widok szczegółów dowolnego czołgu i przejdź do zakładki <code>Podpowiedzi AI</code>. Claude AI analizuje Twoje statystyki i dostarcza spersonalizowane, konkretne wskazówki.',
-    guideNote:'<strong>Jednorazowa konfiguracja.</strong> Upewnij się, że opcja <em>Włącz powtórki</em> jest aktywna w ustawieniach gry World of Tanks — Hulldown potrzebuje plików powtórek do działania. Później wszystko odbywa się automatycznie.',
-    navDiscord:   'Discord',
-    discordTag:   'SPOŁECZNOŚĆ',
-    discordH2:    'Dołącz do społeczności',
-    discordSub:   'Zgłaszaj błędy, proponuj funkcje, chwal się statystykami i rozmawiaj z innymi graczami.',
-    discordBtn:   'Dołącz do Discorda →',
-    footerCopy:'© 2026 Hulldown · Nie jest powiązany z Wargaming.net',
-  }
+const text = {
+  title: ['Hulldown — Session stats for World of Tanks', 'Hulldown — Statystyki sesji w World of Tanks'],
+  description: ["Review WN8, damage and net credits after your World of Tanks session. Hulldown reads replays on your PC. Free for Windows.", "Sprawdź WN8, obrażenia i bilans kredytów po sesji w World of Tanks. Hulldown czyta powtórki na Twoim komputerze. Za darmo na Windows."],
+  privacyDescription: ["How Hulldown handles your replays, player stats and optional online AI requests. Find out what stays on your PC and how to contact the developer.", "Jak Hulldown korzysta z powtórek, statystyk gracza i opcjonalnego AI. Sprawdź, co zostaje na Twoim komputerze i jak skontaktować się z autorem."],
+  language: ["The app is in English.", "Interfejs aplikacji jest po angielsku."],
+  latest: ["Latest release on GitHub", "Najnowsze wydanie na GitHubie"],
+  version: ["Version", "Wersja"],
+  findInstaller: ["View Windows releases", "Zobacz wydania na Windows"],
+  legacyRelease: ["In this release, AI requires a personal Claude API key. With a saved key, opening Coach can start an online analysis. The screenshots show an upcoming version.", "W tym wydaniu AI wymaga własnego klucza API Claude. Jeśli go zapiszesz, otwarcie zakładki Coach może uruchomić analizę online. Zrzuty pokazują nowszą wersję aplikacji."],
+  navSession: ['Session', 'Sesja'],
+  navScreenshots: ['Inside the app', 'Aplikacja'],
+  navGuide: ['Setup', 'Instalacja'],
+  download: ['Download', 'Pobierz'],
+  product: ['World of Tanks session tracker', 'Statystyki sesji w World of Tanks'],
+  question: ['How did', 'Jak Ci dziś'],
+  today: ['you do?', 'poszło?'],
+  lead: ['Check your WN8, damage and net credits before the next battle. Hulldown reads the replays on your PC.', 'Sprawdź WN8, obrażenia i bilans kredytów przed kolejną bitwą. Hulldown odczytuje powtórki z Twojego komputera.'],
+  heroCta: ['Download for Windows', 'Pobierz na Windows'],
+  tour: ['See the app', 'Zobacz aplikację'],
+  requirements: ['Free · No login or mods required', 'Za darmo · Bez logowania i instalowania modów'],
+  sample: ['Sample session', 'Przykładowa sesja'],
+  count: ['12 battles', '12 bitew'],
+  wr: ['Win rate', 'Wygrane'],
+  avg: ['Avg. damage', 'Śr. obrażenia'],
+  damage: ['Damage per battle', 'Obrażenia na bitwę'],
+  win: ['Win', 'Wygrana'],
+  loss: ['Loss', 'Porażka'],
+  prev: ['Previous battle', 'Poprzednia bitwa'],
+  next: ['Next battle', 'Następna bitwa'],
+  plot: ['Select a battle', 'Wybierz bitwę'],
+  toReport: ['View this session in Hulldown', 'Zobacz tę sesję w Hulldown'],
+  gallery: ['Back in the garage', 'Po powrocie do garażu'],
+  demo: ["App preview · Sample data", "Podgląd aplikacji · Dane przykładowe"],
+  open: ['Enlarge screenshot', 'Powiększ zrzut ekranu'],
+  size: ['Actual pixels', 'Rozmiar oryginalny'],
+  previousView: ['Previous screen', 'Poprzedni ekran'],
+  nextView: ['Next screen', 'Następny ekran'],
+  close: ['Close', 'Zamknij'],
+  installer: ['Hulldown for Windows', 'Hulldown na Windows'],
+  free: ['Free', 'Za darmo'],
+  dlBtn: ['Download installer (.exe)', 'Pobierz instalator (.exe)'],
+  release: ["The installer may differ from the screenshots. Older versions may require a personal Claude API key for AI.", "Wydanie z instalatora może różnić się od zrzutów. W starszych wersjach AI może wymagać własnego klucza API Claude."],
+  getStarted: ["First launch", "Pierwsze uruchomienie"],
+  step1: ["Install Hulldown on the PC you use to play.", "Zainstaluj Hulldown na komputerze, na którym grasz."],
+  step2: ["In WoT settings, enable recording for all battles.", "W ustawieniach WoT włącz zapisywanie wszystkich bitew."],
+  step3: ["No replays yet? Play one battle and stay until it ends.", "Nie masz jeszcze powtórek? Rozegraj jedną bitwę do końca."],
+  step4: ["In Hulldown, select the replays folder in your game directory and confirm your nickname. You can skip the Claude API key.", "W Hulldown wskaż folder replays w katalogu gry i potwierdź swój nick. Do statystyk nie potrzebujesz klucza API Claude."],
+  caveat: ['If you leave a battle early, some results may be missing.', 'Jeśli wyjdziesz z bitwy przed końcem, części wyników może zabraknąć.'],
+  invite: ['Join us on Discord', 'Wpadnij na Discord'],
+  community: ['Share a session, suggest a feature or report a bug.', 'Pokaż swoją sesję, zaproponuj funkcję lub zgłoś błąd.'],
+  openDiscord: ['Open Discord', 'Otwórz Discord'],
+  navCode: ["Open source & privacy","Open source i prywatność"],
+  privacy: ["Privacy policy","Polityka prywatności"],
+  adviceTitle: ["Your replays","Twoje powtórki"],
+  adviceEnd: ["stay on your PC.","zostają u Ciebie."],
+  localFiles: ["Hulldown reads battle files on your PC and keeps your history in a local database. No Hulldown account required.","Hulldown odczytuje pliki bitew na Twoim komputerze i zapisuje historię w lokalnej bazie. Nie potrzebujesz konta Hulldown."],
+  online: ["The app gets player and tank stats from Wargaming. The optional AI coach uses selected statistics to offer advice online.", "Aplikacja pobiera statystyki gracza i czołgów z Wargaming. Opcjonalny trener AI korzysta z wybranych statystyk, żeby przygotować wskazówki online."],
+  openSource: ["Read the code, build the app or contribute a change. Hulldown is released under the MIT license.","Możesz zajrzeć do kodu, zbudować aplikację albo zaproponować poprawkę. Hulldown udostępniam na licencji MIT."],
+  github: ["View source on GitHub","Kod źródłowy na GitHubie"],
+  releases: ["All releases","Wszystkie wydania"],
+  issues: ["Report a bug","Zgłoś błąd"],
+  faqTitle: ["Before you install","Zanim zainstalujesz"],
+  author: ["About the author","O autorze"],
+  authorTitle: ["From the developer", "Od autora"],
+  authorStory: ["I started building Hulldown for myself. After a session, I wanted to see which mistakes I kept making and what I could do differently in the next battle.", "Zacząłem pisać Hulldown dla siebie. Po każdej sesji chciałem wiedzieć, jakie błędy powtarzam i co mogę zrobić inaczej w następnej bitwie."],
+  independent: ["An independent project with no affiliation to Wargaming.", "Niezależny projekt bez powiązań z Wargaming."],
+  gameData: ["World of Tanks game data", "Dane z gry World of Tanks"],
+  source: ["Provided by Wargaming through its public API.", "Wargaming udostępnia je przez publiczne API."],
+  support: ["Wargaming Support","Wsparcie Wargaming"],
+  license: ["MIT license","Licencja MIT"],
+  privacyTitle: ["Privacy policy — Hulldown","Polityka prywatności — Hulldown"],
+  returnHome: ["Back to Hulldown","Wróć do Hulldown"],
+  toc: ["On this page","Na tej stronie"],
+  controller: ["Controller and contact","Administrator i kontakt"],
+  web: ["Website","Strona internetowa"],
+  app: ["Desktop app","Aplikacja komputerowa"],
+  providers: ["Online AI","Analiza AI online"],
+  retention: ["Storage and deletion","Przechowywanie i usuwanie"],
+  transfers: ["Service providers","Dostawcy usług"],
+  rights: ["Your rights","Twoje prawa"],
+  q0: ["Is Hulldown free?","Czy Hulldown jest darmowy?"],
+  a0: ["Yes. You can track sessions without a subscription. If you choose to use a personal Claude API key, Anthropic may charge you for requests.","Tak. Śledzenie sesji nie wymaga subskrypcji. Jeśli użyjesz własnego klucza API Claude, Anthropic może naliczyć opłatę za zapytania."],
+  q1: ["Do I need a game mod?","Czy potrzebuję moda?"],
+  a1: ["No. Enable recording for all battles in World of Tanks, then point Hulldown to the replays folder. No Wargaming password is required.","Wystarczy włączyć zapisywanie wszystkich bitew w World of Tanks i wskazać folder replays. Hulldown nie pyta o hasło do konta Wargaming."],
+  q2: ["Does it modify the game client?","Czy aplikacja zmienia pliki gry?"],
+  a2: ["Hulldown runs as a separate desktop app. It reads files the game saves and writes its own database outside the game folder.","Hulldown działa jako osobna aplikacja. Odczytuje pliki zapisane przez grę i tworzy własną bazę danych poza jej katalogiem."],
+  q4: ["Do you upload my replays?","Czy wysyłacie moje powtórki?"],
+  a4: ["Replay files stay on your computer. The app contacts Wargaming for player and vehicle data. Online AI uses selected statistics, including map and vehicle names.","Pliki powtórek zostają na Twoim komputerze. Aplikacja pobiera dane konta i pojazdów z Wargaming. Do analizy AI trafiają wybrane statystyki, w tym nazwy map i pojazdów."],
+  q5: ["Can I use Hulldown without AI?","Czy mogę korzystać z Hulldown bez AI?"],
+  a5Start: ["Yes. You can track your sessions without AI. If your version has the setting ", "Tak. Statystyki działają bez AI. Jeśli w Twojej wersji jest opcja "],
+  a5End: [", it’s off by default. In older versions, opening Coach can start an analysis if you’ve saved a Claude key.", ", jest ona domyślnie wyłączona. W starszych wersjach po zapisaniu klucza Claude samo otwarcie zakładki Coach może uruchomić analizę."],
+  q7: ["Where do WN8 values come from?","Skąd pochodzą wartości WN8?"],
+  a7: ["Hulldown compares your results with expected values for each vehicle from XVM. A tank without reference values can count towards session totals while being excluded from WN8.","Hulldown porównuje wyniki z wartościami oczekiwanymi dla danego pojazdu z XVM. Czołg bez tych wartości może trafić do podsumowania sesji i jednocześnie zostać pominięty przy obliczaniu WN8."],
+  top: ['Back to top', 'Wróć na górę'],
 };
 
-let currentLang = 'en';
+// Each entry pairs a real screen with the player question it addresses.
+const views = [
+  ['dashboard', ['Dashboard', 'Pulpit'],
+    ['Back in the garage too soon?', 'Za szybko wracasz do garażu?'],
+    ['You won 8 of 12 battles but survived only 4. Pick one replay and watch the 30 seconds before your tank was destroyed. Where could you have pulled back?', 'Z 12 bitew wygrywasz 8, ale przeżywasz tylko 4. Wybierz jedną powtórkę i obejrzyj ostatnie 30 sekund przed utratą czołgu. Gdzie można było się wycofać?']],
+  ['sessions', ['Sessions', 'Sesje'],
+    ['Did you beat yesterday’s average?', 'Lepiej niż wczoraj?'],
+    ['Compare damage, win rate and WN8 across sessions, even when you played a different number of battles.', 'Porównaj średnie obrażenia, odsetek zwycięstw i WN8 z poprzednich sesji, nawet jeśli w każdej rozegrałeś inną liczbę bitew.']],
+  ['compare', ['Compare', 'Porównanie'],
+    ['Leopard 1 or E 50 M?', 'Leopard 1 czy E 50 M?'],
+    ['Pick two tanks and compare your results side by side, from spotting assistance to damage blocked.', 'Wybierz dwa czołgi i porównaj swoje wyniki, od asysty za wykrycie po obrażenia zablokowane pancerzem.']],
+  ['tanks_stats', ['Tanks', 'Czołgi'],
+    ['Which tank brings out your best?', 'Którym czołgiem grasz najlepiej?'],
+    ['Filter your garage by tier and class, then sort by WN8 or win rate. Check the battle count before picking a favourite.', 'Wybierz poziom i klasę pojazdu, a potem posortuj czołgi według WN8 lub wygranych. Zerknij też na liczbę bitew.']],
+  ['economy', ['Economy', 'Ekonomia'],
+    ['What did you keep after repairs?', 'Ile zostało po naprawach?'],
+    ['See your net earnings by day alongside the running total. Spot the evenings when you spent more than you earned.', 'Sprawdź, ile kredytów zarabiasz na czysto każdego dnia. Na wykresie widać też, kiedy wydatki przewyższyły zarobki.']],
+  ['tanks_credits', ['Credits', 'Kredyty'],
+    ['Which tank pays the bills?', 'Który czołg na siebie zarabia?'],
+    ['Sort recent results by net credits and check how many battles each tank took to earn them.', 'Posortuj ostatnie wyniki według bilansu kredytów. Sprawdź, ilu bitew potrzebował każdy czołg, żeby tyle zarobić.']],
+  ['ai-tips', ['AI coach', 'Trener AI'],
+    ['What should you work on next?', 'Co warto przećwiczyć?'],
+    ['Ask for one thing to practise based on your recent battles. Optional AI analysis runs online and may need your own Claude API key.', 'Na podstawie ostatnich bitew trener wybierze jedną rzecz do poprawy. Opcjonalna analiza AI działa online i może wymagać własnego klucza API Claude.']],
+  ['guides', ['Guides', 'Poradniki'],
+    ['How do you keep your hull hidden?', 'Jak schować kadłub za grzbietem?'],
+    ['Check the hull-down guide, refresh your spotting knowledge or read up on ammunition types.', 'Zobacz, jak wykorzystać ukształtowanie terenu, przypomnij sobie zasady wykrywania i sprawdź różnice między typami amunicji.']],
+  ['news', ['News', 'Aktualności'],
+    ['What’s on in World of Tanks?', 'Co słychać w World of Tanks?'],
+    ['Filter game news to find events and missions with rewards. This preview uses fictional headlines.', 'Przefiltruj wiadomości z gry i znajdź wydarzenia oraz misje z nagrodami. Nagłówki widoczne na zrzucie są fikcyjne.']],
+];
 
-function detectLang() {
+let currentLang = navigator.language.startsWith('pl') ? 'pl' : 'en';
+try {
   const saved = localStorage.getItem('hd-lang');
-  if (saved) return saved;
-  const browser = (navigator.language || 'en').toLowerCase();
-  return browser.startsWith('pl') ? 'pl' : 'en';
-}
+  if (['en', 'pl'].includes(saved)) currentLang = saved;
+} catch { /* Storage is optional. */ }
 
-function applyLang(lang) {
+// file:// pages can have separate storage. Preserve the chosen language on links too.
+const requestedLang = new URLSearchParams(location.search).get('lang');
+if (['en', 'pl'].includes(requestedLang)) currentLang = requestedLang;
+
+function local(pair) { return pair[currentLang === 'pl' ? 1 : 0]; }
+function t(key) { return local(text[key]); }
+
+function setLanguage(lang, remember = false) {
   currentLang = lang;
-  localStorage.setItem('hd-lang', lang);
-  const t = i18n[lang];
-
+  if (remember) {
+    try { localStorage.setItem('hd-lang', lang); } catch { /* Private window */ }
+    if (requestedLang) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      try { history.replaceState(null, '', url); } catch { /* Restricted file URL */ }
+    }
+  }
+  document.querySelectorAll('[data-page]').forEach(a => { a.href = a.dataset.page + '?lang=' + lang; });
   document.documentElement.lang = lang;
-  document.title = t.pageTitle;
-
-  const setText = (sel, val, html=false) => {
-    document.querySelectorAll(sel).forEach(el => html ? el.innerHTML = val : el.textContent = val);
-  };
-
-  setText('[data-i18n="navFeatures"]',    t.navFeatures);
-  setText('[data-i18n="navScreenshots"]', t.navScreenshots);
-  setText('[data-i18n="navDownload"]',    t.navDownload);
-  setText('[data-i18n="navGuide"]',       t.navGuide);
-  setText('[data-i18n="navDl"]',          t.navDl, true);
-  setText('[data-i18n="heroTag"]',        t.heroTag);
-  setText('[data-i18n="heroH1a"]',        t.heroH1a);
-  setText('[data-i18n="heroH1b"]',        t.heroH1b);
-  setText('[data-i18n="heroSub"]',        t.heroSub);
-  setText('[data-i18n="heroCta"]',        t.heroCta, true);
-  setText('[data-i18n="heroGhost"]',      t.heroGhost);
-  setText('[data-i18n="connOffline"]',    t.connOffline);
-  setText('[data-i18n="connOnline"]',     t.connOnline);
-  setText('[data-i18n="connStat"]',       t.connStat);
-  setText('[data-i18n="connAI"]',         t.connAI);
-  setText('[data-i18n="connBattle"]',     t.connBattle);
-  setText('[data-i18n="connEvents"]',     t.connEvents);
-  setText('[data-i18n="connEcon"]',       t.connEcon);
-  setText('[data-i18n="connGuides"]',     t.connGuides);
-  setText('[data-i18n="s1num"]',          t.s1num);  setText('[data-i18n="s1title"]', t.s1title);
-  setText('[data-i18n="s2num"]',          t.s2num);  setText('[data-i18n="s2title"]', t.s2title);
-  setText('[data-i18n="s3num"]',          t.s3num);  setText('[data-i18n="s3title"]', t.s3title);
-  setText('[data-i18n="s4num"]',          t.s4num);  setText('[data-i18n="s4title"]', t.s4title);
-  setText('[data-i18n="f1badge"]',        t.f1badge);
-  setText('[data-i18n="f1title"]',        t.f1title);
-  setText('[data-i18n="f1desc"]',         t.f1desc);
-  setText('[data-i18n="f1note"]',         t.f1note, true);
-  setText('[data-i18n="f2title"]',        t.f2title); setText('[data-i18n="f2desc"]', t.f2desc);
-  setText('[data-i18n="f3title"]',        t.f3title); setText('[data-i18n="f3desc"]', t.f3desc);
-  setText('[data-i18n="f4title"]',        t.f4title); setText('[data-i18n="f4desc"]', t.f4desc);
-  setText('[data-i18n="f5title"]',        t.f5title); setText('[data-i18n="f5desc"]', t.f5desc);
-  setText('[data-i18n="f6badge"]',        t.f6badge);
-  setText('[data-i18n="f6title"]',        t.f6title); setText('[data-i18n="f6desc"]', t.f6desc);
-  setText('[data-i18n="f7title"]',        t.f7title); setText('[data-i18n="f7desc"]', t.f7desc);
-  setText('[data-i18n="scrDash"]',        t.scrDash);
-  setText('[data-i18n="scrEcon"]',        t.scrEcon);
-  setText('[data-i18n="scrAI"]',          t.scrAI);
-  setText('[data-i18n="scrCompare"]',     t.scrCompare);
-  setText('[data-i18n="scrTanks"]',       t.scrTanks);
-  setText('[data-i18n="scrNews"]',        t.scrNews);
-  setText('[data-i18n="dlTitle"]',        t.dlTitle);
-  setText('[data-i18n="dlReq1"]',         t.dlReq1);
-  setText('[data-i18n="dlReq2"]',         t.dlReq2);
-  setText('[data-i18n="dlReq3"]',         t.dlReq3);
-  setText('[data-i18n="dlBtn"]',          t.dlBtn, true);
-  setText('[data-i18n="g1title"]',        t.g1title); setText('[data-i18n="g1desc"]', t.g1desc, true);
-  setText('[data-i18n="g2title"]',        t.g2title); setText('[data-i18n="g2desc"]', t.g2desc, true);
-  setText('[data-i18n="g3title"]',        t.g3title); setText('[data-i18n="g3desc"]', t.g3desc, true);
-  setText('[data-i18n="g4title"]',        t.g4title); setText('[data-i18n="g4desc"]', t.g4desc, true);
-  setText('[data-i18n="guideNote"]',      t.guideNote, true);
-  setText('[data-i18n="navDiscord"]',     t.navDiscord);
-  setText('[data-i18n="discordTag"]',     t.discordTag);
-  setText('[data-i18n="discordH2"]',      t.discordH2);
-  setText('[data-i18n="discordSub"]',     t.discordSub);
-  setText('[data-i18n="discordBtn"]',     t.discordBtn);
-  setText('[data-i18n="footerCopy"]',     t.footerCopy);
-
-  const flag  = lang === 'pl' ? '🇵🇱' : '🇬🇧';
-  const label = lang === 'pl' ? 'PL' : 'EN';
-  document.querySelectorAll('.lang-btn-flag').forEach(el => el.textContent = flag);
-  document.querySelectorAll('.lang-btn-label').forEach(el => el.textContent = label);
-  document.querySelectorAll('.lang-option').forEach(el => {
-    el.classList.toggle('active', el.dataset.lang === lang);
-  });
-  document.querySelectorAll('.mobile-lang-btn').forEach(el => {
-    el.classList.toggle('active', el.dataset.lang === lang);
-  });
+  document.title = t(document.body.dataset.title || 'title');
+  const description = t(document.body.dataset.description || 'description');
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('meta[property="og:title"]').content = document.title;
+  document.querySelector('meta[property="og:description"]').content = description;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.label)));
+  document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.lang === lang)));
 }
-
-function switchLang(lang) {
-  applyLang(lang);
-  document.querySelectorAll('.lang-dropdown').forEach(d => d.classList.remove('open'));
-  closeMenu();
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  applyLang(detectLang());
-});

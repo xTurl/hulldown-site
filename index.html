@@ -1,387 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JD3SWVG9D2"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JD3SWVG9D2');
-  </script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hulldown — Advanced Stats Tracker for World of Tanks</title>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Bebas+Neue&family=Barlow:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191e">
+  <title>Hulldown — Session stats for World of Tanks</title>
+  <meta name="description" content="Review WN8, damage and net credits after your World of Tanks session. Hulldown reads replays on your PC. Free for Windows.">
+  <link rel="canonical" href="https://hulldown.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hulldown.app/">
+  <meta property="og:title" content="Hulldown — Session stats for World of Tanks">
+  <meta property="og:description" content="Review WN8, damage and net credits after your World of Tanks session. Hulldown reads replays on your PC. Free for Windows.">
+  <meta property="og:image" content="https://hulldown.app/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hulldown · World of Tanks · WN8, WR, DMG">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo-icon.svg">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/i18n.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/sample.js"></script>
+  <script defer src="js/release.js"></script>
+  <script defer src="js/main.js"></script>
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="logo-wrap" href="#home">
-      <div class="logo-icon">
-        <img src="logo-icon.svg" width="48" height="32" alt="Hulldown logo">
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" d="M1 4.1 10 3v8H1zm10.4-1.3L23 1v10H11.4zM1 12.5h9v8.3l-9-1.3zm10.4 0H23V23l-11.6-2z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <a class="wordmark" href="#home"><img src="logo-icon.svg" width="48" height="32" alt="">Hulldown</a>
+      <button id="hamburger" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <nav id="navigation">
+        <a href="#session" data-i18n="navSession">Session</a>
+        <a href="#screenshots" data-i18n="navScreenshots">Inside the app</a>
+        <a href="#guide" data-i18n="navGuide">Setup</a>
+        <a href="#faq">FAQ</a>
+        <a href="#discord">Discord</a>
+        <a class="mobile-download" href="#download" data-i18n="download">Download</a>
+      </nav>
+      <div class="langs">
+        <button data-lang="en" lang="en" aria-label="English">EN</button>
+        <button data-lang="pl" lang="pl" aria-label="Polski">PL</button>
       </div>
-      <div class="logo-wordmark">
-        <div class="logo-name">HULLDOWN</div>
-        <div class="logo-sub">WoT Tracker</div>
-      </div>
-    </a>
+      <a class="outline" href="#download"><span data-i18n="download">Download</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
 
-    <div class="nav-right">
-      <div class="nav-links">
-        <a href="#features"    data-i18n="navFeatures">Features</a>
-        <a href="#screenshots" data-i18n="navScreenshots">Screenshots</a>
-        <a href="#download"    data-i18n="navDownload">Download</a>
-        <a href="#guide"       data-i18n="navGuide">Guide</a>
-        <a href="#discord"     data-i18n="navDiscord">Discord</a>
-      </div>
-
-      <div class="lang-dropdown" id="langDropdown">
-        <button class="lang-btn" id="langBtn" aria-label="Change language">
-          <span class="lang-flag lang-btn-flag">🇬🇧</span>
-          <span class="lang-btn-label">EN</span>
-          <span class="lang-caret"></span>
-        </button>
-        <div class="lang-menu">
-          <div class="lang-option active" data-lang="en" onclick="switchLang('en')">
-            <span class="flag">🇬🇧</span> English
+  <main>
+    <section id="home">
+      <div class="wrap intro">
+        <div class="copy">
+          <p class="kicker" data-i18n="product">World of Tanks session tracker</p>
+          <h1><span data-i18n="question">How did</span><em data-i18n="today">you do?</em></h1>
+          <p class="lead" data-i18n="lead">See your WN8, damage and credits before the next battle. Hulldown reads the replays on your PC.</p>
+          <div class="actions">
+            <a class="primary" href="#download"><svg aria-hidden="true"><use href="#windows"/></svg><span data-i18n="heroCta">Download for Windows</span></a>
+            <a class="tour" href="#screenshots"><span data-i18n="tour">See the app</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
-          <div class="lang-option" data-lang="pl" onclick="switchLang('pl')">
-            <span class="flag">🇵🇱</span> Polski
+          <p class="note" data-i18n="requirements">Free · No login or mods required</p>
+        </div>
+        <img class="ridge" width="1000" height="660" src="ridge.svg" fetchpriority="high" alt="">
+      </div>
+    </section>
+
+    <section class="wrap report" id="session">
+      <div class="summary">
+        <h2 class="eyebrow"><span data-i18n="sample">Sample session</span><span class="count" data-i18n="count">12 battles</span></h2>
+        <dl>
+          <div><dt>WN8</dt><dd id="wn8">2146</dd></div>
+          <div><dt data-i18n="wr">Win rate</dt><dd id="wr">66.7%</dd></div>
+          <div><dt data-i18n="avg">Avg. damage</dt><dd id="avg">2,550</dd></div>
+        </dl>
+        <a href="#screenshots" class="under"><span data-i18n="toReport">View this session in Hulldown</span><svg class="arrow-right" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="chart">
+        <div class="legend">
+          <h3 data-i18n="damage">Damage per battle</h3>
+          <span class="win" data-i18n="win">Win</span><span class="loss" data-i18n="loss">Loss</span>
+        </div>
+        <div id="plot" role="group" data-label="plot"></div>
+        <div class="readout">
+          <button id="prev" data-label="prev"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <div id="battle" aria-live="polite" aria-atomic="true"></div>
+          <button id="next" data-label="next"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap gallery" id="screenshots">
+      <div id="features">
+        <p class="kicker" data-i18n="navScreenshots">Inside the app</p>
+        <h2 data-i18n="gallery">Back in the garage</h2>
+      </div>
+      <div class="showcase">
+        <div class="choices" id="views" role="group" data-label="navScreenshots"></div>
+        <div class="viewer">
+          <div class="caption" aria-live="polite">
+            <h3 id="viewTitle"></h3>
+            <p id="viewInfo"></p>
+          </div>
+          <button class="preview" id="preview" data-label="open">
+            <img id="shot" width="1360" height="880" loading="lazy" src="screenshots/dashboard.png" alt="Hulldown Dashboard">
+            <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <p class="note" data-i18n="demo">App preview · Sample data</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="source" class="trust">
+      <div class="wrap trust-row">
+        <div>
+          <p class="kicker" data-i18n="navCode">Open source &amp; privacy</p>
+          <h2><span data-i18n="adviceTitle">Your replays</span> <em data-i18n="adviceEnd">stay on your PC.</em></h2>
+          <p data-i18n="localFiles">Hulldown reads battle files on your PC and keeps your history in a local database. No Hulldown account required.</p>
+          <p data-i18n="online">The app gets player and tank stats from Wargaming. The optional AI coach uses selected statistics to offer advice online.</p>
+          <a class="under" data-page="privacy/index.html" href="privacy/index.html" data-i18n="privacy">Privacy policy</a>
+        </div>
+        <div class="repository">
+          <div class="repo-name">
+            <svg viewBox="0 0 42 42" aria-hidden="true">
+              <g stroke="currentColor" fill="none" stroke-width="2.8">
+                <circle cx="10" cy="8" r="4"/><circle cx="10" cy="34" r="4"/><circle cx="32" cy="8" r="4"/>
+                <path d="M10 12v18m22-18c0 14-22 4-22 17"/>
+              </g>
+            </svg>
+            <span>xTurl<b> / </b>Hulldown</span>
+          </div>
+          <p data-i18n="openSource">Read the code, build the app or contribute a change. Hulldown is released under the MIT license.</p>
+          <a class="outline" href="https://github.com/xTurl/Hulldown"><span data-i18n="github">View source on GitHub</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <div class="repo-links">
+            <a href="https://github.com/xTurl/Hulldown-releases/releases"><span data-i18n="releases">All releases</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/xTurl/Hulldown/issues"><span data-i18n="issues">Report a bug</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
+    </section>
 
-      <a class="nav-dl" href="#download" data-i18n="navDl">⬇ Download</a>
-    </div>
-
-    <button class="hamburger" id="hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#features"    onclick="closeMenu()" data-i18n="navFeatures">Features</a>
-  <a href="#screenshots" onclick="closeMenu()" data-i18n="navScreenshots">Screenshots</a>
-  <a href="#download"    onclick="closeMenu()" data-i18n="navDownload">Download</a>
-  <a href="#guide"       onclick="closeMenu()" data-i18n="navGuide">Guide</a>
-  <a href="#discord"     onclick="closeMenu()" data-i18n="navDiscord">Discord</a>
-  <a class="mobile-dl" href="#download" onclick="closeMenu()" data-i18n="navDl">⬇ Download</a>
-  <div class="mobile-lang">
-    <button class="mobile-lang-btn active" data-lang="en" onclick="switchLang('en')">
-      <span class="flag">🇬🇧</span> EN
-    </button>
-    <button class="mobile-lang-btn" data-lang="pl" onclick="switchLang('pl')">
-      <span class="flag">🇵🇱</span> PL
-    </button>
-  </div>
-</div>
-
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="hero-content">
-      <div class="hero-logo">
-        <a class="logo-wrap large" href="#home">
-          <div class="logo-icon">
-            <img src="logo-icon.svg" width="96" height="64" alt="Hulldown logo">
-          </div>
-          <div class="logo-wordmark">
-            <div class="logo-name">HULLDOWN</div>
-            <div class="logo-sub">WoT Tracker</div>
-          </div>
-        </a>
-      </div>
-
-      <div class="hero-tag" data-i18n="heroTag">Desktop App · Windows · Free</div>
-      <h1><span data-i18n="heroH1a">Know Your</span><em data-i18n="heroH1b">Battlefield.</em></h1>
-      <p class="hero-sub" data-i18n="heroSub">Advanced stats tracker for World of Tanks. AI-powered replay analysis, economy tracking, built-in game guide and event alerts — all in a native Windows app.</p>
-
-      <div class="hero-cta">
-        <a class="btn-primary" href="#download" data-i18n="heroCta">⬇ Download for Windows</a>
-        <a class="btn-ghost"   href="#features" data-i18n="heroGhost">Explore Features →</a>
-      </div>
-
-      <div class="connectivity-block">
-        <div class="connectivity-header">
-          <div class="conn-col-header offline"><span class="conn-dot green"></span><span data-i18n="connOffline">Works offline</span></div>
-          <div class="conn-col-header online"><span class="conn-dot amber"></span><span data-i18n="connOnline">Needs internet</span></div>
+    <section id="download">
+      <div class="wrap setup">
+        <div>
+          <p class="kicker" data-i18n="download">Download</p>
+          <h2 data-i18n="installer">Hulldown for Windows</h2>
+          <p class="systems">Windows 10 / 11 · 64-bit · <span data-i18n="free">Free</span></p>
+          <p class="language" data-i18n="language">The app is in English.</p>
+          <a id="installer" class="primary" href="https://github.com/xTurl/Hulldown-releases/releases/latest/download/Hulldown-Setup.exe">
+            <svg aria-hidden="true"><use href="#windows"/></svg><span data-i18n="dlBtn">Download installer (.exe)</span>
+          </a>
+          <a class="version" id="version" href="https://github.com/xTurl/Hulldown-releases/releases/latest">
+            <span data-i18n="latest">Latest release on GitHub</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <p class="release" id="releaseNote" data-i18n="release">The installer may differ from the screenshots. Older versions may require a personal Claude API key for AI.</p>
         </div>
-        <div class="connectivity-rows">
-          <div class="conn-cell offline-cell"><span class="check">✓</span><span class="icon">📊</span><span data-i18n="connStat">Player &amp; tank statistics</span></div>
-          <div class="conn-cell online-cell"><span class="check">~</span><span class="icon">🤖</span><span data-i18n="connAI">AI Battle Tips</span></div>
-          <div class="conn-cell offline-cell"><span class="check">✓</span><span class="icon">🕹️</span><span data-i18n="connBattle">Battle history &amp; replays</span></div>
-          <div class="conn-cell online-cell"><span class="check">~</span><span class="icon">📅</span><span data-i18n="connEvents">Live event data</span></div>
-          <div class="conn-cell offline-cell"><span class="check">✓</span><span class="icon">💰</span><span data-i18n="connEcon">Economy tracker</span></div>
-          <div class="conn-cell offline-cell"><span class="check">✓</span><span class="icon">📖</span><span data-i18n="connGuides">Guides &amp; mechanics</span></div>
+        <div id="guide">
+          <h3 data-i18n="getStarted">First launch</h3>
+          <ol>
+            <li data-i18n="step1">Install Hulldown on the PC you use to play.</li>
+            <li data-i18n="step2">In WoT settings, enable recording for all battles.</li>
+            <li data-i18n="step3">No replays yet? Play one battle and stay until it ends.</li>
+            <li data-i18n="step4">In Hulldown, select the replays folder in your game directory and confirm your nickname. You can skip the Claude API key.</li>
+          </ol>
+          <p data-i18n="caveat">If you leave a battle early, some results may be missing.</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- HERO RIGHT — app mockup -->
-    <div class="hero-visual">
-      <div class="hero-mockup">
-        <div class="hero-mockup-bar">
-          <div class="hero-mockup-dot" style="background:#e74c3c"></div>
-          <div class="hero-mockup-dot" style="background:#f39c12"></div>
-          <div class="hero-mockup-dot" style="background:#2ecc71"></div>
-        </div>
-        <img id="heroScreenshot" src="screenshots/dashboard.png" alt="Hulldown Dashboard">
-        <div class="hero-mockup-label" data-i18n="scrDash">Dashboard</div>
+    <section id="faq" class="wrap questions">
+      <div>
+        <p class="kicker">FAQ</p>
+        <h2 data-i18n="faqTitle">Before you install</h2>
+        <a class="under" data-page="privacy/index.html" href="privacy/index.html" data-i18n="privacy">Privacy policy</a>
       </div>
-      <div class="hero-mini-stats">
-        <div class="hero-mini-stat">
-          <div class="hero-mini-val">AI</div>
-          <div class="hero-mini-lbl">AI Battle Tips</div>
-        </div>
-        <div class="hero-mini-stat">
-          <div class="hero-mini-val">100%</div>
-          <div class="hero-mini-lbl">Offline Stats</div>
-        </div>
-        <div class="hero-mini-stat">
-          <div class="hero-mini-val">Free</div>
-          <div class="hero-mini-lbl">No Subscription</div>
-        </div>
-        <div class="hero-mini-stat">
-          <div class="hero-mini-val">Win</div>
-          <div class="hero-mini-lbl">Windows 10/11</div>
-        </div>
+      <div class="answers">
+          <details>
+            <summary data-i18n="q0">Is Hulldown free?</summary>
+            <p data-i18n="a0">Yes. You can track sessions without a subscription. If you choose to use a personal Claude API key, Anthropic may charge you for requests.</p>
+          </details>
+          <details>
+            <summary data-i18n="q1">Do I need a game mod?</summary>
+            <p data-i18n="a1">No. Enable recording for all battles in World of Tanks, then point Hulldown to the replays folder. No Wargaming password is required.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">Does it modify the game client?</summary>
+            <p data-i18n="a2">Hulldown runs as a separate desktop app. It reads files the game saves and writes its own database outside the game folder.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">Do you upload my replays?</summary>
+            <p data-i18n="a4">Replay files stay on your computer. The app contacts Wargaming for player and vehicle data. Online AI uses selected statistics, including map and vehicle names.</p>
+          </details>
+          <details>
+            <summary data-i18n="q5">Can I use Hulldown without AI?</summary>
+            <p><span data-i18n="a5Start">Yes. You can track your sessions without AI. If your version has the setting </span><span class="settings-path" lang="en">Settings <svg class="arrow-right" aria-hidden="true"><use href="#arrow"/></svg> Online AI</span><span data-i18n="a5End">, it’s off by default. In older versions, opening Coach can start an analysis if you’ve saved a Claude key.</span></p>
+          </details>
+          <details>
+            <summary data-i18n="q7">Where do WN8 values come from?</summary>
+            <p data-i18n="a7">Hulldown compares your results with expected values for each vehicle from XVM. A tank without reference values can count towards session totals while being excluded from WN8.</p>
+          </details>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="features">
-  <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num" data-i18n="s1num">01 /</span>
-      <h2 class="section-title" data-i18n="s1title">Features</h2>
-    </div>
-    <div class="features-grid">
-      <div class="feature-card featured">
-        <div class="feature-icon">🤖</div>
-        <div class="feature-badge" data-i18n="f1badge">AI-POWERED · EXCLUSIVE</div>
-        <div class="feature-title" data-i18n="f1title">AI Battle Tips</div>
-        <p class="feature-desc" data-i18n="f1desc">Personalized improvement tips generated from your actual replay data.</p>
-        <div class="ai-note" data-i18n="f1note">AI Tips uses <strong>Claude AI</strong> by Anthropic. Only aggregated match statistics are sent for analysis — your replay files never leave your computer.</div>
+    <section id="author" class="wrap author" aria-labelledby="authorTitle">
+      <div>
+        <h2 class="kicker" id="authorTitle" data-i18n="authorTitle">From the developer</h2>
+        <p data-i18n="authorStory">I started building Hulldown for myself. After a session, I wanted to see which mistakes I kept making and what I could do differently in the next battle.</p>
+        <div class="signature">
+          <strong>Krzysztof</strong>
+          <a class="under" href="https://github.com/xTurl"><span>@xTurl · GitHub</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">📊</div>
-        <div class="feature-title" data-i18n="f2title">Player Statistics</div>
-        <p class="feature-desc" data-i18n="f2desc">WN8, WNX, win rate, average damage, spotting and blocking tracked per tank and per session.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">💰</div>
-        <div class="feature-title" data-i18n="f3title">Economy Tracker</div>
-        <p class="feature-desc" data-i18n="f3desc">Credits earned charted over time. Filter by 7, 14, 30 or 90-day windows.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📖</div>
-        <div class="feature-title" data-i18n="f4title">Guides &amp; Mechanics</div>
-        <p class="feature-desc" data-i18n="f4desc">Core WoT mechanics explained in plain language.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📅</div>
-        <div class="feature-title" data-i18n="f5title">Event Tracker</div>
-        <p class="feature-desc" data-i18n="f5desc">Active and upcoming in-game events listed automatically. Free reward events are specially highlighted.</p>
-      </div>
-      <div class="feature-card featured">
-        <div class="feature-icon">⚡</div>
-        <div class="feature-badge" data-i18n="f6badge">KEY ADVANTAGE</div>
-        <div class="feature-title" data-i18n="f6title">No Login Required</div>
-        <p class="feature-desc" data-i18n="f6desc">Just point the app at your replays folder and you're done.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">⚔️</div>
-        <div class="feature-title" data-i18n="f7title">Tank Comparison</div>
-        <p class="feature-desc" data-i18n="f7desc">Compare any two of your tanks side-by-side across 12 metrics.</p>
-      </div>
-    </div>
-  </div>
-</section>
+      <img src="position.svg" width="430" height="170" loading="lazy" alt="">
+    </section>
 
-<section id="screenshots">
-  <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num" data-i18n="s2num">02 /</span>
-      <h2 class="section-title" data-i18n="s2title">Screenshots</h2>
-    </div>
-    <div class="screens-grid">
-      <div class="screen-frame">
-        <div class="screen-titlebar">
-          <div class="dot" style="background:#e74c3c"></div>
-          <div class="dot" style="background:#f39c12"></div>
-          <div class="dot" style="background:#2ecc71"></div>
-          <span class="screen-label-bar" data-i18n="scrDash">Dashboard</span>
-        </div>
-        <img class="screen-img" src="screenshots/dashboard.png" alt="Hulldown Dashboard">
+    <section id="discord" class="wrap invite">
+      <div>
+        <h2 data-i18n="invite">Join us on Discord</h2>
+        <p data-i18n="community">Share a session, suggest a feature or report a bug.</p>
       </div>
-      <div class="screen-frame">
-        <div class="screen-titlebar">
-          <div class="dot" style="background:#e74c3c"></div>
-          <div class="dot" style="background:#f39c12"></div>
-          <div class="dot" style="background:#2ecc71"></div>
-          <span class="screen-label-bar" data-i18n="scrEcon">Economy Analytics</span>
-        </div>
-        <img class="screen-img" src="screenshots/economy.png" alt="Hulldown Economy Analytics">
-      </div>
-      <div class="screen-frame">
-        <div class="screen-titlebar">
-          <div class="dot" style="background:#e74c3c"></div>
-          <div class="dot" style="background:#f39c12"></div>
-          <div class="dot" style="background:#2ecc71"></div>
-          <span class="screen-label-bar" data-i18n="scrAI">AI Tips</span>
-        </div>
-        <img class="screen-img" src="screenshots/ai-tips.png" alt="Hulldown AI Tips">
-      </div>
-      <div class="screen-frame">
-        <div class="screen-titlebar">
-          <div class="dot" style="background:#e74c3c"></div>
-          <div class="dot" style="background:#f39c12"></div>
-          <div class="dot" style="background:#2ecc71"></div>
-          <span class="screen-label-bar" data-i18n="scrCompare">Compare Tanks</span>
-        </div>
-        <img class="screen-img" src="screenshots/compare.png" alt="Hulldown Compare Tanks">
-      </div>
-      <div class="screen-frame">
-        <div class="screen-titlebar">
-          <div class="dot" style="background:#e74c3c"></div>
-          <div class="dot" style="background:#f39c12"></div>
-          <div class="dot" style="background:#2ecc71"></div>
-          <span class="screen-label-bar" data-i18n="scrTanks">Tank Analytics</span>
-        </div>
-        <img class="screen-img" src="screenshots/tanks_credits.png" alt="Hulldown Tank Analytics">
-      </div>
-      <div class="screen-frame">
-        <div class="screen-titlebar">
-          <div class="dot" style="background:#e74c3c"></div>
-          <div class="dot" style="background:#f39c12"></div>
-          <div class="dot" style="background:#2ecc71"></div>
-          <span class="screen-label-bar" data-i18n="scrNews">News &amp; Events</span>
-        </div>
-        <img class="screen-img" src="screenshots/news.png" alt="Hulldown News and Events">
-      </div>
-      <div class="screen-frame">
-        <div class="screen-titlebar">
-          <div class="dot" style="background:#e74c3c"></div>
-          <div class="dot" style="background:#f39c12"></div>
-          <div class="dot" style="background:#2ecc71"></div>
-          <span class="screen-label-bar" data-i18n="scrTanks">Tank Analytics</span>
-        </div>
-        <img class="screen-img" src="screenshots/sessions.png" alt="Hulldown Tank Analytics">
-      </div>
-      <div class="screen-frame">
-        <div class="screen-titlebar">
-          <div class="dot" style="background:#e74c3c"></div>
-          <div class="dot" style="background:#f39c12"></div>
-          <div class="dot" style="background:#2ecc71"></div>
-          <span class="screen-label-bar" data-i18n="scrTanks">Tank Analytics</span>
-        </div>
-        <img class="screen-img" src="screenshots/tanks_stats.png" alt="Hulldown Tank Analytics">
-      </div>
-    </div>
-  </div>
-</section>
+      <a class="outline" href="https://discord.gg/jFCBdcpzgD" target="_blank" rel="noopener"><span data-i18n="openDiscord">Open Discord</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
 
-<div id="lightbox" role="dialog" aria-modal="true">
-  <button id="lightbox-close" aria-label="Close">&#x2715;</button>
-  <img id="lightbox-img" src="" alt="">
-</div>
-
-<section id="download">
-  <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num" data-i18n="s3num">03 /</span>
-      <h2 class="section-title" data-i18n="s3title">Download</h2>
+  <footer class="wrap site-footer">
+    <div class="footer-row">
+      <a class="wordmark" href="#home"><img src="logo-icon.svg" width="48" height="32" alt="">Hulldown</a>
+      <div class="footer-links">
+        <a href="#author" data-i18n="author">About the author</a>
+        <a class="under" data-page="privacy/index.html" href="privacy/index.html" data-i18n="privacy">Privacy policy</a>
+        <a href="license.txt" data-i18n="license">MIT license</a>
+        <a href="https://github.com/xTurl/Hulldown"><span>GitHub</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <a class="back" href="#home"><span data-i18n="top">Back to top</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
-    <div class="dl-card">
-      <div class="dl-meta">
-        <div class="dl-title" data-i18n="dlTitle">Hulldown for Windows</div>
-        <div class="dl-req">
-          <span data-i18n="dlReq1">Windows 10 / 11</span>
-          <span data-i18n="dlReq2">64-bit</span>
-          <span data-i18n="dlReq3">Free</span>
+    <div class="legal">
+      <div>
+        <p><strong>Hulldown</strong> © 2026 Krzysztof (xTurl)</p>
+        <p data-i18n="independent">An independent project with no affiliation to Wargaming.</p>
+      </div>
+      <div class="game-data">
+        <p><strong data-i18n="gameData">World of Tanks game data</strong></p>
+        <p data-i18n="source">Provided by Wargaming through its public API.</p>
+        <p lang="en">© Wargaming.net. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="https://worldoftanks.eu/"><span>World of Tanks</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="support" href="https://wargaming.net/support/en/products/wot/"><span data-i18n="support">Wargaming Support</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
-      <a class="dl-btn-big" href="https://github.com/xTurl/hulldown-releases/releases/latest/download/Hulldown-Setup.exe" data-i18n="dlBtn">⬇ Download .exe</a>
     </div>
-  </div>
-</section>
+  </footer>
 
-<section id="guide">
-  <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num" data-i18n="s4num">04 /</span>
-      <h2 class="section-title" data-i18n="s4title">Getting Started</h2>
+  <dialog id="lightbox" aria-labelledby="modalName">
+    <div class="tools">
+      <button id="previousView" data-label="previousView"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      <strong id="modalName"></strong>
+      <button id="nextView" data-label="nextView"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      <button id="size" data-label="size" aria-pressed="false"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      <button id="close" autofocus data-label="close">×</button>
     </div>
-    <div class="guide-steps">
-      <div class="guide-step">
-        <span class="step-num">01</span>
-        <div class="step-title" data-i18n="g1title">Download &amp; Install</div>
-        <p class="step-desc" data-i18n="g1desc">Download the <code>.exe</code> installer and run it.</p>
-      </div>
-      <div class="guide-step">
-        <span class="step-num">02</span>
-        <div class="step-title" data-i18n="g2title">Set Your Replays Folder</div>
-        <p class="step-desc" data-i18n="g2desc">On first launch, point the app to your WoT replays directory.</p>
-      </div>
-      <div class="guide-step">
-        <span class="step-num">03</span>
-        <div class="step-title" data-i18n="g3title">Explore Your Stats</div>
-        <p class="step-desc" data-i18n="g3desc">Hulldown reads your replay files and populates stats automatically.</p>
-      </div>
-      <div class="guide-step">
-        <span class="step-num">04</span>
-        <div class="step-title" data-i18n="g4title">Get AI Tips</div>
-        <p class="step-desc" data-i18n="g4desc">Open any tank's detail view and go to the <code>AI Tips</code> tab.</p>
-      </div>
-    </div>
-    <div class="guide-note">
-      <span class="guide-note-icon">💡</span>
-      <p class="guide-note-text" data-i18n="guideNote"><strong>One-time setup only.</strong> Make sure <em>Enable replays</em> is turned on in your World of Tanks game settings.</p>
-    </div>
-  </div>
-</section>
-
-<section id="discord">
-  <div class="discord-inner">
-    <div class="discord-icon">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20.317 4.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 0 0-.079.036c-.21.369-.444.85-.608 1.23a18.566 18.566 0 0 0-5.487 0 12.36 12.36 0 0 0-.617-1.23A.077.077 0 0 0 8.562 3c-1.714.29-3.354.8-4.885 1.491a.07.07 0 0 0-.032.027C.533 9.093-.32 13.555.099 17.961a.08.08 0 0 0 .031.055 20.03 20.03 0 0 0 5.993 2.98.078.078 0 0 0 .084-.026c.462-.62.874-1.275 1.226-1.963.021-.04.001-.088-.041-.104a13.201 13.201 0 0 1-1.872-.878.075.075 0 0 1-.008-.125c.126-.093.252-.19.372-.287a.075.075 0 0 1 .078-.01c3.927 1.764 8.18 1.764 12.061 0a.075.075 0 0 1 .079.009c.12.098.245.195.372.288a.075.075 0 0 1-.006.125c-.598.344-1.22.635-1.873.877a.075.075 0 0 0-.041.105c.36.687.772 1.341 1.225 1.962a.077.077 0 0 0 .084.028 19.963 19.963 0 0 0 6.002-2.981.076.076 0 0 0 .032-.054c.5-5.094-.838-9.52-3.549-13.442a.06.06 0 0 0-.031-.028zM8.02 15.278c-1.182 0-2.157-1.069-2.157-2.38 0-1.312.956-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.312-.956 2.38-2.157 2.38zm7.975 0c-1.183 0-2.157-1.069-2.157-2.38 0-1.312.955-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.312-.946 2.38-2.157 2.38z"/>
-      </svg>
-    </div>
-    <div class="discord-body">
-      <div class="discord-tag" data-i18n="discordTag">COMMUNITY</div>
-      <h2 data-i18n="discordH2">Join the Community</h2>
-      <p data-i18n="discordSub">Report bugs, suggest features, share your stats and chat with other players.</p>
-      <a class="discord-cta" href="https://discord.gg/jFCBdcpzgD" target="_blank" rel="noopener" data-i18n="discordBtn">Join Discord →</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <a class="logo-wrap" href="#home">
-    <div class="logo-icon">
-      <img src="logo-icon.svg" width="48" height="32" alt="Hulldown logo">
-    </div>
-    <div class="logo-wordmark">
-      <div class="logo-name">HULLDOWN</div>
-      <div class="logo-sub">WoT Tracker</div>
-    </div>
-  </a>
-  <div class="footer-links">
-    <a href="#features"    data-i18n="navFeatures">Features</a>
-    <a href="#screenshots" data-i18n="navScreenshots">Screenshots</a>
-    <a href="#download"    data-i18n="navDownload">Download</a>
-    <a href="#guide"       data-i18n="navGuide">Guide</a>
-    <a href="https://discord.gg/jFCBdcpzgD" target="_blank" rel="noopener" data-i18n="navDiscord">Discord</a>
-  </div>
-  <div class="footer-copy" data-i18n="footerCopy">© 2026 Hulldown · Not affiliated with Wargaming.net</div>
-</footer>
-
-<script src="js/main.js"></script>
+    <div class="scroll" tabindex="0"></div>
+    <p class="note" data-i18n="demo">App preview · Sample data</p>
+  </dialog>
 </body>
 </html>
