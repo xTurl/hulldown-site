@@ -8,68 +8,99 @@ import '../js/sample.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const build = resolve(process.argv[2] ?? join(root, '../Hulldown/.vite/renderer/main_window'));
+// Set SCREENSHOT_DIR to preview changes outside the public gallery.
+const output = resolve(process.env.SCREENSHOT_DIR || join(root, 'screenshots'));
 await access(join(build, 'index.html'));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright-core');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const images = new Map();
-try {
+async function captureLanguage(lang) {
+  const pl = lang === 'pl';
+  const label = (en, polish) => pl ? polish : en;
   const page = await browser.newPage({ viewport: { width: 1360, height: 880 },
-    locale: 'en-US', timezoneId: 'Europe/Warsaw', colorScheme: 'dark', serviceWorkers: 'block' });
+    locale: label('en-US', 'pl-PL'), timezoneId: 'Europe/Warsaw', colorScheme: 'dark', serviceWorkers: 'block' });
   page.setDefaultTimeout(5000);
   const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  page.on('pageerror', e => errors.push(e.stack));
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
   await page.route('**/*', route => {
     const { origin, pathname } = new URL(route.request().url());
-    if (origin !== 'https://renderer.invalid' || !/^\/(index\.html|assets\/[\w.-]+)$/.test(pathname)) return route.abort();
+    if (origin !== 'https://renderer.invalid' || !/^\/(index\.html|assets\/[\w.-]+)$/.test(pathname)) {
+      errors.push('Blocked request outside the renderer bundle.');
+      return route.abort();
+    }
     return route.fulfill({ path: join(build, pathname) });
   });
   await page.clock.install({ time: new Date('2026-03-19T20:00:00Z') });
-  await page.addInitScript(setupDemo, globalThis.sampleSession);
+  await page.addInitScript(setupDemo, { session: globalThis.sampleSession, lang });
   const open = async path => {
     await page.goto('about:blank');
     await page.goto('https://renderer.invalid/index.html#' + path);
     await page.locator('main').waitFor();
   };
   async function capture(name, expected) {
-    await page.getByText(expected).first().waitFor();
+    await page.locator('main').getByText(expected).filter({ visible: true }).first().waitFor();
     await page.mouse.move(1, 1);
     await page.clock.runFor(1900);
     await page.evaluate(() => document.fonts.ready);
     const invalid = await page.evaluate(() => /NaN|undefined|\bInvalid Date\b/.test(document.body.innerText) ||
+      document.querySelector('[role="alert"], .error-line') !== null ||
       [...document.images].some(img => !img.naturalWidth));
     if (errors.length || invalid) throw Error([name, ...errors, await page.locator('main').innerText()].join('\n'));
-    images.set(name, await page.screenshot({ animations: 'disabled' }));
-    console.log(name);
+    images.set(name + (pl ? '-pl' : ''), await page.screenshot({ animations: 'disabled' }));
+    console.log(lang, name);
   }
-  await open('/');
-  await page.waitForSelector('canvas');
-  await capture('dashboard', '2146');
-  await open('/analytics');
-  await page.waitForSelector('canvas');
-  await capture('economy', 'Net');
-  await page.locator('main').getByRole('button', { name: 'Sessions', exact: true }).click();
-  await capture('sessions', '2146');
-  await page.locator('main').getByRole('button', { name: 'Tanks', exact: true }).click();
-  await capture('tanks_credits', 'Leopard 1');
-  await open('/tanks');
-  await capture('tanks_stats', 'Leopard 1');
-  await open('/compare');
-  for (const [i, tank] of ['Leopard 1', 'E 50 M'].entries()) {
-    await page.getByPlaceholder('Search tank...').nth(i).fill(tank);
-    await page.getByText(tank, { exact: true }).click();
+  const main = page.locator('main');
+  try {
+    const button = name => main.getByRole('button', { name, exact: true });
+    await open('/');
+    await capture('dashboard', label('2,146', '2146'));
+    await open('/monitor');
+    await capture('monitor', label('Active drill', 'Aktywny trening'));
+
+    await open('/analytics');
+    await capture('sessions', label('2,146', '2146'));
+    await button(label('Economy', 'Ekonomia')).click();
+    await capture('economy', label('Net credits by active day', 'Kredyty netto w dniach gry'));
+    await open('/tanks');
+    await capture('tanks_stats', 'Leopard 1');
+    await button(label('Recent', 'Ostatnie')).click();
+    await button(label('Net credits', 'Kredyty netto')).click();
+    await capture('tanks_credits', 'Progetto 46');
+    await open('/compare?a=1&b=2');
+    await capture('compare', label('Avg blocked', 'Śr. zablokowane'));
+
+    await open('/coach');
+    await capture('coach', label('Plan your retreat', 'Zaplanuj odwrót'));
+    await button(label('WN8 / WNX lab', 'Laboratorium WN8 / WNX')).click();
+    await main.getByRole('combobox', { name: label('Tank to change', 'Czołg do symulacji') }).selectOption('E 50 M');
+    const scope = main.getByRole('combobox', { name: label('Rating scope', 'Zakres oceny') });
+    await scope.selectOption({ label: label('All rated tanks', 'Wszystkie ocenione czołgi') });
+    // Verify that the lab and dashboard agree for the complete sample.
+    await main.getByText(label('2,146', '2146'), { exact: true }).first().waitFor();
+    await scope.selectOption({ label: label('This tank only', 'Tylko ten czołg') });
+    await button(label('2,500', '2500')).click();
+    await main.getByRole('button', { name: pl ? /Śr. uszkodzenia.*[0-9]/i : /Increase Avg damage/ }).click();
+    await capture('wn8-lab', label('Train for 5 battles', 'Trenuj przez 5 bitew'));
+    await button(label('Drill history', 'Historia treningów')).click();
+    await capture('drill-history', label('Target met', 'Cel osiągnięty'));
+    await open('/news');
+    await capture('news', 'Demo · Weekend missions');
+    await open('/tutorials');
+    await main.getByRole('searchbox').fill(label('hull-down', 'wieżę'));
+    await main.getByRole('button', { name: pl ? /Gra na wieżę/ : /Hull-Down Positioning/ }).click();
+    await capture('guides', label('What is hull-down?', 'Na czym polega gra na wieżę?'));
+  } catch (error) {
+    console.error(errors, (await main.innerText()).slice(0, 1700));
+    throw error;
   }
-  await page.locator('main h2').first().click();
-  await capture('compare', 'Avg Blocked');
-  await open('/coach');
-  await capture('ai-tips', 'Before taking your first shot');
-  await open('/news');
-  await capture('news', 'Demo · Weekend missions');
-  await open('/tutorials');
-  await capture('guides', 'Spotting');
+  await page.close();
+}
+try {
+  for (const lang of ['en', 'pl']) await captureLanguage(lang);
 } finally {
   await browser.close();
 }
 // Update the gallery only when every view has rendered successfully.
-await mkdir(join(root, 'screenshots'), { recursive: true });
-for (const [name, png] of images) await writeFile(join(root, 'screenshots', name + '.png'), png);
+await mkdir(output, { recursive: true });
+for (const [name, png] of images) await writeFile(join(output, name + '.png'), png);

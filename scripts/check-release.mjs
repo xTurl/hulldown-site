@@ -26,6 +26,7 @@ try {
     return route.fulfill(reply);
   });
   const installer = page.locator('#installer');
+  const linux = page.locator('#linux');
   const version = page.locator('#version');
   const note = page.locator('#releaseNote');
   async function visit(response) {
@@ -44,27 +45,48 @@ try {
   }
 
   await visit({ json: release });
-  assert.equal((await version.textContent()).trim(), 'Wersja 1.12.2 · 143 MB · 8 lipca 2026');
+  assert.equal((await version.textContent()).trim(), 'Wersja 1.12.2 · 8 lipca 2026 · Lista zmian');
   assert.equal(await version.getAttribute('href'), base + '/tag/v1.12.2');
   assert.equal(await installer.getAttribute('href'), base + '/download/v1.12.2/Hulldown-Setup.exe');
+  assert.match(await installer.textContent(), /143 MB/);
+  assert.equal(await linux.getAttribute('href'), base + '/tag/v1.12.2');
   assert.match(await note.textContent(), /Claude/);
   await page.locator('[data-lang="en"]').click();
-  assert.equal((await version.textContent()).trim(), 'Version 1.12.2 · 143 MB · 8 July 2026');
+  assert.equal((await version.textContent()).trim(), 'Version 1.12.2 · 8 July 2026 · Release notes');
   assert.equal(requests, 1);
 
+  const zip = { name: 'hulldown-linux-x64-1.13.0.zip', size: 131990123, state: 'uploaded' };
+  const full = { ...release, tag_name: 'v1.13.0', assets: [...release.assets, zip] };
+  await visit({ json: full });
+  assert.equal(await linux.getAttribute('href'), base + '/download/v1.13.0/' + zip.name);
+  assert.match(await linux.textContent(), /132 MB/);
+  assert.equal(await installer.getAttribute('href'), base + '/download/v1.13.0/Hulldown-Setup.exe');
+  assert.equal(await version.getAttribute('href'), base + '/tag/v1.13.0');
+  assert(await note.isHidden());
+  for (const bad of [{ state: 'new' }, { size: 0 }, { name: 'hulldown-linux-x64-1.12.2.zip' }, { name: 'hulldown-linux-arm64-1.13.0.zip' }]) {
+    await visit({ json: { ...full, assets: [...release.assets, { ...zip, ...bad }] } });
+    assert.equal(await linux.getAttribute('href'), base + '/tag/v1.13.0');
+    assert.match(await linux.textContent(), /Znajdź ZIP/);
+    assert.match(await installer.textContent(), /143 MB/);
+  }
+  await visit({ json: { ...full, assets: [zip] } });
+  assert.equal(await installer.getAttribute('href'), base + '/tag/v1.13.0');
+  assert.equal(await linux.getAttribute('href'), base + '/download/v1.13.0/' + zip.name);
+
   await visit({ json: { ...release, tag_name: 'v2.0.0', published_at: '2027-01-01T01:00:00Z' } });
-  assert.equal((await version.textContent()).trim(), 'Wersja 2.0.0 · 143 MB · 1 stycznia 2027');
+  assert.equal((await version.textContent()).trim(), 'Wersja 2.0.0 · 1 stycznia 2027 · Lista zmian');
   assert.equal(await installer.getAttribute('href'), base + '/download/v2.0.0/Hulldown-Setup.exe');
   assert(await note.isHidden());
 
   await visit({ json: { ...release, assets: [] } });
-  assert.equal(await installer.getAttribute('href'), base);
-  assert.match(await installer.textContent(), /Zobacz wydania/);
+  assert.equal(await installer.getAttribute('href'), base + '/tag/v1.12.2');
+  assert.match(await installer.textContent(), /Znajdź instalator/);
   for (const response of [{ status: 403 }, { body: 'invalid' }, { json: { ...release, prerelease: true } },
     { json: { ...release, tag_name: '../../other' } }, { json: { ...release, published_at: null } }]) {
     await visit(response);
     assert.equal(await installer.getAttribute('href'), base + '/latest/download/Hulldown-Setup.exe');
     assert.equal(await version.getAttribute('href'), base + '/latest');
+    assert.equal(await linux.getAttribute('href'), base + '/latest');
     assert.match(await version.textContent(), /Najnowsze wydanie/);
   }
   console.log('Release metadata, language selection and fallback links OK');

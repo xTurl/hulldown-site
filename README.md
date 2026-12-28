@@ -19,7 +19,7 @@ CHROME_PATH=/usr/bin/chromium node scripts/capture.mjs ../Hulldown/.vite/rendere
 
 If Playwright Core is already installed elsewhere, skip the install and set `PLAYWRIGHT_PATH` to the absolute path of its package directory. The renderer path above is the default when the repositories are siblings.
 
-The script opens the built renderer in Chromium, supplies a fictional account from `scripts/demo.mjs`, and blocks requests outside the local bundle. It does not open Electron, read game files or contact AI providers. All nine views must render before any PNG is written. Check the resulting images and labels after UI changes. Keep the preview notice while the installer differs from the screenshots.
+The script opens the built renderer in Chromium, supplies a fictional account from `scripts/demo.mjs`, and blocks requests outside the local bundle. It does not open Electron, read game files or contact AI providers. The script captures all twelve views in English and Polish before writing any PNG. Inspect the screenshots and labels, then run the asset version script. Keep the sample data notice. Set SCREENSHOT_DIR to preview changes outside the public gallery.
 
 ## Layout review
 
@@ -35,11 +35,11 @@ Check both languages, the mobile menu, battle selection and the gallery with the
 
 The local WOFF2 assets are subsets of Open Sans Regular, Bold and Condensed ExtraBold 3.003. See [the SIL Open Font License](fonts/OFL.txt).
 
-## Installer details
+## Downloads
 
-The app's release workflow publishes a stable version tag with an uploaded `Hulldown-Setup.exe` to [Hulldown-releases](https://github.com/xTurl/Hulldown-releases/releases). No website edit is needed for routine releases. A local version bump, a draft or a manual CI artifact does not update the page.
+Hulldown publishes a stable version tag with `Hulldown-Setup.exe`, `hulldown-linux-x64-<version>.zip` and `SHA256SUMS` to [Hulldown-releases](https://github.com/xTurl/Hulldown-releases/releases). The links follow the latest stable release. Refresh the gallery version label only when you replace the screenshots.
 
-As the download section approaches the viewport, `js/release.js` requests GitHub's latest release once per page load. The size uses decimal MB and the date uses UTC. The installer and release notes both link to that tag. With no API response, the static latest-release links remain available. If GitHub reports a release without a finished installer, visitors get the releases list. Only the affected v1.12.2 build displays the specific Claude key warning.
+Near the download section, `js/release.js` requests GitHub's latest release once per page load. Sizes use decimal MB and the date uses UTC. Both downloads and the release notes share a tag. Missing or incomplete files link to that release. If the API is unavailable, the Windows link points to the latest installer and the Linux link opens the latest release. Only v1.12.2 displays its specific Claude key warning.
 
 With the same Chromium setup as above, check updates and failure cases offline or regenerate the social card after artwork changes.
 

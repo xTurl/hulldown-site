@@ -1,15 +1,31 @@
-// The static links work without JavaScript and when the GitHub API is unavailable.
+// Fixed GitHub origin and filenames. Offline visitors keep the static release links.
 const releasesUrl = 'https://github.com/xTurl/Hulldown-releases/releases';
-let windowsRelease;
+let releaseInfo;
 
 function renderRelease() {
-  if (!windowsRelease) return;
-  const { tag, bytes, published } = windowsRelease;
+  if (!releaseInfo) return;
+  const { tag, published } = releaseInfo;
   const date = published.toLocaleDateString(currentLang === 'pl' ? 'pl-PL' : 'en-GB', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   });
   document.querySelector('#version span').textContent =
-    [t('version') + ' ' + tag.slice(1), Math.round(bytes / 1e6) + ' MB', date].join(' · ');
+    [t('version') + ' ' + tag.slice(1), date, t('changes')].join(' · ');
+}
+
+function linkAsset(id, assets, tag, file, fallback) {
+  const link = document.getElementById(id);
+  const asset = assets.find(item => item?.name === file && item.state === 'uploaded' &&
+    Number.isSafeInteger(item.size) && item.size > 0);
+  if (!asset) {
+    // A public release can still be uploading individual files.
+    link.href = releasesUrl + '/tag/' + tag;
+    const label = link.querySelector('span');
+    label.dataset.i18n = fallback;
+    label.textContent = t(fallback);
+    return;
+  }
+  link.href = releasesUrl + '/download/' + tag + '/' + file;
+  link.querySelector('small').textContent = Math.round(asset.size / 1e6) + ' MB';
 }
 
 async function loadRelease() {
@@ -19,27 +35,16 @@ async function loadRelease() {
     });
     if (!response.ok) return;
     const { draft, prerelease, tag_name: tag, published_at, assets } = await response.json();
-    if (draft !== false || prerelease !== false || !/^v\d+\.\d+\.\d+$/.test(tag) || !Array.isArray(assets)) return;
-
-    const installer = document.getElementById('installer');
-    const asset = assets.find(file => file.name === 'Hulldown-Setup.exe' && file.state === 'uploaded');
-    if (!asset || !Number.isSafeInteger(asset.size) || asset.size <= 0) {
-      // A release can be public before its installer finishes uploading.
-      installer.href = releasesUrl;
-      const label = installer.querySelector('span');
-      label.dataset.i18n = 'findInstaller';
-      label.textContent = t('findInstaller');
-      return;
-    }
+    if (draft !== false || prerelease !== false || typeof tag !== 'string' ||
+      !/^v\d+\.\d+\.\d+$/.test(tag) || !Array.isArray(assets)) return;
     const published = new Date(published_at);
-    if (!published_at || !Number.isFinite(published.getTime())) return;
+    if (typeof published_at !== 'string' || !Number.isFinite(published.getTime())) return;
 
-    // Keep both links on the same tag even if another release appears mid-visit.
-    windowsRelease = { tag, bytes: asset.size, published };
-    installer.href = releasesUrl + '/download/' + tag + '/Hulldown-Setup.exe';
+    releaseInfo = { tag, published };
+    linkAsset('installer', assets, tag, 'Hulldown-Setup.exe', 'findInstaller');
+    linkAsset('linux', assets, tag, 'hulldown-linux-x64-' + tag.slice(1) + '.zip', 'findLinux');
     document.getElementById('version').href = releasesUrl + '/tag/' + tag;
     const note = document.getElementById('releaseNote');
-    // This specific installer shipped without the shared AI endpoint.
     if (tag === 'v1.12.2') {
       note.dataset.i18n = 'legacyRelease';
       note.textContent = t('legacyRelease');

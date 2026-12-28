@@ -76,7 +76,7 @@ function actualSize(enabled) {
 function showView(index) {
   selectedView = (index + views.length) % views.length;
   const [file, name, title, info] = views[selectedView];
-  const src = 'screenshots/' + file + '.png' + galleryVersion;
+  const src = 'screenshots/' + file + (currentLang === 'pl' ? '-pl.png' : '.png') + galleryVersion;
   byId('viewTitle').textContent = local(title);
   byId('viewInfo').textContent = local(info);
   byId('shot').src = src;
