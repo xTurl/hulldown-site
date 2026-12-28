@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10191e">
   <title>Hulldown — World of Tanks stats and local coaching</title>
-  <meta name="description" content="Review World of Tanks replays, compare WN8 and WNX and practise a five-battle goal with a local coach. Free for Windows and Linux, in English and Polish.">
+  <meta name="description" content="Review your World of Tanks route, shots and incoming hits on the map with a local coach. Track WN8 and WNX and practise over five battles. Free for Windows and Linux.">
   <link rel="canonical" href="https://hulldown.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hulldown.app/">
   <meta property="og:title" content="Hulldown — World of Tanks stats and local coaching">
-  <meta property="og:description" content="Review World of Tanks replays, compare WN8 and WNX and practise a five-battle goal with a local coach. Free for Windows and Linux, in English and Polish.">
+  <meta property="og:description" content="Review your World of Tanks route, shots and incoming hits on the map with a local coach. Track WN8 and WNX and practise over five battles. Free for Windows and Linux.">
   <meta property="og:image" content="https://hulldown.app/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hulldown · World of Tanks · WN8, WR, DMG">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo-icon.svg?v=9dd7e4666d49">
-  <link rel="stylesheet" href="css/style.css?v=94d3e1aabd33">
-  <script defer src="js/i18n.js?v=61dc13c99d3c"></script>
+  <link rel="stylesheet" href="css/style.css?v=62429e2f84d9">
+  <script defer src="js/i18n.js?v=69849ce36d01"></script>
   <script defer src="js/sample.js?v=caabe40d84c1"></script>
   <script defer src="js/release.js?v=c46043b55d28"></script>
-  <script defer src="js/main.js?v=949452ee0771"></script>
+  <script defer src="js/main.js?v=2ef80f6bd74e"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" width="0" height="0">
@@ -58,10 +58,10 @@
         <div class="copy">
           <p class="kicker" data-i18n="product">World of Tanks session tracker</p>
           <h1><span data-i18n="question">How did</span><em data-i18n="today">you do?</em></h1>
-          <p class="lead" data-i18n="lead">Check WN8, WNX and damage after each battle. Your local coach picks a moment to review and a goal for your next five battles.</p>
+          <p class="lead" data-i18n="lead">Check your WN8 and WNX after battle. Follow your route on the map with Coach and see where you fired, took hits and could have used the terrain for cover.</p>
           <div class="actions">
             <a class="primary" href="#download"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="heroCta">Get Hulldown</span></a>
-            <a class="tour" href="#screenshots"><span data-i18n="tour">See the app</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="tour" href="#battle-map"><span data-i18n="tour">See the map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <p class="note" data-i18n="requirements">Windows &amp; Linux · Free · No mods required</p>
         </div>
@@ -77,7 +77,7 @@
           <div><dt data-i18n="wr">Win rate</dt><dd id="wr">66.7%</dd></div>
           <div><dt data-i18n="avg">Avg. damage</dt><dd id="avg">2,550</dd></div>
         </dl>
-        <a href="#screenshots" class="under"><span data-i18n="toReport">View this session in Hulldown</span><svg class="arrow-right" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#screenshots" data-view="dashboard" class="under"><span data-i18n="toReport">View this session in Hulldown</span><svg class="arrow-right" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="chart">
         <div class="legend">
@@ -98,15 +98,15 @@
         <p class="kicker" data-i18n="navScreenshots">Inside the app</p>
         <h2 data-i18n="gallery">Back in the garage</h2>
       </div>
-      <div class="showcase">
+      <div class="showcase" id="battle-map">
         <div class="choices" id="views" role="group" data-label="navScreenshots"></div>
-        <div class="viewer">
+        <div class="viewer" id="galleryView">
           <div class="caption" aria-live="polite">
             <h3 id="viewTitle"></h3>
             <p id="viewInfo"></p>
           </div>
-          <button class="preview" id="preview" data-label="open">
-            <img id="shot" width="1360" height="880" loading="lazy" src="screenshots/dashboard.png?v=203c917f166d" alt="Hulldown Dashboard">
+          <button class="preview" id="preview" aria-describedby="shot" data-label="open">
+            <img id="shot" width="1090" height="1033" loading="lazy" src="screenshots/battle-map.png?v=b023878b7617" alt="Coach report with the route and firing positions of a Leopard 1 on Redshire">
             <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </button>
           <p class="note" data-i18n="demo">Hulldown 1.13.0 · Sample data</p>

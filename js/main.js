@@ -56,13 +56,19 @@ const galleryVersion = new URL(byId('shot').src).search;
 let selectedView = 0;
 const dialog = byId('lightbox');
 const scrollArea = dialog.querySelector('.scroll');
-const zoom = new Image(1360, 880);
+const zoom = new Image();
 zoom.id = 'zoom';
 const tabs = views.map((view, i) => {
   const tab = document.createElement('button');
   tab.dataset.number = String(i + 1).padStart(2, '0');
   tab.innerHTML = '<span></span><svg aria-hidden="true"><use href="#arrow"/></svg>';
-  tab.onclick = () => showView(i);
+  tab.setAttribute('aria-controls', 'galleryView');
+  tab.onclick = () => {
+    showView(i);
+    if (matchMedia('(max-width: 740px)').matches) {
+      byId('galleryView').scrollIntoView({ block: 'nearest' });
+    }
+  };
   byId('views').append(tab);
   return tab;
 });
@@ -70,7 +76,13 @@ const tabs = views.map((view, i) => {
 function actualSize(enabled) {
   byId('size').setAttribute('aria-pressed', String(enabled));
   scrollArea.classList.toggle('actual', enabled);
-  scrollArea.scrollTo(0, 0);
+  // The actual-size view opens on the map column, even on a narrow phone.
+  if (enabled && views[selectedView][0] === 'battle-map') {
+    scrollArea.scrollTo(zoom.clientWidth * .74 - scrollArea.clientWidth / 2,
+      zoom.clientHeight * .42 - scrollArea.clientHeight / 2);
+  } else {
+    scrollArea.scrollTo(0, 0);
+  }
 }
 
 function showView(index) {
@@ -79,15 +91,20 @@ function showView(index) {
   const src = 'screenshots/' + file + (currentLang === 'pl' ? '-pl.png' : '.png') + galleryVersion;
   byId('viewTitle').textContent = local(title);
   byId('viewInfo').textContent = local(info);
-  byId('shot').src = src;
-  byId('shot').alt = 'Hulldown · ' + local(name);
+  const shot = byId('shot');
+  const map = file === 'battle-map';
+  byId('preview').classList.toggle('map-report', map);
+  shot.width = map ? 1090 : 1360;
+  shot.height = map ? local([1033, 1032]) : 880;
+  shot.alt = map ? t('mapAlt') : 'Hulldown · ' + local(name);
+  shot.src = src;
   tabs.forEach((tab, i) => {
     tab.querySelector('span').textContent = local(views[i][1]);
     tab.setAttribute('aria-pressed', String(i === selectedView));
   });
   if (dialog.open) {
     zoom.src = src;
-    zoom.alt = byId('shot').alt;
+    zoom.alt = shot.alt;
     byId('modalName').textContent = local(name);
     actualSize(false);
   }
@@ -110,9 +127,15 @@ dialog.onkeydown = event => {
   if (event.key === 'ArrowRight') showView(selectedView + 1);
 };
 
-document.querySelectorAll('a[href="#screenshots"]').forEach(link => {
-  link.onclick = () => showView(0);
+document.querySelectorAll('a[href="#screenshots"], a[href="#battle-map"]').forEach(link => {
+  link.onclick = () => showView(link.dataset.view
+    ? views.findIndex(([file]) => file === link.dataset.view)
+    : 0);
 });
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#battle-map') showView(0);
+});
+
 function switchLang(lang, remember = false) {
   setLanguage(lang, remember);
   renderRelease();

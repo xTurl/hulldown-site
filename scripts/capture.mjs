@@ -1,9 +1,10 @@
-// Run after building Hulldown. No Electron, real accounts, API requests or game files.
+// Run after building Hulldown. No Electron, real accounts or API requests. Optional WOT_DIR enables the map report.
 import { createRequire } from 'node:module';
 import { access, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setupDemo } from './demo.mjs';
+import { redshireDemo } from './map-demo.mjs';
 import '../js/sample.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -11,6 +12,7 @@ const build = resolve(process.argv[2] ?? join(root, '../Hulldown/.vite/renderer/
 // Set SCREENSHOT_DIR to preview changes outside the public gallery.
 const output = resolve(process.env.SCREENSHOT_DIR || join(root, 'screenshots'));
 await access(join(build, 'index.html'));
+const demo = process.env.WOT_DIR && redshireDemo(process.env.WOT_DIR);
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright-core');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const images = new Map();
@@ -90,8 +92,35 @@ async function captureLanguage(lang) {
     await main.getByRole('searchbox').fill(label('hull-down', 'wieżę'));
     await main.getByRole('button', { name: pl ? /Gra na wieżę/ : /Hull-Down Positioning/ }).click();
     await capture('guides', label('What is hull-down?', 'Na czym polega gra na wieżę?'));
+
+    if (demo) {
+      await page.setViewportSize({ width: 1160, height: 1260 });
+      await open('/');
+      await page.evaluate(({ map, rgba, debrief }) => {
+        map.background = Uint8Array.from(atob(rgba), c => c.charCodeAt(0));
+        window.api.getBattleMap = async () => map;
+        window.api.getLocalBattleDebrief = async () => debrief;
+      }, { map: demo.map, rgba: demo.rgba, debrief: demo.reports[lang] });
+      await main.locator('button.coach').first().click();
+      const report = page.getByRole('dialog', { name: /Leopard 1 · Redshire/ });
+      await report.locator('.replay-map').waitFor();
+      await report.locator('.replay-map .tabs button').first().click();
+      await report.getByRole('slider').focus();
+      await page.keyboard.press('Home');
+      for (let i = 1; i < 10; i++) await page.keyboard.press('ArrowRight');
+      await report.getByText(label(/On a crest like this/, /Na takim grzbiecie/)).waitFor();
+      await report.locator('.comparisons summary').click();
+      await page.mouse.move(1, 1);
+      await page.clock.runFor(1900);
+      await page.evaluate(() => document.fonts.ready);
+      if (errors.length || await report.evaluate(el => el.scrollHeight > el.clientHeight || /NaN|undefined/.test(el.innerText))) {
+        throw Error(['Invalid map report', ...errors].join('\n'));
+      }
+      images.set(label('battle-map', 'battle-map-pl'), await report.screenshot({ animations: 'disabled' }));
+      console.log(lang, 'battle-map');
+    }
   } catch (error) {
-    console.error(errors, (await main.innerText()).slice(0, 1700));
+    console.error(errors, (await page.locator('body').innerText()).slice(-1450));
     throw error;
   }
   await page.close();

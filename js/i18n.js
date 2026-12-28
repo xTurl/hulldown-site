@@ -1,6 +1,6 @@
 const text = {
   title: ["Hulldown — World of Tanks stats and local coaching", "Hulldown — Statystyki i lokalny Trener do World of Tanks"],
-  description: ["Review World of Tanks replays, compare WN8 and WNX and practise a five-battle goal with a local coach. Free for Windows and Linux, in English and Polish.", "Analizuj powtórki z World of Tanks, porównuj WN8 i WNX i ćwicz z lokalnym Trenerem przez pięć bitew. Za darmo na Windows i Linuksa, po polsku i angielsku."],
+  description: ["Review your World of Tanks route, shots and incoming hits on the map with a local coach. Track WN8 and WNX and practise over five battles. Free for Windows and Linux.", "Prześledź trasę, strzały i trafienia na mapie z lokalnym Trenerem do World of Tanks. Sprawdź WN8 i WNX i ćwicz przez pięć bitew. Za darmo na Windows i Linuksa."],
   privacyDescription: ["How Hulldown handles your replays, player stats and coaching history. Learn what stays on your PC and how to contact the developer.", "Jak Hulldown korzysta z powtórek, statystyk gracza i historii treningów. Sprawdź, co zostaje na Twoim komputerze i jak skontaktować się z autorem."],
   language: ["Choose English or Polish during setup or in the player menu.", "Wybierz język polski lub angielski przy pierwszym uruchomieniu albo w menu gracza."],
   latest: ["Latest release on GitHub", "Najnowsze wydanie na GitHubie"],
@@ -14,9 +14,9 @@ const text = {
   product: ['World of Tanks session tracker', 'Statystyki sesji w World of Tanks'],
   question: ['How did', 'Jak Ci dziś'],
   today: ['you do?', 'poszło?'],
-  lead: ["Check WN8, WNX and damage after each battle. Your local coach picks a moment to review and a goal for your next five battles.", "Sprawdź WN8, WNX i obrażenia po bitwie. Lokalny Trener wskaże, do których bitew wrócić i co przećwiczyć w kolejnych pięciu."],
+  lead: ["Check your WN8 and WNX after battle. Follow your route on the map with Coach and see where you fired, took hits and could have used the terrain for cover.", "Sprawdź WN8 i WNX po bitwie. Prześledź z Trenerem trasę na mapie. Zobacz, skąd strzelasz, gdzie tracisz HP i jak wykorzystać teren do osłony."],
   heroCta: ["Get Hulldown", "Pobierz Hulldown"],
-  tour: ['See the app', 'Zobacz aplikację'],
+  tour: ["See the map", "Zobacz mapę"],
   requirements: ["Windows & Linux · Free · No mods required", "Windows i Linux · Za darmo · Bez modów"],
   sample: ['Sample session', 'Przykładowa sesja'],
   count: ['12 battles', '12 bitew'],
@@ -31,6 +31,7 @@ const text = {
   toReport: ['View this session in Hulldown', 'Zobacz tę sesję w Hulldown'],
   gallery: ['Back in the garage', 'Po powrocie do garażu'],
   demo: ["Hulldown 1.13.0 · Sample data", "Hulldown 1.13.0 · Dane przykładowe"],
+  mapAlt: ['Coach report for the Leopard 1 on Redshire. The turquoise line marks the route, gold dots mark firing positions and an arrow shows shot 10 from E7.', 'Raport Trenera dla Leoparda 1 na Redshire. Turkusowa linia pokazuje trasę, a złote punkty oznaczają miejsca strzałów. Strzałka wskazuje kierunek dziesiątego strzału z E7.'],
   open: ['Enlarge screenshot', 'Powiększ zrzut ekranu'],
   size: ['Actual pixels', 'Rozmiar oryginalny'],
   previousView: ['Previous screen', 'Poprzedni ekran'],
@@ -107,6 +108,9 @@ const text = {
 
 // Each entry pairs a real screen with the player question it addresses.
 const views = [
+  ['battle-map', ['Coach on the map', 'Trener na mapie'],
+    ['Did the ridge cover your hull?', 'Czy wzniesienie osłaniało kadłub?'],
+    ['Follow the gold arrow from E7 on Redshire. Coach found a rise of 1.2 m just 10 m ahead of the gun. It may have shielded the lower hull of the Leopard 1.', 'Złota strzałka pokazuje kierunek strzału z E7 na Redshire. Trener wykrył, że 10 m przed lufą teren był wyższy o 1,2 m. To wzniesienie mogło osłonić dół kadłuba Leoparda 1.']],
   ['dashboard', ['Session', 'Sesja'],
     ['Which battles shaped your session?', 'Które bitwy wpłynęły na wynik sesji?'],
     ['The session ended with eight wins in twelve battles. The last bar shows 4,420 damage on Redshire. Compare it with the two battles where your E 50 M was destroyed in under two minutes.', 'Osiem zwycięstw w dwunastu bitwach. Ostatni słupek to 4420 obrażeń na Redshire. Porównaj ten wynik z dwiema bitwami, w których E 50 M wrócił do garażu przed upływem dwóch minut.']],

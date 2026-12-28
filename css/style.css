@@ -184,6 +184,7 @@ dd { font: 800 clamp(2.15rem, 3.65vw, 3.1rem)/1.15 var(--head); font-variant-num
   border: 1px solid #48565c; overflow: hidden; box-shadow: 0 18px 48px #0004;
 }
 .expand { position: absolute; right: 12px; bottom: 12px; background: #202c33; padding: 10px; border-radius: 3px; display: grid }
+.map-report .expand { left: 12px; right: auto }
 .preview:hover, .preview:focus-visible { border-color: var(--gold) }
 .preview:hover .expand { color: var(--gold) }
 .viewer .note { margin-top: 14px }
@@ -198,7 +199,7 @@ dialog::backdrop { background: #04090ce8 }
 #close { font-size: 1.75rem }
 .scroll { max-height: calc(96dvh - 106px); overflow: auto; background: var(--black); overscroll-behavior: contain }
 #zoom { width: 100%; max-height: inherit; object-fit: contain; cursor: zoom-in; margin: auto }
-.actual #zoom { width: 1360px; max-width: none; max-height: none; cursor: zoom-out }
+.actual #zoom { width: auto; max-width: none; max-height: none; cursor: zoom-out }
 dialog .note { padding: 10px 15px }
 
 /* Installation and community */
@@ -321,14 +322,17 @@ footer p { font-size: .82rem; color: var(--muted) }
   .legend { gap: 11px }
   .gallery { padding-block: 55px }
   .gallery h2 { margin: 14px 0 24px }
-  .showcase { display: block }
-  .choices { grid-template-columns: repeat(3, 1fr); margin-bottom: 24px }
+  .showcase { display: flex; flex-direction: column-reverse; gap: 20px; align-items: stretch }
+  .choices { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .choices button { font-size: .84rem; padding: 10px 0; justify-content: center; min-height: 46px }
+  .choices button:first-child { grid-column: 1 / -1 }
   .choices button::before { display: none }
   .caption { min-height: 0; padding-bottom: 18px }
   .caption h3 { font-size: 1.57rem }
   .viewer .note { font-size: .77rem }
   .expand { padding: 7px; bottom: 6px; right: 6px }
+  .map-report .expand { left: 6px; bottom: 3px; padding: 4px }
+  .map-report .expand svg { width: 16px; height: 16px }
   .setup { grid-template-columns: auto; gap: 36px }
   .setup h2 { font-size: clamp(2.6rem, 11vw, 3.6rem); margin: 14px 0 18px }
   .invite { flex-direction: column; align-items: flex-start; padding-block: 46px }
