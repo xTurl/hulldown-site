@@ -5,10 +5,14 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
+function health(max, ...readings) {
+  return { max, readings: readings.map(([time, hp]) => ({ time, hp })) };
+}
+
 // Two scenes from the fictional Redshire battle. Sample each sighting
 // separately so the timeline leaves the gaps between them visible.
 function redshireTeams(size) {
-  function tank(name, tankType, bearing, ...sightings) {
+  function tank(name, tankType, bearing, hp, ...sightings) {
     const samples = [];
     for (const path of sightings) {
       for (let i = 1; i < path.length; i++) {
@@ -19,26 +23,29 @@ function redshireTeams(size) {
         }
       }
     }
-    return { name, tankType, samples };
+    return { name, tankType, samples, health: hp };
   }
   const allies = [
-    tank('STB-1', 'mediumTank', 350, [[190, 545, 580], [221, 605, 556], [239, 580, 535], [272, 580, 535]]),
-    tank('IS-7', 'heavyTank', 25, [[190, 760, 665], [221, 808, 534], [272, 875, 510]]),
-    tank('Grille 15', 'AT-SPG', 20, [[190, 325, 713], [272, 340, 700]]),
-    tank('T-100 LT', 'lightTank', 70, [[190, 225, 406], [221, 246, 275], [272, 325, 280]]),
-    tank('Object 277', 'heavyTank', 330, [[190, 905, 560], [221, 910, 430], [272, 925, 435]]),
-    tank('Leopard 1', 'mediumTank', 46, [[190, 320, 520], [272, 385, 391]]),
-    tank('T92 HMC', 'SPG', 10, [[190, 550, 895], [272, 550, 895]]),
-    tank('T110E3', 'AT-SPG', 355, [[190, 731, 745], [272, 775, 660]]),
+    { ...tank('STB-1', 'mediumTank', 350, health(2000, [190, 1520], [232, 1060]),
+      [[190, 545, 580], [221, 605, 556], [239, 580, 535], [272, 580, 535]]), platoon: true },
+    tank('IS-7', 'heavyTank', 25, health(2400, [190, 1640]), [[190, 760, 665], [221, 808, 534], [272, 875, 510]]),
+    tank('Grille 15', 'AT-SPG', 20, health(1800, [190, 1800]), [[190, 325, 713], [272, 340, 700]]),
+    tank('T-100 LT', 'lightTank', 70, health(1500, [190, 538]), [[190, 225, 406], [221, 246, 275], [272, 325, 280]]),
+    tank('Object 277', 'heavyTank', 330, health(2200, [190, 913], [240, 529]), [[190, 905, 560], [221, 910, 430], [272, 925, 435]]),
+    tank('Leopard 1', 'mediumTank', 46, health(1850, [190, 1440]), [[190, 320, 520], [272, 385, 391]]),
+    tank('T92 HMC', 'SPG', 10, health(500, [190, 500]), [[190, 550, 895], [272, 550, 895]]),
+    tank('T110E3', 'AT-SPG', 355, health(2050, [190, 2050]), [[190, 731, 745], [272, 775, 660]]),
   ];
   const contacts = [
-    tank('Object 277', 'heavyTank', 171, [[166, 600, 144], [187, 630, 225]], [[206, 644, 240], [272, 639, 292]]),
-    tank('E 50 M', 'mediumTank', 157, [[43, 489, 251], [55, 422, 207]], [[144, 318, 318], [166, 362, 151]],
+    tank('Object 277', 'heavyTank', 171, health(2200, [166, 2200], [206, 1473], [237, 1024]),
+      [[166, 600, 144], [187, 630, 225]], [[206, 644, 240], [272, 639, 292]]),
+    tank('E 50 M', 'mediumTank', 157, health(2050, [43, 2050], [144, 1546], [196, 801], [214, 412]),
+      [[43, 489, 251], [55, 422, 207]], [[144, 318, 318], [166, 362, 151]],
       [[196, 285, 155], [204, 349, 112], [212, 444, 132], [221, 515, 236], [236, 510, 319]]),
-    tank('T30', 'AT-SPG', 198, [[193, 788, 126], [272, 790, 131]]),
-    tank('IS-7', 'heavyTank', 202, [[205, 889, 262], [235, 876, 307]]),
-    tank('Bat.-Chât. 25 t', 'mediumTank', 235, [[211, 404, 321], [231, 278, 161]]),
-    tank('T110E5', 'heavyTank', 155, [[241, 487, 166], [270, 540, 162]]),
+    tank('T30', 'AT-SPG', 198, health(1650, [193, 1295]), [[193, 788, 126], [272, 790, 131]]),
+    tank('IS-7', 'heavyTank', 202, health(2400, [205, 2010]), [[205, 889, 262], [235, 876, 307]]),
+    tank('Bat.-Chât. 25 t', 'mediumTank', 235, health(1800, [211, 870]), [[211, 404, 321], [231, 278, 161]]),
+    tank('T110E5', 'heavyTank', 155, health(2200, [241, 1805]), [[241, 487, 166], [270, 540, 162]]),
   ];
   return { allies, contacts };
 }
@@ -115,6 +122,7 @@ export function redshireDemo(gameDir) {
     assert(shots.length === 15 && shots[9].ridge, 'Check the firing position after a map update');
     route.find(p => p.time === 221).gunBearing = 338;
     const map = { status: 'ready', size, route: [route], shots, shotsVerified: true, incoming, olderMap: false,
+      health: health(1850, [0, 1850], [68, 1380], [119, 915], [262, 450]),
       ...redshireTeams(size) };
     const { replayTimeline } = load(join(app, 'src/shared/utils/replay-timeline.ts'));
     const { focus } = replayTimeline(map);

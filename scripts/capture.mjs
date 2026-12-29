@@ -127,6 +127,9 @@ async function captureLanguage(lang) {
         await page.clock.runFor(600);
         await page.evaluate(() => document.fonts.ready);
         if (errors.length || await timeline.locator('.marker .gun-direction').count() < 5 ||
+            await timeline.locator('.marker.platoon .hp-ring').count() !== 1 ||
+            await timeline.locator('.marker.red .hp-ring').count() < 3 ||
+            await timeline.locator('.marker.green .hp-ring').count() < 5 ||
             await timeline.evaluate(el => /NaN|undefined|Invalid Date/.test(el.innerText))) {
           throw Error(['Invalid timeline', ...errors].join('\n'));
         }
@@ -139,6 +142,7 @@ async function captureLanguage(lang) {
       await timeline.locator('.enemies button').filter({ hasText: 'E 50 M' }).click();
       await timeline.locator('.marker.focused .gun-direction').waitFor();
       await timeline.locator('.tracking').getByText(/E 50 M/).waitFor();
+      await timeline.locator('.tracking').getByText(/412\/2,?050 HP/).waitFor();
       await saveTimeline('timeline');
     }
   } catch (error) {

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10191e">
   <title>Hulldown — World of Tanks stats and local coaching</title>
-  <meta name="description" content="Review World of Tanks battles on an interactive map. Follow tanks, check flank support and track WN8 and WNX. Free for Windows and Linux.">
+  <meta name="description" content="Review World of Tanks battles on an interactive map. Follow your platoon, check tank HP and flank support, and track WN8 and WNX. Free for Windows and Linux.">
   <link rel="canonical" href="https://hulldown.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hulldown.app/">
   <meta property="og:title" content="Hulldown — World of Tanks stats and local coaching">
-  <meta property="og:description" content="Review World of Tanks battles on an interactive map. Follow tanks, check flank support and track WN8 and WNX. Free for Windows and Linux.">
+  <meta property="og:description" content="Review World of Tanks battles on an interactive map. Follow your platoon, check tank HP and flank support, and track WN8 and WNX. Free for Windows and Linux.">
   <meta property="og:image" content="https://hulldown.app/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo-icon.svg?v=9dd7e4666d49">
   <link rel="stylesheet" href="css/style.css?v=49d2194b7c17">
-  <script defer src="js/i18n.js?v=4ab12c53cf50"></script>
+  <script defer src="js/i18n.js?v=40089cad0fc2"></script>
   <script defer src="js/sample.js?v=caabe40d84c1"></script>
   <script defer src="js/release.js?v=c46043b55d28"></script>
   <script defer src="js/main.js?v=82d9de02ffb5"></script>
@@ -106,10 +106,10 @@
             <p id="viewInfo"></p>
           </div>
           <button class="preview" id="preview" aria-describedby="shot" data-label="open">
-            <img id="shot" width="1090" height="864" loading="lazy" src="screenshots/timeline.png?v=199cf59b5852" alt="Leopard 1 on Redshire at 3:41. A white ring marks the enemy E 50 M in C6. Its red trail leads from the west, and small pointers show gun directions.">
+            <img id="shot" width="1090" height="864" loading="lazy" src="screenshots/timeline.png?v=657e67def210" alt="Redshire at 3:41. A white circle marks the E 50 M in C6 with 412 of 2,050 HP left. The amber STB-1 in F7 is your platoon mate, 96 m away.">
             <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </button>
-          <p class="note" data-i18n="demo">Hulldown 1.14.1 · Sample data</p>
+          <p class="note" data-i18n="demo">Hulldown 1.14.2 · Sample data</p>
         </div>
       </div>
     </section>
@@ -120,7 +120,7 @@
           <p class="kicker" data-i18n="navCode">Open source &amp; privacy</p>
           <h2><span data-i18n="adviceTitle">Your replays</span> <em data-i18n="adviceEnd">stay on your PC.</em></h2>
           <p data-i18n="localFiles">Hulldown reads battle files on your PC and keeps your history in a local database. No Hulldown account required.</p>
-          <p data-i18n="online">Coach reviews your battles locally. The app gets public stats from Wargaming and rating tables from XVM and Tomato.gg.</p>
+          <p data-i18n="online">Coach reviews your battles locally. Open Settings → About → Data sources and credits for links to Wargaming (public stats), XVM (WN8) and Tomato.gg (WNX).</p>
           <a class="under" data-page="privacy/index.html" href="privacy/index.html" data-i18n="privacy">Privacy policy</a>
         </div>
         <div class="repository">
@@ -204,6 +204,10 @@
             <p data-i18n="a8">Select an ally or enemy on the map or in the team lists to follow up to 20 seconds of movement. The trail stops when your replay loses contact. The small pointer shows the approximate gun direction when available. It cannot tell you who the player was aiming at. Open Legend to hide the pointers.</p>
           </details>
           <details>
+            <summary data-i18n="q10">What do the rings and colors mean?</summary>
+            <p data-i18n="a10">The colored arc shows the fraction of HP left at that moment. Select a tank for exact numbers. A missing ring means the replay could not confirm HP. Your platoon mates are amber, other allies are green and enemies are red. A white circle marks the tank you’re tracking. You can turn off HP rings in Legend.</p>
+          </details>
+          <details>
             <summary data-i18n="q9">How does Coach check my flank?</summary>
             <p data-i18n="a9">The map groups tanks by rows or columns based on team starting positions. Use Change split to switch. Coach can flag a loss of support within 150 m and suggest a nearby ally to regroup with. Check the terrain yourself before choosing a route.</p>
           </details>
@@ -276,7 +280,7 @@
       <button id="close" autofocus data-label="close">×</button>
     </div>
     <div class="scroll" tabindex="0"></div>
-    <p class="note" data-i18n="demo">Hulldown 1.14.1 · Sample data</p>
+    <p class="note" data-i18n="demo">Hulldown 1.14.2 · Sample data</p>
   </dialog>
 </body>
 </html>

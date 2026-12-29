@@ -29,7 +29,7 @@ To refresh all fifteen views, set `WOT_DIR` to the WoT client folder containing 
 WOT_DIR="/path/to/World of Tanks/eu" CHROME_PATH=/usr/bin/chromium node scripts/capture.mjs
 ```
 
-The Redshire example uses the last battle in the sample session. The route, team positions, gun directions and events are fictional. Hulldown reads the local map and elevation and computes the terrain advice for shot 10. The timeline follows an E 50 M at 3:41. Coach flags the loss of nearby support at 4:09, before the IS-7 hit at 4:22. The script reads no player profiles or replays and writes only the rendered screenshots.
+The Redshire example uses the last battle in the sample session. The route, team positions, platoon, HP readings, gun directions and events are fictional. Hulldown reads the local map and elevation and computes the terrain advice for shot 10. At 3:41 the tracked E 50 M has 412 of 2,050 HP left. The amber STB-1 is a platoon mate. Coach flags the loss of nearby support at 4:09, before the IS-7 hit at 4:22. The script reads no player profiles or replays and writes only the rendered screenshots.
 
 Check both languages, the gallery captions and the map dimensions in `js/main.js` after map or UI changes. Update the version in the sample data notice and `scripts/demo.mjs` together, then run the asset version script.
 
