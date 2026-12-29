@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Hulldown · World of Tanks · WN8, WR, DMG">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo-icon.svg?v=9dd7e4666d49">
-  <link rel="stylesheet" href="css/style.css?v=62429e2f84d9">
-  <script defer src="js/i18n.js?v=69849ce36d01"></script>
+  <link rel="stylesheet" href="css/style.css?v=3bc6b7dcb5be">
+  <script defer src="js/i18n.js?v=ffb07eda6772"></script>
   <script defer src="js/sample.js?v=caabe40d84c1"></script>
   <script defer src="js/release.js?v=c46043b55d28"></script>
   <script defer src="js/main.js?v=2ef80f6bd74e"></script>
@@ -148,7 +148,7 @@
         <div>
           <p class="kicker" data-i18n="download">Download</p>
           <h2 data-i18n="installer">Choose your system</h2>
-          <p class="systems">Windows 10 / 11 x64 · Linux x64 · <span data-i18n="free">Free</span></p>
+          <p class="systems">Windows 10 / 11 x64 · Linux x64</p>
           <p class="language" data-i18n="language">Choose English or Polish during setup or in the player menu.</p>
           <div class="packages">
             <a id="installer" class="primary" href="https://github.com/xTurl/Hulldown-releases/releases/latest/download/Hulldown-Setup.exe">
@@ -172,7 +172,6 @@
             <li data-i18n="step3">No replays yet? Play one battle and stay until it ends.</li>
             <li data-i18n="step4">Choose the replays folder inside your WoT installation and confirm your nickname and region.</li>
           </ol>
-          <p data-i18n="caveat">Left a battle early? Once it ends, try opening its result in the WoT garage and choose Retry scan in Hulldown.</p>
         </div>
       </div>
     </section>
@@ -197,20 +196,12 @@
             <p data-i18n="a2">Hulldown runs as a separate desktop app. It reads files the game saves and writes its own database outside the game folder.</p>
           </details>
           <details>
-            <summary data-i18n="q3">Why can I see stats but no Coach review?</summary>
-            <p data-i18n="a3">Totals can include estimates from tank counters. Coach and drills need a full report for a single vehicle in a Random Battle. Hulldown checks the replay and matching garage reports when it scans. Recovery depends on what WoT saves. Opening Statistics in Hulldown only shows the data already imported.</p>
-          </details>
-          <details>
             <summary data-i18n="q6">Can I see where I fired?</summary>
             <p data-i18n="a6">Open Coach for a supported recording to follow your route, shots and incoming hits. Keep the original replay in the replays folder inside your WoT installation so Hulldown can read the local map files.</p>
           </details>
           <details>
-            <summary data-i18n="q4">Do you upload my replays?</summary>
-            <p data-i18n="a4">Replay files stay on your computer. Hulldown requests public player and vehicle data from Wargaming. The local coach works from the reports on your PC.</p>
-          </details>
-          <details>
-            <summary data-i18n="q5">What happened to the shared AI coach?</summary>
-            <p data-i18n="a5">Version 1.13.0 uses local rules. Earlier reports stay on your computer. The shared AI service has closed. Older versions can still make paid requests with a saved Claude key. You can remove it in Settings → Data &amp; privacy after updating.</p>
+            <summary data-i18n="q4">Does any data from my replays leave my computer?</summary>
+            <p data-i18n="a4">Your replays, routes and Coach reports stay on your computer. When you search for a player, Hulldown sends the nickname to Wargaming. To fetch public stats, it sends your account ID and, when needed, vehicle IDs.</p>
           </details>
           <details>
             <summary data-i18n="q7">How do WN8 and WNX work?</summary>
@@ -219,10 +210,6 @@
           <details>
             <summary data-i18n="q9">How do I report a missing battle?</summary>
             <p data-i18n="a9">Press Ctrl+Shift+M when you notice the problem. In Settings → Diagnostics, preview the report and save a TXT file. Review it before sharing it privately with the developer. Nothing is sent automatically.</p>
-          </details>
-          <details>
-            <summary data-i18n="q8">How do I update Hulldown?</summary>
-            <p data-i18n="a8">When an update is available, follow the link in the app or download it here. Close Hulldown. On Windows run the new installer. On Linux extract the new ZIP into a fresh folder and run bash install.sh again if you use the menu shortcut. Your history is stored separately.</p>
           </details>
       </div>
     </section>
