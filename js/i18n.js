@@ -93,8 +93,6 @@ const text = {
   linuxHelp: ["On Linux, extract the ZIP and open its folder in a terminal. Run ./hulldown for portable use or bash install.sh to add it to the app menu.", "Na Linuksie rozpakuj ZIP i otwórz jego folder w terminalu. Uruchom ./hulldown lub wpisz bash install.sh, żeby dodać program do menu aplikacji."],
   q6: ["Can I see where I fired?", "Czy zobaczę na mapie, skąd strzelałem?"],
   a6: ["Open Coach for a supported recording to follow your route, shots and incoming hits. Keep the original replay in the replays folder inside your WoT installation so Hulldown can read the local map files.", "Otwórz Trenera przy obsługiwanej powtórce. Zobaczysz trasę, miejsca strzałów i otrzymane trafienia. Zachowaj oryginalną powtórkę w folderze replays w katalogu WoT, żeby Hulldown mógł odczytać lokalne pliki mapy."],
-  q9: ["How do I report a missing battle?", "Jak zgłosić problem z brakującą bitwą?"],
-  a9: ["Press Ctrl+Shift+M when you notice the problem. In Settings → Diagnostics, preview the report and save a TXT file. Review it before sharing it privately with the developer. Nothing is sent automatically.", "Gdy zauważysz problem, naciśnij Ctrl+Shift+M. W Ustawieniach otwórz Diagnostykę, sprawdź podgląd i zapisz plik TXT. Przejrzyj go przed wysłaniem autorowi w prywatnej wiadomości. Aplikacja nie wysyła go automatycznie."],
   top: ['Back to top', 'Wróć na górę'],
 };
 
