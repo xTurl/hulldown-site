@@ -322,7 +322,7 @@ footer p { font-size: .82rem; color: var(--muted) }
   .showcase { display: flex; flex-direction: column-reverse; gap: 20px; align-items: stretch }
   .choices { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .choices button { font-size: .84rem; padding: 10px 0; justify-content: center; min-height: 46px }
-  .choices button:first-child { grid-column: 1 / -1 }
+  .choices button span { text-align: center; text-wrap: balance }
   .choices button::before { display: none }
   .caption { min-height: 0; padding-bottom: 18px }
   .caption h3 { font-size: 1.57rem }

@@ -19,17 +19,19 @@ CHROME_PATH=/usr/bin/chromium node scripts/capture.mjs ../Hulldown/.vite/rendere
 
 If Playwright Core is already installed elsewhere, skip the install and set `PLAYWRIGHT_PATH` to the absolute path of its package directory. The renderer path above is the default when the repositories are siblings.
 
-The script opens the built renderer in Chromium with a fictional account and blocks requests outside the local bundle. The default run captures twelve views in English and Polish and keeps the existing map reports. Set SCREENSHOT_DIR to preview changes outside the public gallery.
+The script opens the built renderer in Chromium with a fictional account and blocks requests outside the local bundle. The default run captures twelve views in English and Polish and keeps the three existing map reports. Set `SCREENSHOT_DIR` to preview changes outside the public gallery.
 
 ### Coach on the map
 
-To refresh all thirteen views, set `WOT_DIR` to the WoT client folder containing `res/packages`. The app source defaults to the sibling Hulldown repository. Set `HULLDOWN_SOURCE` to use another checkout with its locked dependencies installed.
+To refresh all fifteen views, set `WOT_DIR` to the WoT client folder containing `res/packages`. The app source defaults to the sibling Hulldown repository. Set `HULLDOWN_SOURCE` to use another checkout with its locked dependencies installed.
 
 ```sh
 WOT_DIR="/path/to/World of Tanks/eu" CHROME_PATH=/usr/bin/chromium node scripts/capture.mjs
 ```
 
-The Redshire example uses the last battle in the sample session. The route and battle events are fictional. Hulldown reads the local map and elevation and computes the terrain advice for shot 10. The script reads no player profiles or replays and writes only the rendered screenshots. Verify both languages, the highlighted shot and the gallery caption after map or UI changes. Keep the sample data notice and run the asset version script.
+The Redshire example uses the last battle in the sample session. The route, team positions, gun directions and events are fictional. Hulldown reads the local map and elevation and computes the terrain advice for shot 10. The timeline follows an E 50 M at 3:41. Coach flags the loss of nearby support at 4:09, before the IS-7 hit at 4:22. The script reads no player profiles or replays and writes only the rendered screenshots.
+
+Check both languages, the gallery captions and the map dimensions in `js/main.js` after map or UI changes. Update the version in the sample data notice and `scripts/demo.mjs` together, then run the asset version script.
 
 ## Layout review
 

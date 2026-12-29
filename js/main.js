@@ -53,6 +53,13 @@ byId('next').onclick = () => showBattle(selectedBattle + 1);
 
 // Keep every gallery image on the same revision as the initial preview.
 const galleryVersion = new URL(byId('shot').src).search;
+// Report screenshots use the dialog's own dimensions. Center the map
+// column when a phone opens the image at its original resolution.
+const reports = {
+  timeline: { height: [864, 864], alt: 'timelineAlt', mapX: .26 },
+  support: { height: [864, 864], alt: 'supportAlt', mapX: .26 },
+  'battle-map': { height: [1035, 1034], alt: 'mapAlt', mapX: .74 },
+};
 let selectedView = 0;
 const dialog = byId('lightbox');
 const scrollArea = dialog.querySelector('.scroll');
@@ -76,9 +83,9 @@ const tabs = views.map((view, i) => {
 function actualSize(enabled) {
   byId('size').setAttribute('aria-pressed', String(enabled));
   scrollArea.classList.toggle('actual', enabled);
-  // The actual-size view opens on the map column, even on a narrow phone.
-  if (enabled && views[selectedView][0] === 'battle-map') {
-    scrollArea.scrollTo(zoom.clientWidth * .74 - scrollArea.clientWidth / 2,
+  const report = reports[views[selectedView][0]];
+  if (enabled && report) {
+    scrollArea.scrollTo(zoom.clientWidth * report.mapX - scrollArea.clientWidth / 2,
       zoom.clientHeight * .42 - scrollArea.clientHeight / 2);
   } else {
     scrollArea.scrollTo(0, 0);
@@ -92,11 +99,11 @@ function showView(index) {
   byId('viewTitle').textContent = local(title);
   byId('viewInfo').textContent = local(info);
   const shot = byId('shot');
-  const map = file === 'battle-map';
-  byId('preview').classList.toggle('map-report', map);
-  shot.width = map ? 1090 : 1360;
-  shot.height = map ? local([1033, 1032]) : 880;
-  shot.alt = map ? t('mapAlt') : 'Hulldown · ' + local(name);
+  const report = reports[file];
+  byId('preview').classList.toggle('map-report', !!report);
+  shot.width = report ? 1090 : 1360;
+  shot.height = report ? local(report.height) : 880;
+  shot.alt = report ? t(report.alt) : 'Hulldown · ' + local(name);
   shot.src = src;
   tabs.forEach((tab, i) => {
     tab.querySelector('span').textContent = local(views[i][1]);

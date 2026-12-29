@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10191e">
   <title>Hulldown — World of Tanks stats and local coaching</title>
-  <meta name="description" content="Review your World of Tanks route, shots and incoming hits on the map with a local coach. Track WN8 and WNX and practise over five battles. Free for Windows and Linux.">
+  <meta name="description" content="Review World of Tanks battles on an interactive map. Follow tanks, check flank support and track WN8 and WNX. Free for Windows and Linux.">
   <link rel="canonical" href="https://hulldown.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hulldown.app/">
   <meta property="og:title" content="Hulldown — World of Tanks stats and local coaching">
-  <meta property="og:description" content="Review your World of Tanks route, shots and incoming hits on the map with a local coach. Track WN8 and WNX and practise over five battles. Free for Windows and Linux.">
+  <meta property="og:description" content="Review World of Tanks battles on an interactive map. Follow tanks, check flank support and track WN8 and WNX. Free for Windows and Linux.">
   <meta property="og:image" content="https://hulldown.app/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hulldown · World of Tanks · WN8, WR, DMG">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo-icon.svg?v=9dd7e4666d49">
-  <link rel="stylesheet" href="css/style.css?v=3bc6b7dcb5be">
-  <script defer src="js/i18n.js?v=1718eb48b18d"></script>
+  <link rel="stylesheet" href="css/style.css?v=49d2194b7c17">
+  <script defer src="js/i18n.js?v=4ab12c53cf50"></script>
   <script defer src="js/sample.js?v=caabe40d84c1"></script>
   <script defer src="js/release.js?v=c46043b55d28"></script>
-  <script defer src="js/main.js?v=2ef80f6bd74e"></script>
+  <script defer src="js/main.js?v=82d9de02ffb5"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" width="0" height="0">
@@ -58,7 +58,7 @@
         <div class="copy">
           <p class="kicker" data-i18n="product">World of Tanks session tracker</p>
           <h1><span data-i18n="question">How did</span><em data-i18n="today">you do?</em></h1>
-          <p class="lead" data-i18n="lead">Check your WN8 and WNX after battle. Follow your route on the map with Coach and see where you fired, took hits and could have used the terrain for cover.</p>
+          <p class="lead" data-i18n="lead">Check your WN8 and WNX after battle. Replay the fight on the map with Coach. See who was on your flank and when you could have fallen back.</p>
           <div class="actions">
             <a class="primary" href="#download"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="heroCta">Get Hulldown</span></a>
             <a class="tour" href="#battle-map"><span data-i18n="tour">See the map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -106,10 +106,10 @@
             <p id="viewInfo"></p>
           </div>
           <button class="preview" id="preview" aria-describedby="shot" data-label="open">
-            <img id="shot" width="1090" height="1033" loading="lazy" src="screenshots/battle-map.png?v=b023878b7617" alt="Coach report with the route and firing positions of a Leopard 1 on Redshire">
+            <img id="shot" width="1090" height="864" loading="lazy" src="screenshots/timeline.png?v=199cf59b5852" alt="Leopard 1 on Redshire at 3:41. A white ring marks the enemy E 50 M in C6. Its red trail leads from the west, and small pointers show gun directions.">
             <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </button>
-          <p class="note" data-i18n="demo">Hulldown 1.13.0 · Sample data</p>
+          <p class="note" data-i18n="demo">Hulldown 1.14.1 · Sample data</p>
         </div>
       </div>
     </section>
@@ -196,8 +196,16 @@
             <p data-i18n="a2">Hulldown runs as a separate desktop app. It reads files the game saves and writes its own database outside the game folder.</p>
           </details>
           <details>
-            <summary data-i18n="q6">Can I see where I fired?</summary>
-            <p data-i18n="a6">Open Coach for a supported recording to follow your route, shots and incoming hits. Keep the original replay in the replays folder inside your WoT installation so Hulldown can read the local map files.</p>
+            <summary data-i18n="q6">How do I replay a battle on the map?</summary>
+            <p data-i18n="a6">Open a supported Random Battle report and select Battle timeline. Coach explains why it paused at that moment. Choose Go to start or replay the previous five seconds. Keep the original replay in the replays folder inside your WoT installation so Hulldown can load the map.</p>
+          </details>
+          <details>
+            <summary data-i18n="q8">What can I see about other tanks?</summary>
+            <p data-i18n="a8">Select an ally or enemy on the map or in the team lists to follow up to 20 seconds of movement. The trail stops when your replay loses contact. The small pointer shows the approximate gun direction when available. It cannot tell you who the player was aiming at. Open Legend to hide the pointers.</p>
+          </details>
+          <details>
+            <summary data-i18n="q9">How does Coach check my flank?</summary>
+            <p data-i18n="a9">The map groups tanks by rows or columns based on team starting positions. Use Change split to switch. Coach can flag a loss of support within 150 m and suggest a nearby ally to regroup with. Check the terrain yourself before choosing a route.</p>
           </details>
           <details>
             <summary data-i18n="q4">Does any data from my replays leave my computer?</summary>
@@ -205,7 +213,7 @@
           </details>
           <details>
             <summary data-i18n="q7">How do WN8 and WNX work?</summary>
-            <p data-i18n="a7">WN8 uses XVM reference values. WNX uses Tomato.gg values and includes assistance. Each rating shows how many battles count. In the lab, change past results or model the next 5, 10 or 20 battles before setting a training target.</p>
+            <p data-i18n="a7">WN8 uses XVM reference values. WNX uses Tomato.gg values and includes assistance. In the player menu, compare how many battles count toward each rating with your WG account total. In the lab, model your next 5, 10 or 20 battles before setting a training target.</p>
           </details>
       </div>
     </section>
@@ -268,7 +276,7 @@
       <button id="close" autofocus data-label="close">×</button>
     </div>
     <div class="scroll" tabindex="0"></div>
-    <p class="note" data-i18n="demo">Hulldown 1.13.0 · Sample data</p>
+    <p class="note" data-i18n="demo">Hulldown 1.14.1 · Sample data</p>
   </dialog>
 </body>
 </html>

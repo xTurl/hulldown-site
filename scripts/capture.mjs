@@ -118,6 +118,28 @@ async function captureLanguage(lang) {
       }
       images.set(label('battle-map', 'battle-map-pl'), await report.screenshot({ animations: 'disabled' }));
       console.log(lang, 'battle-map');
+
+      await page.setViewportSize({ width: 1160, height: 960 });
+      await report.getByRole('button', { name: label('Battle timeline', 'Przebieg bitwy'), exact: true }).click();
+      const timeline = report.locator('.playback');
+      const saveTimeline = async name => {
+        await page.mouse.move(1, 1);
+        await page.clock.runFor(600);
+        await page.evaluate(() => document.fonts.ready);
+        if (errors.length || await timeline.locator('.marker .gun-direction').count() < 5 ||
+            await timeline.evaluate(el => /NaN|undefined|Invalid Date/.test(el.innerText))) {
+          throw Error(['Invalid timeline', ...errors].join('\n'));
+        }
+        images.set(name + (pl ? '-pl' : ''), await report.screenshot({ animations: 'disabled' }));
+        console.log(lang, name);
+      };
+      await timeline.locator('.opening').waitFor();
+      await saveTimeline('support');
+      await timeline.getByRole('slider').fill('221');
+      await timeline.locator('.enemies button').filter({ hasText: 'E 50 M' }).click();
+      await timeline.locator('.marker.focused .gun-direction').waitFor();
+      await timeline.locator('.tracking').getByText(/E 50 M/).waitFor();
+      await saveTimeline('timeline');
     }
   } catch (error) {
     console.error(errors, (await page.locator('body').innerText()).slice(-1450));

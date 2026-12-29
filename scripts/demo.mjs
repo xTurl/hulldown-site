@@ -209,7 +209,7 @@ export function setupDemo({ session, lang }) {
     [17, 10, -46207], [14, 8, 67623], [11, 6, 43602], [8, 4, 19894],
   ];
   window.api = {
-    getAppVersion: async () => '1.13.0', getConfig: async () => cfg, getWhatsNew: async () => ({ show: false }), detectAllPlayers: async () => [],
+    getAppVersion: async () => '1.14.1', getConfig: async () => cfg, getWhatsNew: async () => ({ show: false }), detectAllPlayers: async () => [],
     checkForUpdates: async () => null,
     scanReplays: async () => ({ added: 0, skipped: results.length, errors: 0, backfilled: 0 }),
     getTankList: async () => tanks,

@@ -5,6 +5,44 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
+// Two scenes from the fictional Redshire battle. Sample each sighting
+// separately so the timeline leaves the gaps between them visible.
+function redshireTeams(size) {
+  function tank(name, tankType, bearing, ...sightings) {
+    const samples = [];
+    for (const path of sightings) {
+      for (let i = 1; i < path.length; i++) {
+        const [start, x, y] = path[i - 1], [end, u, v] = path[i];
+        for (let time = start; time < end; time += .25) {
+          const part = (time - start) / (end - start);
+          samples.push({ time, x: (x + (u - x) * part) / size, y: (y + (v - y) * part) / size, gunBearing: bearing });
+        }
+      }
+    }
+    return { name, tankType, samples };
+  }
+  const allies = [
+    tank('STB-1', 'mediumTank', 350, [[190, 545, 580], [221, 605, 556], [239, 580, 535], [272, 580, 535]]),
+    tank('IS-7', 'heavyTank', 25, [[190, 760, 665], [221, 808, 534], [272, 875, 510]]),
+    tank('Grille 15', 'AT-SPG', 20, [[190, 325, 713], [272, 340, 700]]),
+    tank('T-100 LT', 'lightTank', 70, [[190, 225, 406], [221, 246, 275], [272, 325, 280]]),
+    tank('Object 277', 'heavyTank', 330, [[190, 905, 560], [221, 910, 430], [272, 925, 435]]),
+    tank('Leopard 1', 'mediumTank', 46, [[190, 320, 520], [272, 385, 391]]),
+    tank('T92 HMC', 'SPG', 10, [[190, 550, 895], [272, 550, 895]]),
+    tank('T110E3', 'AT-SPG', 355, [[190, 731, 745], [272, 775, 660]]),
+  ];
+  const contacts = [
+    tank('Object 277', 'heavyTank', 171, [[166, 600, 144], [187, 630, 225]], [[206, 644, 240], [272, 639, 292]]),
+    tank('E 50 M', 'mediumTank', 157, [[43, 489, 251], [55, 422, 207]], [[144, 318, 318], [166, 362, 151]],
+      [[196, 285, 155], [204, 349, 112], [212, 444, 132], [221, 515, 236], [236, 510, 319]]),
+    tank('T30', 'AT-SPG', 198, [[193, 788, 126], [272, 790, 131]]),
+    tank('IS-7', 'heavyTank', 202, [[205, 889, 262], [235, 876, 307]]),
+    tank('Bat.-Chât. 25 t', 'mediumTank', 235, [[211, 404, 321], [231, 278, 161]]),
+    tank('T110E5', 'heavyTank', 155, [[241, 487, 166], [270, 540, 162]]),
+  ];
+  return { allies, contacts };
+}
+
 export function redshireDemo(gameDir) {
   const app = resolve(process.env.HULLDOWN_SOURCE || fileURLToPath(new URL('../../Hulldown', import.meta.url)));
   const require = createRequire(join(app, 'package.json'));
@@ -75,7 +113,12 @@ export function redshireDemo(gameDir) {
       ...route.find(p => p.time === time), lost, name: context.opponents[index].name, tankId: index + 1,
     }));
     assert(shots.length === 15 && shots[9].ridge, 'Check the firing position after a map update');
-    const map = { status: 'ready', size, route: [route], shots, shotsVerified: true, incoming, olderMap: false };
+    route.find(p => p.time === 221).gunBearing = 338;
+    const map = { status: 'ready', size, route: [route], shots, shotsVerified: true, incoming, olderMap: false,
+      ...redshireTeams(size) };
+    const { replayTimeline } = load(join(app, 'src/shared/utils/replay-timeline.ts'));
+    const { focus } = replayTimeline(map);
+    assert(focus.support?.hit?.time === 262 && focus.maneuver, 'Expected a retreat before the IS-7 hit');
     return { map, rgba: Buffer.from(background).toString('base64'), reports };
   });
 }
