@@ -205,5 +205,9 @@ function setLanguage(lang, remember = false) {
   document.querySelector('meta[property="og:description"]').content = description;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.label)));
+  const languageButton = document.activeElement?.closest('[data-lang]');
   document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.lang === lang)));
+  if (languageButton && !languageButton.getClientRects().length) {
+    document.querySelector('.langs [aria-pressed=false]')?.focus({ preventScroll: true });
+  }
 }

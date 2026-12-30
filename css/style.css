@@ -65,7 +65,7 @@ h1, h2, .wordmark {
 /* Navigation */
 #hamburger { display: none; place-items: center }
 header { background: #16191e; position: sticky; top: 0; z-index: 4; border-bottom: 1px solid var(--line) }
-.mast { height: var(--header); gap: clamp(12px, 2vw, 32px) }
+.mast { height: var(--header); gap: 14px; white-space: nowrap }
 .wordmark { font-size: 1.8rem; letter-spacing: -.01em; gap: 8px; min-height: 44px }
 .wordmark img { width: 40px }
 nav .mobile-download { display: none }
@@ -73,7 +73,7 @@ nav { height: 100%; margin-left: 10px }
 nav a, .back, .under { display: inline-flex; align-items: center; min-height: 44px; font-size: .89rem }
 nav a {
   color: var(--muted); height: 100%; gap: 9px; font-weight: 700;
-  padding-inline: clamp(12px, 1.22vw, 20px); border-bottom: 3px solid transparent; padding-top: 3px;
+  min-width: 44px; padding-inline: 12px; border-bottom: 3px solid transparent; padding-top: 3px;
 }
 nav svg { width: 18px; height: 18px }
 nav a[aria-current] {
@@ -84,6 +84,13 @@ nav a:hover, .back:hover, .under:hover { color: var(--accent) }
 .langs { position: relative; margin-left: auto; font-size: .84rem; font-weight: bold; color: var(--muted) }
 .langs::after { content: "/"; position: absolute; left: 50%; transform: translateX(-50%); color: #626976 }
 .langs [aria-pressed=true], .langs button:hover { color: var(--accent) }
+.source-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; padding: 8px 15px; border-radius: 7px;
+  font-size: .9rem; font-weight: 700; white-space: nowrap;
+  color: #80ebc8; background: #60d9b110; border: 1px solid #60d9b18c;
+}
+.source-link:hover, .source-link:focus-visible { color: #afffe5; background: #60d9b122; border-color: #60d9b1 }
 .outline, .primary, .tour {
   width: fit-content; min-height: 44px; text-align: center; justify-content: center;
   font-weight: 700; font-size: .93rem; gap: 10px; padding: 8px 20px; border-radius: 7px;
@@ -388,6 +395,7 @@ details[open] summary, summary:hover { color: var(--accent) }
 /* Keep the gun clear of the headline and all three tanks on the ridge.
    Beyond the artwork, extend the light into the margins at full width. */
 @media (min-width: 1560px) {
+  nav a { padding-inline: clamp(12px, 1vw - 3px, 18px) }
   .wrap { width: min(100% - var(--gutter) * 2, clamp(74rem, 58rem + 16vw, 82rem)) }
   #home {
     --scene: clamp(1540px, 1230px + 20vw, 1680px);
@@ -413,11 +421,14 @@ details[open] summary, summary:hover { color: var(--accent) }
     mask-image: linear-gradient(90deg, transparent, #0003 20%, #0007 39%, black 70% 85%, #000a 92%, #0002 97%, transparent);
   }
 }
-@media (max-width: 1160px) {
-  .mast { gap: 14px }
+@media (max-width: 1320px) {
+  .mast { gap: 10px }
+  .source-link { padding-inline: 12px; font-size: .87rem }
+  .mast .primary { padding-inline: 14px }
   nav { margin-left: 0 }
   nav a { padding-inline: 10px; font-size: .84rem; gap: 6px }
-  .mast .primary { padding-inline: 14px }
+}
+@media (max-width: 1160px) {
   .summary dl > div { padding-inline: 2.8% }
   .actions a { font-size: .93rem; padding-inline: 17px }
   .copy .kicker { font-size: .72rem }
@@ -430,8 +441,15 @@ details[open] summary, summary:hover { color: var(--accent) }
   .chart-body { margin-top: 20px }
   .showcase { grid-template-columns: 26% minmax(0, 1fr); gap: 4% }
 }
-@media (min-width: 901px) and (max-width: 1030px) {
+@media (min-width: 901px) and (max-width: 1199px) {
   nav svg { display: none }
+}
+@media (min-width: 901px) and (max-width: 1059px) {
+  .mast .wordmark { font-size: 1.54rem; gap: 5px }
+  .mast .wordmark img { width: 32px }
+  .mast .primary svg { display: none }
+  nav a { padding-inline: 7px; justify-content: center }
+  .mast { gap: 7px; width: max(854px, 90%) }
 }
 @media (max-width: 960px) {
   .summary { flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 0 20px }
@@ -567,7 +585,15 @@ details[open] summary, summary:hover { color: var(--accent) }
   .score { margin: 10px 0 5px }
   .invite { padding-bottom: 38vw }
 }
+@media (max-width: 510px) {
+  .mast { gap: 3px; width: calc(100% - 24px) }
+  .mast .wordmark { font-size: 1.32rem; gap: 4px }
+  .mast .wordmark img { width: 28px }
+  .source-link { font-size: .79rem; padding: 6px 9px; gap: 6px }
+  .source-link img { width: 18px }
+}
 @media (max-width: 430px) {
+  .langs [aria-pressed=true], .langs::after { display: none }
   .actions a { padding: 9px 10px; font-size: .86rem; flex: 1 0 auto; gap: 7px }
   .copy .lead { font-size: .95rem }
   .copy .note { font-size: .78rem; column-gap: 12px }
@@ -577,10 +603,14 @@ details[open] summary, summary:hover { color: var(--accent) }
 @media (max-width: 400px) {
   .project-facts { margin-bottom: 0 }
 }
+@media (max-width: 380px) {
+  .mast { gap: 0 }
+  .mast .wordmark { font-size: 1.16rem }
+  .source-link { padding-inline: 6px }
+}
 @media (max-width: 370px) {
   .wordmark { font-size: 1.29rem; gap: 4px }
   .wordmark img { width: 28px }
-  .mast { gap: 0 }
   .actions a { font-size: .8rem; padding-inline: 8px }
   .tour svg { display: none }
   .session-label h2 { font-size: 1.055rem }
@@ -591,6 +621,10 @@ details[open] summary, summary:hover { color: var(--accent) }
   .summary dl > div { padding-left: 9px }
   .stepper { right: 2px }
   #plot b { font-size: .78rem; padding-inline: 3px }
+}
+@media (max-width: 355px) {
+  .mast .wordmark img { display: none }
+  .mast .wordmark { font-size: 1.2rem }
 }
 @media (forced-colors: active) {
   summary::after { forced-color-adjust: none; color: ButtonText }
