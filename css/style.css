@@ -320,7 +320,7 @@ footer p { font-size: .82rem; color: var(--muted) }
   .gallery { padding-block: 55px }
   .gallery h2 { margin: 14px 0 24px }
   .showcase { display: flex; flex-direction: column-reverse; gap: 20px; align-items: stretch }
-  .choices { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .choices { grid-template-columns: repeat(4, minmax(0, 1fr)) }
   .choices button { font-size: .84rem; padding: 10px 0; justify-content: center; min-height: 46px }
   .choices button span { text-align: center; text-wrap: balance }
   .choices button::before { display: none }
@@ -366,6 +366,9 @@ footer p { font-size: .82rem; color: var(--muted) }
   .legend span { gap: 4px }
   .gallery h2 { font-size: 2.35rem }
   .choices button { font-size: .8rem }
+}
+@media (max-width: 560px) {
+  .choices { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (max-width: 374px) {
   :root { --gutter: 16px }

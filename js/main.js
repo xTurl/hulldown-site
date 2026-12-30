@@ -53,12 +53,12 @@ byId('next').onclick = () => showBattle(selectedBattle + 1);
 
 // Keep every gallery image on the same revision as the initial preview.
 const galleryVersion = new URL(byId('shot').src).search;
-// Report screenshots use the dialog's own dimensions. Center the map
-// column when a phone opens the image at its original resolution.
-const reports = {
-  timeline: { height: [864, 864], alt: 'timelineAlt', mapX: .26 },
-  support: { height: [864, 864], alt: 'supportAlt', mapX: .26 },
-  'battle-map': { height: [1035, 1034], alt: 'mapAlt', mapX: .74 },
+// Each battle page has a different height. Center the map on mobile at actual size.
+const screenshots = {
+  timeline: { width: 1350, height: 938, alt: 'timelineAlt', mapX: .29 },
+  support: { width: 1350, height: 942, alt: 'supportAlt', mapX: .29 },
+  equipment: { width: 1360, height: 1060, alt: 'equipmentAlt' },
+  'battle-map': { width: 1350, height: 1260, alt: 'mapAlt', mapX: .27 },
 };
 let selectedView = 0;
 const dialog = byId('lightbox');
@@ -83,9 +83,9 @@ const tabs = views.map((view, i) => {
 function actualSize(enabled) {
   byId('size').setAttribute('aria-pressed', String(enabled));
   scrollArea.classList.toggle('actual', enabled);
-  const report = reports[views[selectedView][0]];
-  if (enabled && report) {
-    scrollArea.scrollTo(zoom.clientWidth * report.mapX - scrollArea.clientWidth / 2,
+  const mapX = screenshots[views[selectedView][0]]?.mapX;
+  if (enabled && mapX) {
+    scrollArea.scrollTo(zoom.clientWidth * mapX - scrollArea.clientWidth / 2,
       zoom.clientHeight * .42 - scrollArea.clientHeight / 2);
   } else {
     scrollArea.scrollTo(0, 0);
@@ -98,12 +98,15 @@ function showView(index) {
   const src = 'screenshots/' + file + (currentLang === 'pl' ? '-pl.png' : '.png') + galleryVersion;
   byId('viewTitle').textContent = local(title);
   byId('viewInfo').textContent = local(info);
+  document.querySelectorAll('[data-gallery-source]').forEach(label => {
+    label.textContent = t(file === 'equipment' ? 'equipmentSource' : 'demo');
+  });
   const shot = byId('shot');
-  const report = reports[file];
-  byId('preview').classList.toggle('map-report', !!report);
-  shot.width = report ? 1090 : 1360;
-  shot.height = report ? local(report.height) : 880;
-  shot.alt = report ? t(report.alt) : 'Hulldown · ' + local(name);
+  const frame = screenshots[file];
+  byId('preview').classList.toggle('map-report', !!frame?.mapX);
+  shot.width = frame?.width ?? 1360;
+  shot.height = frame?.height ?? 880;
+  shot.alt = frame ? t(frame.alt) : 'Hulldown · ' + local(name);
   shot.src = src;
   tabs.forEach((tab, i) => {
     tab.querySelector('span').textContent = local(views[i][1]);

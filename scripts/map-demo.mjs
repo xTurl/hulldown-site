@@ -104,7 +104,7 @@ export function redshireDemo(gameDir) {
     };
   }
   // withMap resolves res/packages relative to this path. No replay is read.
-  return withMap(join(gameDir, 'replays'), '34_redshire', ({ bounds, background, elevation }) => {
+  return withMap(join(gameDir, 'replays'), '34_redshire', ({ bounds, background, zoomBackground, elevation }) => {
     assert(background && elevation, 'Redshire map and terrain required');
     const { left, top, size } = bounds;
     const route = path.map(([time, x, y]) => ({ time, x: x / size, y: y / size }));
@@ -127,6 +127,7 @@ export function redshireDemo(gameDir) {
     const { replayTimeline } = load(join(app, 'src/shared/utils/replay-timeline.ts'));
     const { focus } = replayTimeline(map);
     assert(focus.support?.hit?.time === 262 && focus.maneuver, 'Expected a retreat before the IS-7 hit');
-    return { map, rgba: Buffer.from(background).toString('base64'), reports };
+    return { map, rgba: Buffer.from(background).toString('base64'),
+      zoom: zoomBackground && Buffer.from(zoomBackground).toString('base64'), reports };
   });
 }

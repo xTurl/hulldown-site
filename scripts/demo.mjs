@@ -1,5 +1,5 @@
-// Runs in the Vue renderer in place of Electron's preload. All content is fictional.
-export function setupDemo({ session, lang }) {
+// Runs in the Vue renderer in place of Electron's preload. The account and its battle history are fictional.
+export function setupDemo({ session, lang, icons }) {
   if (location.origin !== 'https://renderer.invalid') return;
   localStorage.setItem('hd-language', lang);
   const pl = lang === 'pl';
@@ -209,10 +209,15 @@ export function setupDemo({ session, lang }) {
     [17, 10, -46207], [14, 8, 67623], [11, 6, 43602], [8, 4, 19894],
   ];
   window.api = {
-    getAppVersion: async () => '1.14.2', getConfig: async () => cfg, getWhatsNew: async () => ({ show: false }), detectAllPlayers: async () => [],
+    getAppVersion: async () => '1.15.0', getConfig: async () => cfg, getWhatsNew: async () => ({ show: false }), detectAllPlayers: async () => [],
     checkForUpdates: async () => null,
     scanReplays: async () => ({ added: 0, skipped: results.length, errors: 0, backfilled: 0 }),
     getTankList: async () => tanks,
+    getSetupIcons: async () => icons,
+    getTankDetails: async tankId => ({ tankId, tier: 8, type: 'mediumTank', nation: 'france',
+      name: 'Bat.-Châtillon Bourrasque', isPremium: true, battles: 0 }),
+    getSavedTankTips: async () => null,
+    getLocalTankTips: async () => null,
     getPlayerInfo: async () => ({ accountId: 1, username: cfg.username, wn8: 1825, wnx: 2120,
       statistics: account }),
     getBattles: async (limit, offset = 0) => results.slice(offset, offset + limit),

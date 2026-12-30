@@ -1,6 +1,6 @@
 // Run after building Hulldown. No Electron, real accounts or API requests. Optional WOT_DIR enables the map report.
 import { createRequire } from 'node:module';
-import { access, mkdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setupDemo } from './demo.mjs';
@@ -16,6 +16,8 @@ const demo = process.env.WOT_DIR && redshireDemo(process.env.WOT_DIR);
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright-core');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const images = new Map();
+const icons = process.env.SETUP_ICONS_FILE
+  ? JSON.parse(await readFile(process.env.SETUP_ICONS_FILE, 'utf8')) : {};
 async function captureLanguage(lang) {
   const pl = lang === 'pl';
   const label = (en, polish) => pl ? polish : en;
@@ -34,7 +36,7 @@ async function captureLanguage(lang) {
     return route.fulfill({ path: join(build, pathname) });
   });
   await page.clock.install({ time: new Date('2026-03-19T20:00:00Z') });
-  await page.addInitScript(setupDemo, { session: globalThis.sampleSession, lang });
+  await page.addInitScript(setupDemo, { session: globalThis.sampleSession, lang, icons });
   const open = async path => {
     await page.goto('about:blank');
     await page.goto('https://renderer.invalid/index.html#' + path);
@@ -72,6 +74,12 @@ async function captureLanguage(lang) {
     await open('/compare?a=1&b=2');
     await capture('compare', label('Avg blocked', 'Śr. zablokowane'));
 
+    await page.setViewportSize({ width: 1360, height: 1060 });
+    await open('/tanks/60225?tab=setup');
+    await main.locator('.guide .sample').first().waitFor();
+    await capture('equipment', label('Crew training order', 'Kolejność szkolenia załogi'));
+    await page.setViewportSize({ width: 1360, height: 880 });
+
     await open('/coach');
     await capture('coach', label('Plan your retreat', 'Zaplanuj odwrót'));
     await button(label('WN8 / WNX lab', 'Laboratorium WN8 / WNX')).click();
@@ -94,18 +102,19 @@ async function captureLanguage(lang) {
     await capture('guides', label('What is hull-down?', 'Na czym polega gra na wieżę?'));
 
     if (demo) {
-      await page.setViewportSize({ width: 1160, height: 1260 });
+      await page.setViewportSize({ width: 1360, height: 1260 });
       await open('/');
-      await page.evaluate(({ map, rgba, debrief }) => {
+      await page.evaluate(({ map, rgba, zoom, debrief }) => {
         map.background = Uint8Array.from(atob(rgba), c => c.charCodeAt(0));
+        if (zoom) map.zoomBackground = Uint8Array.from(atob(zoom), c => c.charCodeAt(0));
         window.api.getBattleMap = async () => map;
         window.api.getLocalBattleDebrief = async () => debrief;
-      }, { map: demo.map, rgba: demo.rgba, debrief: demo.reports[lang] });
+      }, { map: demo.map, rgba: demo.rgba, zoom: demo.zoom, debrief: demo.reports[lang] });
       await main.locator('button.coach').first().click();
-      const report = page.getByRole('dialog', { name: /Leopard 1 · Redshire/ });
+      const report = main.locator('[data-battle-report]');
       await report.locator('.replay-map').waitFor();
       await report.locator('.replay-map .tabs button').first().click();
-      await report.getByRole('slider').focus();
+      await report.locator('.replay-map').getByRole('slider').focus();
       await page.keyboard.press('Home');
       for (let i = 1; i < 10; i++) await page.keyboard.press('ArrowRight');
       await report.getByText(label(/On a crest like this/, /Na takim grzbiecie/)).waitFor();
@@ -119,7 +128,7 @@ async function captureLanguage(lang) {
       images.set(label('battle-map', 'battle-map-pl'), await report.screenshot({ animations: 'disabled' }));
       console.log(lang, 'battle-map');
 
-      await page.setViewportSize({ width: 1160, height: 960 });
+      await page.setViewportSize({ width: 1360, height: 1010 });
       await report.getByRole('button', { name: label('Battle timeline', 'Przebieg bitwy'), exact: true }).click();
       const timeline = report.locator('.playback');
       const saveTimeline = async name => {
@@ -133,7 +142,15 @@ async function captureLanguage(lang) {
             await timeline.evaluate(el => /NaN|undefined|Invalid Date/.test(el.innerText))) {
           throw Error(['Invalid timeline', ...errors].join('\n'));
         }
-        images.set(name + (pl ? '-pl' : ''), await report.screenshot({ animations: 'disabled' }));
+        // The report scrolls inside the window. Stop at a section boundary in the visible area.
+        const end = timeline.locator(name === 'support' ? '.history' : '.moments');
+        const { width } = await report.boundingBox();
+        const height = Math.floor((await end.boundingBox()).y) - (name === 'support' ? 0 : 28);
+        const player = await timeline.locator('.player').boundingBox();
+        if (height > page.viewportSize().height || height < player.y + player.height) throw Error('Timeline framing');
+        images.set(name + (pl ? '-pl' : ''), await page.screenshot({
+          animations: 'disabled', clip: { x: 0, y: 0, width, height },
+        }));
         console.log(lang, name);
       };
       await timeline.locator('.opening').waitFor();
@@ -143,6 +160,12 @@ async function captureLanguage(lang) {
       await timeline.locator('.marker.focused .gun-direction').waitFor();
       await timeline.locator('.tracking').getByText(/E 50 M/).waitFor();
       await timeline.locator('.tracking').getByText(/412\/2,?050 HP/).waitFor();
+      // Frame the tracked enemy, the player's tank and the nearby platoon mate together.
+      const field = timeline.locator('.field-map');
+      const box = await field.boundingBox();
+      await page.mouse.move(box.x + box.width * .6, box.y + box.height * .38);
+      await page.mouse.wheel(0, -300);
+      await field.locator('svg.pannable').waitFor();
       await saveTimeline('timeline');
     }
   } catch (error) {
