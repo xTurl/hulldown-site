@@ -128,7 +128,7 @@ async function captureLanguage(lang) {
       images.set(label('battle-map', 'battle-map-pl'), await report.screenshot({ animations: 'disabled' }));
       console.log(lang, 'battle-map');
 
-      await page.setViewportSize({ width: 1360, height: 1010 });
+      await page.setViewportSize({ width: 1360, height: 1150 });
       await report.getByRole('button', { name: label('Battle timeline', 'Przebieg bitwy'), exact: true }).click();
       const timeline = report.locator('.playback');
       const saveTimeline = async name => {
@@ -143,11 +143,12 @@ async function captureLanguage(lang) {
           throw Error(['Invalid timeline', ...errors].join('\n'));
         }
         // The report scrolls inside the window. Stop at a section boundary in the visible area.
-        const end = timeline.locator(name === 'support' ? '.history' : '.moments');
+        const end = timeline.locator(name === 'support' ? '.history' : '.moments button:nth-child(4)');
         const { width } = await report.boundingBox();
-        const height = Math.floor((await end.boundingBox()).y) - (name === 'support' ? 0 : 28);
+        const edge = await end.boundingBox();
+        const height = Math.ceil(edge.y + edge.height) + (name === 'support' ? 12 : 0);
         const player = await timeline.locator('.player').boundingBox();
-        if (height > page.viewportSize().height || height < player.y + player.height) throw Error('Timeline framing');
+        if (height > page.viewportSize().height || height < player.y + player.height) throw Error('Timeline framing ' + JSON.stringify({height, player}));
         images.set(name + (pl ? '-pl' : ''), await page.screenshot({
           animations: 'disabled', clip: { x: 0, y: 0, width, height },
         }));

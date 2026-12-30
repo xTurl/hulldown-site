@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10191e">
+  <meta name="theme-color" content="#0e1014">
   <title>Hulldown — World of Tanks stats and local coaching</title>
   <meta name="description" content="Review World of Tanks battles on a zoomable map. Track WN8 and WNX, compare equipment and plan crew perks for 30 tanks. Free for Windows and Linux.">
   <link rel="canonical" href="https://hulldown.app/">
@@ -16,12 +16,14 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hulldown · World of Tanks · WN8, WR, DMG">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="logo-icon.svg?v=9dd7e4666d49">
-  <link rel="stylesheet" href="css/style.css?v=62afe44527ae">
-  <script defer src="js/i18n.js?v=93a099d73580"></script>
-  <script defer src="js/sample.js?v=caabe40d84c1"></script>
-  <script defer src="js/release.js?v=c46043b55d28"></script>
-  <script defer src="js/main.js?v=30e82c35fbd1"></script>
+  <link rel="icon" href="favicon.ico?v=b9fd337b2740" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg?v=4c2a0c04e34f" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=e50104058a85" sizes="180x180">
+  <link rel="stylesheet" href="css/style.css?v=df92b2fecc56">
+  <script defer src="js/i18n.js?v=b6d4dae8d9e6"></script>
+  <script defer src="js/sample.js?v=04130f11ee1f"></script>
+  <script defer src="js/release.js?v=d22be0ff4cb6"></script>
+  <script defer src="js/main.js?v=2a0bf3558319"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" width="0" height="0">
@@ -29,65 +31,89 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="stats" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9m6 7V4m6 12v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="app" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zm6-3v15M16 6v15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><path d="M12 1v5m0 12v5M1 12h5m12 0h5M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M11 12h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="learn" viewBox="0 0 24 24"><path d="M12 21c-3-3-6-3-10-3V4q7 0 10 3 3-3 10-3v14q-7 0-10 3V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="tank" viewBox="0 0 24 24"><path d="M2 17a3 3 0 0 1 3-3h14a3 3 0 1 1 0 6H5a3 3 0 0 1-3-3ZM4 14l2-4h10l4 4M8 10l1-5h5l1 5m0-3 7-2m-16 12h1m4 0h1m4 0h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14m0 3h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M4 18c-1-2-2-4-2-6 0-5 4-9 10-9s10 4 10 9-4 9-10 9q-3 0-5-1l-5 1zM8 12h.2m3.8 0h.2m3.8 0h.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
   <header>
     <div class="wrap mast">
-      <a class="wordmark" href="#home"><img src="logo-icon.svg?v=9dd7e4666d49" width="48" height="32" alt="">Hulldown</a>
+      <a class="wordmark" href="#home"><img src="logo-icon.svg?v=852a609a7a19" width="40" height="30" alt="">Hulldown</a>
       <button id="hamburger" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2"/></svg>
       </button>
       <nav id="navigation">
-        <a href="#session" data-i18n="navSession">Session</a>
-        <a href="#screenshots" data-i18n="navScreenshots">Inside the app</a>
-        <a href="#guide" data-i18n="navGuide">Setup</a>
-        <a href="#faq">FAQ</a>
-        <a href="#discord">Discord</a>
+        <a href="#session"><svg aria-hidden="true"><use href="#stats"/></svg><span data-i18n="navSession">Session</span></a>
+        <a href="#screenshots"><svg aria-hidden="true"><use href="#app"/></svg><span data-i18n="navScreenshots">Inside the app</span></a>
+        <a href="#guide"><svg aria-hidden="true"><use href="#learn"/></svg><span data-i18n="navGuide">Setup</span></a>
+        <a href="#faq"><svg aria-hidden="true"><use href="#question"/></svg><span>FAQ</span></a>
+        <a href="#discord"><svg aria-hidden="true"><use href="#chat"/></svg><span>Discord</span></a>
         <a class="mobile-download" href="#download" data-i18n="download">Download</a>
       </nav>
       <div class="langs">
         <button data-lang="en" lang="en" aria-label="English">EN</button>
         <button data-lang="pl" lang="pl" aria-label="Polski">PL</button>
       </div>
-      <a class="outline" href="#download"><span data-i18n="download">Download</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="primary" href="#download"><svg aria-hidden="true"><use href="#get"/></svg><span data-i18n="download">Download</span></a>
     </div>
   </header>
 
   <main>
     <section id="home">
+      <img class="sunset" width="2172" height="724" src="sunset.webp?v=76502e1f7ab7" fetchpriority="high" alt="">
       <div class="wrap intro">
         <div class="copy">
-          <p class="kicker" data-i18n="product">World of Tanks session tracker</p>
+          <p class="kicker" data-i18n="product">World of Tanks session stats</p>
           <h1><span data-i18n="question">How did</span><em data-i18n="today">you do?</em></h1>
-          <p class="lead" data-i18n="lead">Check your WN8 and WNX after battle. Zoom in on the map to review a shot with Coach. Compare equipment and plan crew training for your next battle.</p>
+          <p class="lead" data-i18n="lead">Track WN8 and WNX after each battle. See where you fired on the map and when you lost support.</p>
           <div class="actions">
-            <a class="primary" href="#download"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="heroCta">Get Hulldown</span></a>
-            <a class="tour" href="#battle-map"><span data-i18n="tour">See the map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="primary" href="#download"><svg aria-hidden="true"><use href="#get"/></svg><span data-i18n="heroCta">Get Hulldown</span></a>
+            <a class="tour" href="#battle-map"><svg aria-hidden="true"><use href="#map"/></svg><span data-i18n="tour">See the map</span></a>
           </div>
-          <p class="note" data-i18n="requirements">Windows &amp; Linux · Free · No mods required</p>
+          <p class="note" data-i18n="requirements">Free · Windows &amp; Linux · No mods required</p>
         </div>
-        <img class="ridge" width="1000" height="660" src="ridge.svg?v=1537cfc58c09" fetchpriority="high" alt="">
       </div>
     </section>
 
     <section class="wrap report" id="session">
       <div class="summary">
-        <h2 class="eyebrow"><span data-i18n="sample">Sample session</span><span class="count" data-i18n="count">12 battles</span></h2>
+        <div class="session-label">
+          <h2 class="kicker" data-i18n="sample">Sample session</h2>
+          <a href="#screenshots" data-view="dashboard" class="under" data-label="toReport">
+            <span data-i18n="count">12 battles</span><svg class="arrow-right" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
         <dl>
           <div><dt>WN8</dt><dd id="wn8">2146</dd></div>
-          <div><dt data-i18n="wr">Win rate</dt><dd id="wr">66.7%</dd></div>
+          <div><dt>WNX</dt><dd id="wnx">2458</dd></div>
           <div><dt data-i18n="avg">Avg. damage</dt><dd id="avg">2,550</dd></div>
+          <div><dt data-i18n="avgAssist">Avg. assist</dt><dd id="assisted">648</dd></div>
+          <div><dt data-i18n="wr">Win rate</dt><dd id="wr">66.7%</dd></div>
         </dl>
-        <a href="#screenshots" data-view="dashboard" class="under"><span data-i18n="toReport">View this session in Hulldown</span><svg class="arrow-right" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="chart">
-        <div class="legend">
-          <h3 data-i18n="damage">Damage per battle</h3>
-          <span class="win" data-i18n="win">Win</span><span class="loss" data-i18n="loss">Loss</span>
+        <div class="chart-head">
+          <h3 id="chartTitle" data-i18n="damage">Damage per battle</h3>
+          <div id="metrics" role="group" aria-labelledby="chartTitle">
+            <button data-metric="damage" data-i18n="damageTab" aria-pressed="true">Damage</button>
+            <button data-metric="assist" data-i18n="assistTab" aria-pressed="false">Assistance</button>
+          </div>
         </div>
-        <div id="plot" role="group" data-label="plot"></div>
-        <div class="readout">
+        <div class="chart-body">
+          <div class="axis" aria-hidden="true"><span></span><span></span><span>0</span></div>
+          <div id="plot" role="group" data-label="plot"></div>
+        </div>
+        <p class="baseline" data-i18n="baseline">Average over the previous 30 battles in each tank</p>
+      </div>
+      <div class="readout">
+        <div id="battle" aria-live="polite" aria-atomic="true"></div>
+        <div class="stepper">
           <button id="prev" data-label="prev"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
-          <div id="battle" aria-live="polite" aria-atomic="true"></div>
           <button id="next" data-label="next"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
         </div>
       </div>
@@ -99,14 +125,17 @@
         <h2 data-i18n="gallery">Back in the garage</h2>
       </div>
       <div class="showcase" id="battle-map">
-        <div class="choices" id="views" role="group" data-label="navScreenshots"></div>
+        <div class="view-nav">
+          <div class="choices" id="views" role="group" data-label="navScreenshots"></div>
+          <select id="mobileView" data-label="navScreenshots"></select>
+        </div>
         <div class="viewer" id="galleryView">
           <div class="caption" aria-live="polite">
             <h3 id="viewTitle"></h3>
             <p id="viewInfo"></p>
           </div>
           <button class="preview" id="preview" aria-describedby="shot" data-label="open">
-            <img id="shot" width="1350" height="938" loading="lazy" src="screenshots/timeline.png?v=67ac3542fce1" alt="Redshire at 3:41. A white circle marks the E 50 M in C6 with 412 of 2,050 HP left. The amber STB-1 in F7 is your platoon mate, 96 m away.">
+            <img id="shot" width="1350" height="1080" loading="lazy" src="screenshots/timeline.png?v=1bee4109f029" alt="Redshire at 3:41. A white circle marks the E 50 M in C6 with 412 of 2,050 HP left. The amber STB-1 in F7 is your platoon mate, 96 m away.">
             <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </button>
           <p class="note">Hulldown 1.15.0 · <span data-gallery-source>Sample data</span></p>
@@ -162,7 +191,8 @@
             <span data-i18n="latest">Latest release on GitHub</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
           <p class="release" data-i18n="linuxHelp">On Linux, extract the ZIP and open its folder in a terminal. Run ./hulldown for portable use or bash install.sh to add it to the app menu.</p>
-          <p class="release" id="releaseNote" data-i18n="release">On GitHub, choose the file for your system and check it against SHA256SUMS.</p>
+          <p class="release" data-i18n="release">Check your download against the SHA256SUMS file on the GitHub release page.</p>
+          <p class="release" id="releaseNote" hidden></p>
         </div>
         <div id="guide">
           <h3 data-i18n="getStarted">First launch</h3>
@@ -236,21 +266,22 @@
           <a class="under" href="https://github.com/xTurl"><span>@xTurl · GitHub</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
-      <img src="position.svg?v=9622c5f8dc2e" width="430" height="170" loading="lazy" alt="">
+      <img src="position.svg?v=74c545c358cd" width="430" height="170" loading="lazy" alt="">
     </section>
 
-    <section id="discord" class="wrap invite">
-      <div>
+    <section id="discord">
+      <img src="convoy.webp?v=50df85bfaf4a" width="2172" height="724" loading="lazy" alt="">
+      <div class="wrap invite">
         <h2 data-i18n="invite">Join us on Discord</h2>
         <p data-i18n="community">Share a session, suggest a feature or report a bug.</p>
+        <a class="primary" href="https://discord.gg/jFCBdcpzgD" target="_blank" rel="noopener"><span data-i18n="openDiscord">Open Discord</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <a class="outline" href="https://discord.gg/jFCBdcpzgD" target="_blank" rel="noopener"><span data-i18n="openDiscord">Open Discord</span><svg class="arrow-out" aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
   </main>
 
   <footer class="wrap site-footer">
     <div class="footer-row">
-      <a class="wordmark" href="#home"><img src="logo-icon.svg?v=9dd7e4666d49" width="48" height="32" alt="">Hulldown</a>
+      <a class="wordmark" href="#home"><img src="logo-icon.svg?v=852a609a7a19" width="40" height="30" alt="">Hulldown</a>
       <div class="footer-links">
         <a href="#author" data-i18n="author">About the author</a>
         <a class="under" data-page="privacy/index.html" href="privacy/index.html" data-i18n="privacy">Privacy policy</a>

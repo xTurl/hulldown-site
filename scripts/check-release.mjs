@@ -50,6 +50,7 @@ try {
   assert.equal(await installer.getAttribute('href'), base + '/download/v1.12.2/Hulldown-Setup.exe');
   assert.match(await installer.textContent(), /143 MB/);
   assert.equal(await linux.getAttribute('href'), base + '/tag/v1.12.2');
+  assert(await note.isVisible());
   assert.match(await note.textContent(), /Claude/);
   await page.locator('[data-lang="en"]').click();
   assert.equal((await version.textContent()).trim(), 'Version 1.12.2 · 8 July 2026 · Release notes');
@@ -63,6 +64,7 @@ try {
   assert.equal(await installer.getAttribute('href'), base + '/download/v1.13.0/Hulldown-Setup.exe');
   assert.equal(await version.getAttribute('href'), base + '/tag/v1.13.0');
   assert(await note.isHidden());
+  assert(await page.locator('[data-i18n=release]').isVisible());
   for (const bad of [{ state: 'new' }, { size: 0 }, { name: 'hulldown-linux-x64-1.12.2.zip' }, { name: 'hulldown-linux-arm64-1.13.0.zip' }]) {
     await visit({ json: { ...full, assets: [...release.assets, { ...zip, ...bad }] } });
     assert.equal(await linux.getAttribute('href'), base + '/tag/v1.13.0');

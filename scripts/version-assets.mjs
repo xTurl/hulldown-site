@@ -21,7 +21,7 @@ const galleryVersion = version(readdirSync(gallery).filter(name => name.endsWith
 for (const name of ['index.html', 'privacy/index.html']) {
   const page = join(root, name);
   const html = readFileSync(page, 'utf8');
-  const updated = html.replace(/(src|href)="([\w./-]+\.(?:css|js|png|svg))(?:\?v=[\da-f]+)?"/g,
+  const updated = html.replace(/(src|href)="([\w./-]+\.(?:css|js|png|svg|webp|ico))(?:\?v=[\da-f]+)?"/g,
     (_, attribute, url) => {
       const file = resolve(dirname(page), url);
       const id = dirname(file) === gallery ? galleryVersion : version([file]);

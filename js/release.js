@@ -45,11 +45,10 @@ async function loadRelease() {
     linkAsset('linux', assets, tag, 'hulldown-linux-x64-' + tag.slice(1) + '.zip', 'findLinux');
     document.getElementById('version').href = releasesUrl + '/tag/' + tag;
     const note = document.getElementById('releaseNote');
-    if (tag === 'v1.12.2') {
+    note.hidden = tag !== 'v1.12.2';
+    if (!note.hidden) {
       note.dataset.i18n = 'legacyRelease';
       note.textContent = t('legacyRelease');
-    } else {
-      note.hidden = true;
     }
     renderRelease();
   } catch {

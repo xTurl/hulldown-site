@@ -41,7 +41,7 @@ export function setupDemo({ session, lang, icons }) {
     [753,944], [1833,2005], [1653,1889], [613,949], [2548,2948], [3277,3728],
     [806,944], [2214,2476], [1766,2018], [941,1278], [2233,2610], [4152,4720],
   ];
-  const results = session.map(([tankName,mapName,damage,win], i) => {
+  const results = session.map(([tankName,mapName,damage,win,assist], i) => {
     const tank = tanks.find(t => t.name === tankName);
     const [wn8, wnx] = ratings[i];
     const survived = win && i % 3 !== 1 && i !== 2;
@@ -50,7 +50,7 @@ export function setupDemo({ session, lang, icons }) {
       tankName, tankKey: tankName, tankId: tank.tankId, tankType: tank.type, mapName,
       result: win ? 'win' : 'loss', damage, wn8, wnx, battleType: 'Standard', bonusType: 1,
       source: i === 10 ? 'report' : 'replay', abandoned: i === 10, statsEstimated: false,
-      assist: 405 + 97 * (i % 6), kills: Math.floor(damage / 1350), survived,
+      assist, kills: Math.floor(damage / 1350), survived,
       lifeTime: survived ? 341 : i === 2 ? 108 : !i ? 89 : 155 + i * 12,
       spotted: [2,1,1,4,0,2,1,1,2,3,2,2][i], droppedCapture: i === 2 ? 4 : 0,
       repairCost: 14000, damageBlocked: 790, damageReceived: 1400, credits: netCredits + 36000,

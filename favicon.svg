@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="plate" x2="0" y2="1">
+      <stop stop-color="#292e36"/>
+      <stop offset="1" stop-color="#0e1014"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#565d68"/>
+      <stop offset="1" stop-color="#292e36"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffa65e"/>
+      <stop offset="1" stop-color="#ff792f"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="63" height="63" rx="14" fill="url(#plate)" stroke="url(#steel)"/>
+  <path fill="url(#sun)" d="
+    M25 14h11v3h5l4 4 13-2v5l-13 2v5L31 28 15 31l4-14h6z
+    M8 36l23-4 23 4-5 6-18-4-18 4z
+    M16 45l15-3 15 3-15 6z"/>
+</svg>

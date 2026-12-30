@@ -21,33 +21,111 @@ document.addEventListener('focusin', event => {
 });
 matchMedia('(max-width: 900px)').addEventListener('change', () => toggleMenu(false));
 
-// The gallery capture script uses the same fictional session as this chart.
+const sections = Array.from(menu.querySelectorAll('a:not(.mobile-download)'), link =>
+  [link, document.querySelector(link.hash === '#guide' ? '#download' : link.hash)]);
+let activeSection;
+function markSection() {
+  const cutoff = document.querySelector('header').offsetHeight + innerHeight * .28;
+  let active = sections[0][0];
+  for (const [link, section] of sections) {
+    if (section.getBoundingClientRect().top <= cutoff) active = link;
+  }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = menu.querySelector('[href="#discord"]');
+  if (activeSection === active) return;
+  activeSection = active;
+  for (const [link] of sections) {
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', markSection, { passive: true });
+window.addEventListener('resize', markSection);
+markSection();
+
+// The chart and gallery use the same fictional session and per-tank history.
 const battles = globalThis.sampleSession;
 let selectedBattle = battles.length - 1;
-const bars = battles.map(([, , damage, won], i) => {
-  const button = document.createElement('button');
-  button.className = won ? 'win' : 'loss';
-  button.style.setProperty('--height', damage / 50 + '%');
-  button.textContent = String(i + 1).padStart(2, '0');
-  button.onclick = () => showBattle(i);
-  byId('plot').append(button);
-  return button;
+let metric = 'damage';
+const number = value => value.toLocaleString(currentLang === 'pl' ? 'pl-PL' : 'en-US');
+const amount = i => battles[i][metric === 'damage' ? 2 : 4];
+const baseline = i => metric === 'damage' ? globalThis.sampleAverages[battles[i][0]] : 640;
+const flag = document.createElement('b');
+flag.setAttribute('aria-hidden', 'true');
+byId('plot').append(flag);
+const bars = battles.map((_, i) => {
+  const bar = document.createElement('button');
+  bar.innerHTML = '<i></i><span>' + (i + 1) + '</span>';
+  bar.onclick = () => showBattle(i);
+  bar.onpointerenter = event => {
+    if (event.pointerType === 'mouse') showBattle(i);
+  };
+  bar.onkeydown = event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showBattle(i + (event.key === 'ArrowRight' ? 1 : -1));
+    bars[selectedBattle].focus({ preventScroll: true });
+  };
+  byId('plot').append(bar);
+  return bar;
 });
 
 function showBattle(index) {
   selectedBattle = (index + battles.length) % battles.length;
-  const format = value => value.toLocaleString(currentLang === 'pl' ? 'pl-PL' : 'en-US');
-  const label = ([tank, map, damage, won]) => [tank, map, t(won ? 'win' : 'loss'), format(damage) + ' DMG'];
-  byId('avg').textContent = format(Math.round(battles.reduce((n, b) => n + b[2], 0) / battles.length));
-  byId('wr').textContent = format(Math.round(battles.filter(b => b[3]).length / battles.length * 1000) / 10) + '%';
   bars.forEach((bar, i) => {
     bar.setAttribute('aria-pressed', String(i === selectedBattle));
-    bar.setAttribute('aria-label', (i + 1) + '. ' + label(battles[i]).join(', '));
+    bar.tabIndex = i === selectedBattle ? 0 : -1;
   });
-  const [tank, map, result, damage] = label(battles[selectedBattle]);
-  byId('battle').innerHTML = `<span><b>${tank}</b> · ${map}</span><strong>${damage}</strong><span class="${bars[selectedBattle].className}">${result}</span>`;
+  const [tank, map, , won] = battles[selectedBattle];
+  const value = amount(selectedBattle);
+  const average = baseline(selectedBattle);
+  const diff = value - average;
+  flag.style.setProperty('--value', bars[selectedBattle].style.getPropertyValue('--value'));
+  flag.style.left = (selectedBattle + .5) * 100 / battles.length + '%';
+  flag.textContent = number(value);
+  byId('battle').innerHTML = `
+    <div class="battle-label">${t('battle')} ${selectedBattle + 1}
+      <strong class="${won ? 'win' : 'loss'}">${t(won ? 'win' : 'loss')}</strong>
+    </div>
+    <h3>${tank}</h3>
+    <div class="location">${map}</div>
+    <div class="score">
+      <span>${t(metric + 'Tab')}</span>
+      <b>${number(value)}</b>
+      <strong class="${diff >= 0 ? 'win' : 'loss'}">${diff > 0 ? '+' : ''}${number(diff)}</strong>
+    </div>
+    <div class="average">${t('previousAvg')} · ${number(average)}</div>`;
 }
 
+function renderChart() {
+  const mean = col => Math.round(battles.reduce((n, b) => n + b[col], 0) / battles.length);
+  byId('avg').textContent = number(mean(2));
+  byId('assisted').textContent = number(mean(4));
+  byId('wr').textContent = number(Math.round(battles.filter(b => b[3]).length / battles.length * 1000) / 10) + '%';
+  byId('wn8').textContent = number(2146);
+  byId('wnx').textContent = number(2458);
+  const limit = metric === 'damage' ? 5000 : 1000;
+  document.querySelectorAll('.axis span').forEach((el, i) => { el.textContent = number(limit - i * limit / 2); });
+  byId('chartTitle').textContent = t(metric);
+  document.querySelectorAll('[data-metric]').forEach(button => {
+    button.setAttribute('aria-pressed', String(metric === button.dataset.metric));
+  });
+  bars.forEach((bar, i) => {
+    const [tank, map, , won] = battles[i];
+    bar.style.setProperty('--value', amount(i) * 100 / limit + '%');
+    bar.style.setProperty('--base', baseline(i) * 100 / limit + '%');
+    bar.classList.toggle('above', amount(i) >= baseline(i));
+    bar.setAttribute('aria-label', [i + 1, tank, map, t(won ? 'win' : 'loss'),
+      t(metric + 'Tab') + ' ' + number(amount(i))].join(', '));
+  });
+  showBattle(selectedBattle);
+}
+
+for (const button of document.querySelectorAll('[data-metric]')) {
+  button.onclick = () => {
+    metric = button.dataset.metric;
+    renderChart();
+  };
+}
 byId('prev').onclick = () => showBattle(selectedBattle - 1);
 byId('next').onclick = () => showBattle(selectedBattle + 1);
 
@@ -55,8 +133,8 @@ byId('next').onclick = () => showBattle(selectedBattle + 1);
 const galleryVersion = new URL(byId('shot').src).search;
 // Each battle page has a different height. Center the map on mobile at actual size.
 const screenshots = {
-  timeline: { width: 1350, height: 938, alt: 'timelineAlt', mapX: .29 },
-  support: { width: 1350, height: 942, alt: 'supportAlt', mapX: .29 },
+  timeline: { width: 1350, height: 1080, alt: 'timelineAlt', mapX: .29 },
+  support: { width: 1350, height: 1075, alt: 'supportAlt', mapX: .29 },
   equipment: { width: 1360, height: 1060, alt: 'equipmentAlt' },
   'battle-map': { width: 1350, height: 1260, alt: 'mapAlt', mapX: .27 },
 };
@@ -65,20 +143,41 @@ const dialog = byId('lightbox');
 const scrollArea = dialog.querySelector('.scroll');
 const zoom = new Image();
 zoom.id = 'zoom';
-const tabs = views.map((view, i) => {
-  const tab = document.createElement('button');
-  tab.dataset.number = String(i + 1).padStart(2, '0');
-  tab.innerHTML = '<span></span><svg aria-hidden="true"><use href="#arrow"/></svg>';
-  tab.setAttribute('aria-controls', 'galleryView');
-  tab.onclick = () => {
-    showView(i);
-    if (matchMedia('(max-width: 740px)').matches) {
-      byId('galleryView').scrollIntoView({ block: 'nearest' });
-    }
-  };
-  byId('views').append(tab);
-  return tab;
-});
+const groups = [
+  { key: 'groupBattle', icon: 'target', files: ['timeline', 'support', 'battle-map'] },
+  { key: 'groupStats', icon: 'stats', files: ['dashboard', 'sessions', 'wn8-lab', 'economy'] },
+  { key: 'groupTanks', icon: 'tank', files: ['equipment', 'tanks_stats', 'compare', 'tanks_credits'] },
+  { key: 'groupTips', icon: 'learn', files: ['coach', 'drill-history', 'monitor', 'guides', 'news'] },
+];
+const mobileView = byId('mobileView');
+const tabs = [];
+const order = groups.flatMap(group => group.files);
+views.sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
+mobileView.onchange = () => showView(mobileView.selectedIndex);
+
+for (const entry of groups) {
+  const { key, files, icon } = entry;
+  const group = entry.group = document.createElement('button');
+  const list = entry.list = document.createElement('div');
+  const options = entry.options = document.createElement('optgroup');
+  list.id = key;
+  group.setAttribute('aria-controls', key);
+  group.innerHTML = `<svg aria-hidden="true"><use href="#${icon}"/></svg><span></span>
+    <svg aria-hidden="true"><use href="#chevron"/></svg>`;
+  group.onclick = () => showView(order.indexOf(files[0]));
+  byId('views').append(group, list);
+  mobileView.append(options);
+  for (const file of files) {
+    const button = document.createElement('button');
+    const option = document.createElement('option');
+    option.value = file;
+    button.setAttribute('aria-controls', 'galleryView');
+    button.onclick = () => showView(order.indexOf(file));
+    list.append(button);
+    options.append(option);
+    tabs.push({ button, option });
+  }
+}
 
 function actualSize(enabled) {
   byId('size').setAttribute('aria-pressed', String(enabled));
@@ -108,9 +207,16 @@ function showView(index) {
   shot.height = frame?.height ?? 880;
   shot.alt = frame ? t(frame.alt) : 'Hulldown · ' + local(name);
   shot.src = src;
-  tabs.forEach((tab, i) => {
-    tab.querySelector('span').textContent = local(views[i][1]);
-    tab.setAttribute('aria-pressed', String(i === selectedView));
+  mobileView.value = file;
+  for (const { key, files, group, list, options } of groups) {
+    const active = files.includes(file);
+    group.setAttribute('aria-expanded', String(active));
+    group.querySelector('span').textContent = options.label = t(key);
+    list.hidden = !active;
+  }
+  tabs.forEach(({ button, option }, i) => {
+    button.textContent = option.textContent = local(views[i][1]);
+    button.setAttribute('aria-pressed', String(i === selectedView));
   });
   if (dialog.open) {
     zoom.src = src;
@@ -142,14 +248,14 @@ document.querySelectorAll('a[href="#screenshots"], a[href="#battle-map"]').forEa
     ? views.findIndex(([file]) => file === link.dataset.view)
     : 0);
 });
-window.addEventListener('hashchange', () => {
+window.addEventListener('popstate', () => {
   if (location.hash === '#battle-map') showView(0);
 });
 
 function switchLang(lang, remember = false) {
   setLanguage(lang, remember);
   renderRelease();
-  showBattle(selectedBattle);
+  renderChart();
   showView(selectedView);
 }
 document.querySelectorAll('[data-lang]').forEach(button => {
