@@ -42,7 +42,9 @@ async function loadRelease() {
 
     releaseInfo = { tag, published };
     linkAsset('installer', assets, tag, 'Hulldown-Setup.exe', 'findInstaller');
-    linkAsset('linux', assets, tag, 'hulldown-linux-x64-' + tag.slice(1) + '.zip', 'findLinux');
+    const linux = 'hulldown-linux-x64-' + tag.slice(1);
+    linkAsset('appimage', assets, tag, linux + '.AppImage', 'findAppImage');
+    linkAsset('linux', assets, tag, linux + '.zip', 'findLinux');
     document.getElementById('version').href = releasesUrl + '/tag/' + tag;
     const note = document.getElementById('releaseNote');
     note.hidden = tag !== 'v1.12.2';

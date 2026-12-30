@@ -279,8 +279,10 @@ dialog .note { padding: 10px 15px }
 .setup h2 { max-width: 9em; margin-bottom: 22px }
 .systems { font-weight: 700; word-spacing: .08em }
 .packages { display: grid; max-width: 25rem; gap: 9px; margin: 22px 0 6px }
-.setup .primary { width: 100%; min-height: 54px; justify-content: flex-start; text-align: left }
+.packages a { width: 100%; min-height: 54px; justify-content: flex-start; text-align: left }
+.packages .outline svg { width: 20px; height: 20px }
 .packages small { margin-left: auto; font-size: .83rem; white-space: nowrap }
+.release code { color: var(--fg); white-space: nowrap; font-family: var(--mono) }
 .release + .release { margin-top: 12px }
 .version {
   display: flex; width: fit-content; min-height: 44px; align-items: center; gap: .38em;

@@ -26,6 +26,7 @@ try {
     return route.fulfill(reply);
   });
   const installer = page.locator('#installer');
+  const appImage = page.locator('#appimage');
   const linux = page.locator('#linux');
   const version = page.locator('#version');
   const note = page.locator('#releaseNote');
@@ -59,12 +60,31 @@ try {
   const zip = { name: 'hulldown-linux-x64-1.13.0.zip', size: 131990123, state: 'uploaded' };
   const full = { ...release, tag_name: 'v1.13.0', assets: [...release.assets, zip] };
   await visit({ json: full });
+  assert.equal(await appImage.getAttribute('href'), base + '/tag/v1.13.0');
+  assert.match(await appImage.textContent(), /Znajdź AppImage/);
   assert.equal(await linux.getAttribute('href'), base + '/download/v1.13.0/' + zip.name);
   assert.match(await linux.textContent(), /132 MB/);
   assert.equal(await installer.getAttribute('href'), base + '/download/v1.13.0/Hulldown-Setup.exe');
   assert.equal(await version.getAttribute('href'), base + '/tag/v1.13.0');
   assert(await note.isHidden());
   assert(await page.locator('[data-i18n=release]').isVisible());
+  const image = { name: 'hulldown-linux-x64-1.16.0.AppImage', size: 119000000, state: 'uploaded' };
+  const currentZip = { ...zip, name: 'hulldown-linux-x64-1.16.0.zip' };
+  const latest = { ...release, tag_name: 'v1.16.0', assets: [...release.assets, currentZip, image] };
+  await visit({ json: latest });
+  assert.equal(await appImage.getAttribute('href'), base + '/download/v1.16.0/' + image.name);
+  assert.match(await appImage.innerText(), /119 MB/);
+  assert.equal(await linux.getAttribute('href'), base + '/download/v1.16.0/' + currentZip.name);
+  await page.locator('[data-lang="en"]').click();
+  assert.match(await appImage.innerText(), /Linux · AppImage/);
+  assert.match(await page.locator('[data-i18n=linuxHelp]').textContent(), /recommend AppImage/);
+  for (const bad of [{ state: 'new' }, { size: 0 }, { name: 'hulldown-linux-x64-1.15.0.AppImage' },
+    { name: 'hulldown-linux-arm64-1.16.0.AppImage' }]) {
+    await visit({ json: { ...latest, assets: [currentZip, { ...image, ...bad }] } });
+    assert.equal(await appImage.getAttribute('href'), base + '/tag/v1.16.0');
+    assert.match(await appImage.innerText(), /Znajdź AppImage/);
+    assert.equal(await linux.getAttribute('href'), base + '/download/v1.16.0/' + currentZip.name);
+  }
   for (const bad of [{ state: 'new' }, { size: 0 }, { name: 'hulldown-linux-x64-1.12.2.zip' }, { name: 'hulldown-linux-arm64-1.13.0.zip' }]) {
     await visit({ json: { ...full, assets: [...release.assets, { ...zip, ...bad }] } });
     assert.equal(await linux.getAttribute('href'), base + '/tag/v1.13.0');
@@ -89,6 +109,7 @@ try {
     assert.equal(await installer.getAttribute('href'), base + '/latest/download/Hulldown-Setup.exe');
     assert.equal(await version.getAttribute('href'), base + '/latest');
     assert.equal(await linux.getAttribute('href'), base + '/latest');
+    assert.equal(await appImage.getAttribute('href'), base + '/latest');
     assert.match(await version.textContent(), /Najnowsze wydanie/);
   }
   console.log('Release metadata, language selection and fallback links OK');
