@@ -122,8 +122,16 @@ nav a:hover, .back:hover, .under:hover { color: var(--accent) }
 .copy h1 em { font-style: normal; color: var(--accent); display: block }
 .lead { color: #c8cdd5; font-size: clamp(1rem, 1.3vw, 1.115rem); line-height: 1.58; text-wrap: pretty }
 .copy .lead { max-width: 25em }
-.actions { gap: 14px; margin: 22px 0 12px }
+.actions { gap: 14px; margin: 22px 0 0 }
 .actions a { min-height: 54px; padding-inline: 23px; font-size: 1rem }
+
+.project-facts { display: flex; align-items: center; flex-wrap: wrap; column-gap: 16px; margin-bottom: -11px }
+.project-facts a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  color: var(--accent); font-weight: 700;
+}
+.project-facts svg { width: 16px; height: 16px }
+.project-facts a:hover { text-decoration: underline; text-underline-offset: 4px }
 
 /* Session */
 .report {
@@ -562,9 +570,12 @@ details[open] summary, summary:hover { color: var(--accent) }
 @media (max-width: 430px) {
   .actions a { padding: 9px 10px; font-size: .86rem; flex: 1 0 auto; gap: 7px }
   .copy .lead { font-size: .95rem }
-  .copy .note { font-size: .78rem }
+  .copy .note { font-size: .78rem; column-gap: 12px }
   .session-label h2 { font-size: 1.18rem; gap: 8px }
   .session-label h2::before { width: 10px; background: linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px, var(--accent) 7px) }
+}
+@media (max-width: 400px) {
+  .project-facts { margin-bottom: 0 }
 }
 @media (max-width: 370px) {
   .wordmark { font-size: 1.29rem; gap: 4px }
