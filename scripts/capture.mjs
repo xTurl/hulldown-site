@@ -13,6 +13,7 @@ const build = resolve(process.argv[2] ?? join(root, '../Hulldown/.vite/renderer/
 const output = resolve(process.env.SCREENSHOT_DIR || join(root, 'screenshots'));
 await access(join(build, 'index.html'));
 const demo = process.env.WOT_DIR && redshireDemo(process.env.WOT_DIR);
+const sharp = createRequire(import.meta.url)('sharp');
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright-core');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const images = new Map();
@@ -182,4 +183,7 @@ try {
 }
 // Update the gallery only when every view has rendered successfully.
 await mkdir(output, { recursive: true });
-for (const [name, png] of images) await writeFile(join(output, name + '.png'), png);
+for (const [name, png] of images) {
+  await writeFile(join(output, name + '.png'), png);
+  await sharp(png).webp({ lossless: true, effort: 5 }).toFile(join(output, name + '.webp'));
+}

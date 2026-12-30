@@ -10,16 +10,16 @@ Use `node scripts/version-assets.mjs --check` to check the URLs without writing 
 
 ## Refresh the screenshots
 
-Run `npm run package` in the Hulldown app repository to build the current Vue renderer. From this site's root, use Node 22+ with Playwright Core and a compatible Chromium browser. For example, on Linux with Chromium installed:
+Run `npm run package` in the Hulldown app repository to build the current Vue renderer. From this site's root, use Node 22+ with Playwright Core, Sharp and a compatible Chromium browser. For example, on Linux with Chromium installed:
 
 ```sh
-npm install --no-save --package-lock=false playwright-core
+npm install --no-save --package-lock=false playwright-core sharp
 CHROME_PATH=/usr/bin/chromium node scripts/capture.mjs ../Hulldown/.vite/renderer/main_window
 ```
 
-If Playwright Core is already installed elsewhere, skip the install and set `PLAYWRIGHT_PATH` to the absolute path of its package directory. The renderer path above is the default when the repositories are siblings.
+If Playwright Core is already installed elsewhere, install only Sharp and set `PLAYWRIGHT_PATH` to the absolute path of its package directory. The renderer path above is the default when the repositories are siblings.
 
-The script opens the built renderer in Chromium with a fictional account and blocks requests outside the local bundle. The default run captures thirteen views in English and Polish and keeps the three existing map reports. Set `SCREENSHOT_DIR` to preview changes outside the public gallery.
+Each capture produces a lossless WebP for the gallery and a matching PNG fallback. Commit both formats together. The script opens the built renderer in Chromium with a fictional account and blocks requests outside the local bundle. The default run captures thirteen views in English and Polish and keeps the three existing map reports. Set `SCREENSHOT_DIR` to preview changes outside the public gallery.
 
 The Bourrasque guide reads the equipment statistics and crew plan from the renderer. To show the in-game icons, set `SETUP_ICONS_FILE` to the path of a local JSON object matching the app's `getSetupIcons()` result (icon keys mapped to PNG data URLs). Otherwise the guide shows its offline symbols. Keep the icon file outside the site repository.
 
@@ -43,7 +43,7 @@ The project copy of Excellence includes its own browser check. With Chrome or Ch
 CHROME_PATH=/usr/bin/chromium node .agents/skills/excellence/scripts/review.mjs "file://$PWD/index.html" /tmp/hulldown-review --widths 320,390,820,1280,1920,2560
 ```
 
-Check both languages, the mobile menu, battle selection and the gallery with the keyboard. The site has no analytics tag. Language choices are remembered locally after a manual selection. Check both versions of [the privacy notice](privacy/index.html) whenever providers, storage or consent flows change. The copy of the app license in [license.txt](license.txt) should match Hulldown’s LICENSE.
+Run `CHROME_PATH=/usr/bin/chromium node scripts/check-gallery.mjs` to test gallery loading and keyboard navigation with delayed requests. Check both languages, the mobile menu and battle selection. The site has no analytics tag. Language choices are remembered locally after a manual selection. Check both versions of [the privacy notice](privacy/index.html) whenever providers, storage or consent flows change. The copy of the app license in [license.txt](license.txt) should match Hulldown’s LICENSE.
 
 ## Fonts
 

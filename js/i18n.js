@@ -48,6 +48,7 @@ const text = {
   supportAlt: ["At 4:09 the Leopard 1 has no allies within 150 m. A dashed arrow points toward the STB-1 in F6. Coach marks the hit 13 seconds later.", "Redshire, 4:09 od początku bitwy. W promieniu 150 m od Leoparda 1 nie ma sojuszników. Przerywana strzałka wskazuje STB-1 w F6. Trener zaznacza trafienie 13 sekund później."],
   equipmentAlt: ["Bourrasque guide with two equipment setups and six perks for each crew member. The gunner also trains as a loader.", "Poradnik dla Bourrasque z dwoma zestawami wyposażenia i sześcioma atutami na załoganta. Celowniczy szkoli się też jako ładowniczy."],
   mapAlt: ['Coach report for the Leopard 1 on Redshire. The turquoise line marks the route, gold dots mark firing positions and an arrow shows shot 10 from E7.', 'Raport Trenera dla Leoparda 1 na Redshire. Turkusowa linia pokazuje trasę, a złote punkty oznaczają miejsca strzałów. Strzałka wskazuje kierunek dziesiątego strzału z E7.'],
+  imageFailed: ['Could not load this screenshot. Select it again to retry.', 'Nie udało się wczytać zrzutu. Wybierz go ponownie.'],
   open: ['Enlarge screenshot', 'Powiększ zrzut ekranu'],
   size: ['Actual pixels', 'Rozmiar oryginalny'],
   previousView: ['Previous screen', 'Poprzedni ekran'],

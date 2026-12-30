@@ -129,8 +129,6 @@ for (const button of document.querySelectorAll('[data-metric]')) {
 byId('prev').onclick = () => showBattle(selectedBattle - 1);
 byId('next').onclick = () => showBattle(selectedBattle + 1);
 
-// Keep every gallery image on the same revision as the initial preview.
-const galleryVersion = new URL(byId('shot').src).search;
 // Each battle page has a different height. Center the map on mobile at actual size.
 const screenshots = {
   timeline: { width: 1350, height: 1080, alt: 'timelineAlt', mapX: .29 },
@@ -179,10 +177,79 @@ for (const entry of groups) {
   }
 }
 
+const shot = byId('shot');
+const galleryVersion = new URL(shot.dataset.src, document.baseURI).search;
+// Keep already requested images available for the preview and the lightbox.
+const images = new Map();
+let displayedView = 0;
+let requestId = 0;
+let nearGallery = false;
+let warming = 0;
+let queue = [];
+
+function viewURL(file) {
+  return 'screenshots/' + file + (currentLang === 'pl' ? '-pl' : '') + '.webp' + galleryVersion;
+}
+
+function loadImage(src, priority) {
+  let image = images.get(src);
+  if (!image) {
+    image = new Image();
+    image.fetchPriority = priority;
+    image.src = src;
+    images.set(src, image);
+  } else if (priority === 'high') {
+    image.fetchPriority = priority;
+  }
+  return image;
+}
+
+// Limit background traffic to two requests. A click always skips the queue.
+function warmNext() {
+  while (warming < 2 && queue.length) {
+    const src = queue.shift();
+    if (images.has(src) || shot.getAttribute('src') === src) continue;
+    warming++;
+    loadImage(src, 'low').decode().catch(() => images.delete(src)).finally(() => {
+      warming--;
+      warmNext();
+    });
+  }
+}
+
+function warmGallery() {
+  queue = [];
+  const connection = navigator.connection;
+  if (!nearGallery || !shot.naturalWidth || connection?.saveData || /2g/.test(connection?.effectiveType)) return;
+  const file = order[selectedView];
+  const next = order[(selectedView + 1) % order.length];
+  const previous = order[(selectedView + order.length - 1) % order.length];
+  const visible = groups.find(group => group.files.includes(file)).files;
+  const candidates = dialog.open ? [next, previous] : [next, ...groups.map(group => group.files[0]), ...visible];
+  queue = candidates.filter(item => item !== file).map(viewURL);
+  warmNext();
+}
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    nearGallery = entry.isIntersecting;
+    warmGallery();
+  }, { rootMargin: '400px 0px' });
+  observer.observe(byId('screenshots'));
+} else {
+  nearGallery = true;
+}
+
+shot.onload = warmGallery;
+shot.onerror = () => {
+  if (shot.src.includes('.webp?')) shot.src = shot.getAttribute('src').replace('.webp?', '.png?');
+  else byId('viewInfo').textContent = t('imageFailed');
+};
+
 function actualSize(enabled) {
   byId('size').setAttribute('aria-pressed', String(enabled));
   scrollArea.classList.toggle('actual', enabled);
-  const mapX = screenshots[views[selectedView][0]]?.mapX;
+  const mapX = screenshots[views[displayedView][0]]?.mapX;
   if (enabled && mapX) {
     scrollArea.scrollTo(zoom.clientWidth * mapX - scrollArea.clientWidth / 2,
       zoom.clientHeight * .42 - scrollArea.clientHeight / 2);
@@ -191,22 +258,34 @@ function actualSize(enabled) {
   }
 }
 
-function showView(index) {
-  selectedView = (index + views.length) % views.length;
-  const [file, name, title, info] = views[selectedView];
-  const src = 'screenshots/' + file + (currentLang === 'pl' ? '-pl.png' : '.png') + galleryVersion;
+function updateZoom() {
+  zoom.src = shot.src;
+  zoom.alt = shot.alt;
+  byId('modalName').textContent = local(views[displayedView][1]);
+  actualSize(false);
+}
+
+// Commit the picture, caption and dialog together, once the new pixels are ready.
+function displayView(index, src) {
+  displayedView = index;
+  const [file, name, title, info] = views[index];
   byId('viewTitle').textContent = local(title);
   byId('viewInfo').textContent = local(info);
   document.querySelectorAll('[data-gallery-source]').forEach(label => {
     label.textContent = t(file === 'equipment' ? 'equipmentSource' : 'demo');
   });
-  const shot = byId('shot');
   const frame = screenshots[file];
   byId('preview').classList.toggle('map-report', !!frame?.mapX);
   shot.width = frame?.width ?? 1360;
   shot.height = frame?.height ?? 880;
   shot.alt = frame ? t(frame.alt) : 'Hulldown · ' + local(name);
-  shot.src = src;
+  if (shot.getAttribute('src') !== src) shot.src = src;
+  if (dialog.open) updateZoom();
+}
+
+function selectView(index) {
+  selectedView = index;
+  const file = order[index];
   mobileView.value = file;
   for (const { key, files, group, list, options } of groups) {
     const active = files.includes(file);
@@ -216,21 +295,56 @@ function showView(index) {
   }
   tabs.forEach(({ button, option }, i) => {
     button.textContent = option.textContent = local(views[i][1]);
-    button.setAttribute('aria-pressed', String(i === selectedView));
+    button.setAttribute('aria-pressed', String(i === index));
   });
-  if (dialog.open) {
-    zoom.src = src;
-    zoom.alt = shot.alt;
-    byId('modalName').textContent = local(name);
-    actualSize(false);
+}
+
+function busy(loading) {
+  byId('galleryView').setAttribute('aria-busy', String(loading));
+  dialog.setAttribute('aria-busy', String(loading));
+}
+
+async function showView(index) {
+  const id = ++requestId;
+  selectView((index + views.length) % views.length);
+  const src = viewURL(order[selectedView]);
+  // The initial screenshot keeps native lazy loading and uses only the chosen language.
+  if (!shot.hasAttribute('src') || (shot.getAttribute('src') === src && shot.naturalWidth)) {
+    displayView(selectedView, src);
+    busy(false);
+    warmGallery();
+    return;
   }
+  busy(true);
+  queue = [];
+  for (const url of [src, src.replace('.webp?', '.png?')]) {
+    const image = loadImage(url, 'high');
+    try {
+      await image.decode();
+    } catch {
+      images.delete(url);
+      if (id !== requestId) return;
+      continue;
+    }
+    if (id !== requestId) return;
+    displayView(selectedView, url);
+    busy(false);
+    warmGallery();
+    return;
+  }
+  selectView(displayedView);
+  byId('viewInfo').textContent = t('imageFailed');
+  if (dialog.open) byId('modalName').textContent = t('imageFailed');
+  busy(false);
 }
 
 byId('preview').onclick = () => {
   scrollArea.append(zoom);
   dialog.showModal();
-  showView(selectedView);
+  updateZoom();
+  warmGallery();
 };
+dialog.onclose = warmGallery;
 byId('size').onclick = () => actualSize(!scrollArea.classList.contains('actual'));
 zoom.onclick = byId('size').onclick;
 byId('close').onclick = () => dialog.close();
@@ -253,6 +367,7 @@ window.addEventListener('popstate', () => {
 });
 
 function switchLang(lang, remember = false) {
+  if (lang !== currentLang) images.clear();
   setLanguage(lang, remember);
   renderRelease();
   renderChart();

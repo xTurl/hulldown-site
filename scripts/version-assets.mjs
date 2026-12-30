@@ -15,7 +15,7 @@ function version(files) {
 
 // All gallery entries share the initial screenshot's query string in main.js.
 const gallery = join(root, 'screenshots');
-const galleryVersion = version(readdirSync(gallery).filter(name => name.endsWith('.png'))
+const galleryVersion = version(readdirSync(gallery).filter(name => /\.(png|webp)$/.test(name))
   .sort().map(name => join(gallery, name)));
 
 for (const name of ['index.html', 'privacy/index.html']) {
