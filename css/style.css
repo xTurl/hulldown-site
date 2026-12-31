@@ -53,7 +53,7 @@ h1, h2, .wordmark {
   font: bold .78rem/1.45 "Open Sans", sans-serif; letter-spacing: .065em; text-transform: uppercase;
 }
 .kicker { color: var(--accent); display: flex; align-items: center; gap: 12px }
-.kicker::before, .analytics-banner strong::before {
+.kicker::before {
   content: ""; flex: none; width: 13px; height: 1.06em; transform: skew(-19deg); margin-left: 3px;
   background: linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 9px, var(--accent) 9px);
 }
@@ -653,29 +653,4 @@ details[open] summary, summary:hover { color: var(--accent) }
   :root { scroll-behavior: auto }
   [aria-busy=true] > :is(.caption, .tools)::after { animation: none }
   *, *::before, *::after { transition: none !important }
-}
-
-/* Optional site analytics */
-#analytics-choice { color: #c8cdd5; font-size: .88rem }
-#analytics-choice:hover { color: var(--accent) }
-.analytics-banner:not([hidden]) {
-  display: flex; align-items: center; gap: 20px;
-  position: fixed; z-index: 4; bottom: 14px; inset-inline: 0; margin-inline: auto;
-  width: min(61rem, 100% - 24px); max-height: 55dvh; overflow: auto;
-  padding: 16px 20px; border: 1px solid #686d77; border-radius: 10px;
-  background: #22262e; box-shadow: 0 8px 36px #000a;
-  font-size: .9rem; line-height: 1.45; color: #dee1e7;
-}
-.analytics-banner strong {
-  display: flex; align-items: center; gap: 10px; margin-bottom: 4px;
-  font-size: 1.1rem; color: var(--fg);
-}
-.analytics-banner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
-.analytics-banner > div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; flex: none }
-.analytics-banner button { width: 100%; min-height: 46px; gap: 6px; padding-inline: 14px; white-space: nowrap }
-.analytics-banner .decline { background: #d3d9e2; color: var(--bg) }
-.analytics-banner .decline:hover { background: #edf0f5 }
-@media (max-width: 760px) {
-  .analytics-banner:not([hidden]) { display: grid; gap: 14px; padding: 14px; font-size: .875rem }
-  .analytics-banner button { padding-inline: 6px; font-size: inherit }
 }
