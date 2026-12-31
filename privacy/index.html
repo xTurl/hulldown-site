@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=e50104058a85" sizes="180x180">
   <link rel="stylesheet" href="../css/style.css?v=bfe4158a5c34">
   <link rel="stylesheet" href="privacy.css?v=b30ebaa86938">
-  <script defer src="../js/i18n.js?v=864d8f31ea4f"></script>
+  <script defer src="../js/i18n.js?v=be86b45de826"></script>
   <script defer src="privacy.js?v=8c524c394928"></script>
 </head>
 <body class="policy" data-title="privacyTitle" data-description="privacyDescription" id="top">
@@ -44,7 +44,7 @@
   <main class="wrap">
     <a class="under" data-page="../index.html" href="../index.html"><svg class="arrow-left" aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="returnHome">Back to Hulldown</span></a>
     <div class="page-title">
-      <p class="kicker">Hulldown &nbsp;/&nbsp; <time datetime="2026-12-30">30.12.2026</time></p>
+      <p class="kicker">Hulldown &nbsp;/&nbsp; <time datetime="2026-12-31">31.12.2026</time></p>
       <h1 data-i18n="privacy">Privacy policy</h1>
       <p class="lead" lang="en">Your replays stay on your computer. Here’s what goes online when you browse or check your stats, and how coaching differs between versions.</p>
       <p class="lead" lang="pl">Powtórki zostają u Ciebie. Sprawdź, jakie dane trafiają do usług online, gdy odwiedzasz stronę lub pobierasz statystyki, i jak działa trener w różnych wersjach.</p>
@@ -55,10 +55,11 @@
         <a href="#controller"><span aria-hidden="true">01</span><span data-i18n="controller">Controller and contact</span></a>
         <a href="#web"><span aria-hidden="true">02</span><span data-i18n="web">Website</span></a>
         <a href="#app"><span aria-hidden="true">03</span><span data-i18n="app">Desktop app</span></a>
-        <a href="#providers"><span aria-hidden="true">04</span><span data-i18n="providers">Coaching and older versions</span></a>
-        <a href="#retention"><span aria-hidden="true">05</span><span data-i18n="retention">Storage and deletion</span></a>
-        <a href="#transfers"><span aria-hidden="true">06</span><span data-i18n="transfers">Service providers</span></a>
-        <a href="#rights"><span aria-hidden="true">07</span><span data-i18n="rights">Your rights</span></a>
+        <a href="#wg"><span aria-hidden="true">04</span><span data-i18n="wg">Optional Wargaming connection</span></a>
+        <a href="#providers"><span aria-hidden="true">05</span><span data-i18n="providers">Coaching and older versions</span></a>
+        <a href="#retention"><span aria-hidden="true">06</span><span data-i18n="retention">Storage and deletion</span></a>
+        <a href="#transfers"><span aria-hidden="true">07</span><span data-i18n="transfers">Service providers</span></a>
+        <a href="#rights"><span aria-hidden="true">08</span><span data-i18n="rights">Your rights</span></a>
       </aside>
       <div>
         <section id="controller">
@@ -84,8 +85,23 @@
           <p lang="pl"><strong>Połączenia z internetem.</strong> Aby pobrać publiczne statystyki, aplikacja przekazuje identyfikatory kont lub wyszukiwany nick do <a href="https://legal.eu.wargaming.net/en/privacy-policy/">Wargaming</a>. Z Wargaming może też pobierać informacje o pojazdach, regionalne wiadomości oraz ikony wyposażenia i atutów. Zalecenia dotyczące wyposażenia i załogi są zapisane w aplikacji. Wartości oczekiwane dla WN8 pobiera z XVM, a dla WNX z Tomato.gg. Przy sprawdzaniu aktualizacji podaje GitHubowi wersję aplikacji. Każdy z tych dostawców widzi adres IP połączenia. Bez internetu część danych może być niepełna.</p>
           <p lang="pl"><strong>Diagnostyka.</strong> Domyślnie działa lokalny dziennik. Zapisuje godziny, nazwy ekranów, kody operacji i liczniki, które pomagają wyjaśnić problemy. Podczas pracy aplikacja ogranicza dziennik do 1800 wpisów z ostatnich siedmiu dni. Możesz włączyć dodatkowe szczegóły na 15 minut. W Ustawieniach w sekcji Diagnostyka możesz wyczyścić dziennik, wyłączyć rejestrowanie lub podejrzeć i zapisać raport TXT. Aplikacja nie wysyła go automatycznie. Przejrzyj go przed udostępnieniem w prywatnej wiadomości.</p>
         </section>
+        <section id="wg">
+          <h2><span aria-hidden="true">04</span><span data-i18n="wg">Optional Wargaming connection</span></h2>
+          <p lang="en"><strong>Your choice.</strong> Starting with 1.17.0, you can connect your World of Tanks account in Settings. You can still review replays, compare earnings and set manual credit goals without connecting. Sign-in takes place on the <a href="https://legal.wargaming.net/en/user-documents/privacy/privacy-policy/view">Wargaming</a> website in your browser. Your password and verification codes stay with WG.</p>
+          <p lang="en"><strong>Permissions.</strong> WG grants the permissions shown on its confirmation screen as a group. You cannot select individual fields. Hulldown checks the account ID and requests credits, gold, bonds, Free XP, Premium status and expiry, garage vehicles and personal reserves including counts, status and expiry. It skips contacts, private clan data, mission progress and phone link status. Cancel if the scope is too broad for you.</p>
+          <p lang="en"><strong>Connection.</strong> WG returns an access token through a temporary address on this computer. The return URL may remain in browser history. Never share it, your token or your session file. The app contacts WG directly to refresh these figures and to end the session. The developer receives no copy. The wallet, garage and reserves stay in memory during the connection. A failed refresh can leave the last reading on screen.</p>
+          <p lang="en"><strong>Session length.</strong> By default the app keeps the token in memory until you quit or it expires. It requests up to 24 hours and attempts to revoke access on normal exit. If you choose to remember the connection and secure system storage is available, the app encrypts the account, token and expiry in <code>wg-session.bin</code> for up to seven days. It checks expiry again on startup.</p>
+          <p lang="en"><strong>Disconnect.</strong> In Settings, choose <strong>Disconnect WG</strong>. Hulldown clears the current connection, attempts to delete the saved session and asks WG to revoke access. If revocation is unconfirmed, end the application session under Sessions in WG Account Management. Your browser stays signed in. Battle history, manual balances and credit goals stay on this computer.</p>
+          <p lang="en"><strong>Balance history is off by default.</strong> If enabled separately, the app records credit balances, sync times, account ID and region in the unencrypted local <code>cache.db</code> to compare changes with battle earnings. It keeps the last 30 local calendar days, removing older readings when the database opens or history is read or updated. Disconnecting pauses recording. Reconnecting resumes it. To disable recording and delete this player’s readings, open Economy, choose Balance and select <strong>Stop and erase history</strong>. Older backups may retain copies.</p>
+          <p lang="pl"><strong>Twój wybór.</strong> Od wersji 1.17.0 w Ustawieniach możesz połączyć konto World of Tanks. Bez połączenia nadal możesz analizować powtórki, porównywać zarobki i ręcznie ustawiać cele finansowe. Logujesz się na stronie <a href="https://legal.wargaming.net/pl/user-documents/privacy/privacy-policy/view">Wargaming</a> w swojej przeglądarce. Hasło i kody weryfikacyjne podajesz wyłącznie WG.</p>
+          <p lang="pl"><strong>Uprawnienia.</strong> WG przyznaje łącznie wszystkie uprawnienia widoczne na ekranie zgody. Nie możesz wybrać pojedynczych pól. Hulldown sprawdza identyfikator konta i pobiera saldo kredytów, złoto, obligacje, wolne PD, status i termin ważności konta premium, pojazdy w garażu oraz rezerwy osobiste wraz z liczbą, stanem i terminem ważności. Pomija kontakty, prywatne dane klanu, postęp misji i informację o powiązaniu telefonu. Jeśli zakres jest zbyt szeroki, możesz anulować logowanie.</p>
+          <p lang="pl"><strong>Połączenie.</strong> WG przekazuje token dostępu przez tymczasowy adres na tym komputerze. Adres powrotu może zostać w historii przeglądarki. Nigdy nie udostępniaj tego adresu, tokenu ani pliku sesji. Aplikacja łączy się bezpośrednio z WG, aby odświeżać dane i zakończyć sesję. Autor aplikacji nie otrzymuje kopii danych. Portfel, garaż i rezerwy pozostają w pamięci na czas połączenia. Po nieudanym odświeżeniu możesz nadal widzieć ostatni odczyt.</p>
+          <p lang="pl"><strong>Czas trwania sesji.</strong> Domyślnie token pozostaje w pamięci do zamknięcia aplikacji lub wygaśnięcia sesji. Hulldown prosi o dostęp na maksymalnie 24 godziny i przy normalnym zamknięciu próbuje go unieważnić. Jeśli wybierzesz zapamiętanie połączenia i system udostępnia bezpieczny magazyn kluczy, aplikacja szyfruje dane konta, token i termin ważności w pliku <code>wg-session.bin</code> na maksymalnie siedem dni. Przy uruchomieniu ponownie sprawdza ważność sesji.</p>
+          <p lang="pl"><strong>Odłączenie.</strong> W Ustawieniach wybierz <strong>Odłącz konto WG</strong>. Hulldown zamyka połączenie, próbuje usunąć zapisaną sesję i prosi WG o unieważnienie dostępu. Jeśli WG tego nie potwierdzi, zakończ sesję aplikacji w sekcji Sesje w zarządzaniu kontem Wargaming. Przeglądarka pozostaje zalogowana. Historia bitew, ręcznie wpisane saldo i cele finansowe zostają na komputerze.</p>
+          <p lang="pl"><strong>Historia salda jest domyślnie wyłączona.</strong> Jeśli włączysz ją osobno, aplikacja zapisuje saldo kredytów, czas synchronizacji, identyfikator konta i region w lokalnej, nieszyfrowanej bazie <code>cache.db</code>, aby porównać zmiany z zarobkami z bitew. Zachowuje ostatnie 30 dni kalendarzowych według czasu lokalnego. Usuwa starsze odczyty przy otwieraniu bazy, odczycie lub aktualizacji historii. Odłączenie konta wstrzymuje zapis, a ponowne połączenie go wznawia. Aby zatrzymać zapis i usunąć odczyty gracza, w Ekonomii otwórz Saldo i wybierz <strong>Wyłącz i usuń historię</strong>. Starsze kopie zapasowe mogą nadal zawierać te dane.</p>
+        </section>
         <section id="providers">
-          <h2><span aria-hidden="true">04</span><span data-i18n="providers">Coaching and older versions</span></h2>
+          <h2><span aria-hidden="true">05</span><span data-i18n="providers">Coaching and older versions</span></h2>
           <p lang="en"><strong>Local coach.</strong> From version 1.13.0, battle reviews, training drills, tank tips and weekly reports use rules on your computer. Coaching sends no statistics to AI providers. It does not create an installation ID, check quotas or use a saved key.</p>
           <p lang="en"><strong>Shared analysis has ended.</strong> Hulldown’s Cloudflare Worker and its usage database have been deleted. Older versions that relied on this service can no longer generate shared reports.</p>
           <p lang="en"><strong>Older releases, including 1.12.2.</strong> If you saved a personal Claude key, opening Coach can send statistics directly to Anthropic. These can include damage, kills, survival, credits, ratings, map and tank names, results, trends and a highlighted battle’s ID and time. <a href="https://platform.claude.com/docs/en/about-claude/pricing">API charges</a> may apply. Avoid those features in older versions if you do not want online requests. On systems without secure storage the old key may be readable on disk.</p>
@@ -94,7 +110,7 @@
           <p lang="pl"><strong>Starsze wydania, w tym 1.12.2.</strong> Jeśli masz zapisany własny klucz Claude, otwarcie zakładki Coach może wysłać statystyki bezpośrednio do Anthropic. Mogą to być obrażenia, zniszczenia, przeżywalność, kredyty, oceny, nazwy map i pojazdów, wyniki, trendy oraz identyfikator i czas wyróżnionej bitwy. Mogą obowiązywać <a href="https://platform.claude.com/docs/en/about-claude/pricing">opłaty za API</a>. Aby uniknąć zapytań online, pomiń te funkcje w starszych wersjach. Bez systemowej ochrony kluczy stary klucz może być czytelny na dysku.</p>
         </section>
         <section id="retention">
-          <h2><span aria-hidden="true">05</span><span data-i18n="retention">Storage and deletion</span></h2>
+          <h2><span aria-hidden="true">06</span><span data-i18n="retention">Storage and deletion</span></h2>
           <p lang="en"><strong>On your PC.</strong> Local data remains until you remove it or the app replaces it. From version 1.13.0, <strong>Settings → Data &amp; privacy</strong> lets you remove a legacy Claude key. Save to confirm. Clearing downloaded Wargaming data keeps your reports and battles. In older versions, clearing the cache can delete reports.</p>
           <p lang="en">To remove all profiles, settings, installation ID and history, close Hulldown and delete only its app data folder. The usual locations are <code>%APPDATA%&#92;hulldown</code> on Windows and <code>~/.config/hulldown</code> on Linux. Keep your game and replays folders. Delete exported TXT reports separately from wherever you saved them.</p>
           <p lang="en"><strong>Online.</strong> The deleted database held daily counters by installation ID and feature, without prompts or responses. Local deletion does not clear provider logs. Privacy messages are kept as needed to resolve your request and meet legal obligations or handle claims.</p>
@@ -104,7 +120,7 @@
           <p lang="pl"><strong>Online.</strong> Usunięta baza zawierała dzienne liczniki według identyfikatora instalacji i funkcji. Nie zapisywała treści zapytań ani odpowiedzi. Usunięcie danych lokalnych nie kasuje logów usługodawców. Wiadomości w sprawach prywatności przechowuję tak długo, jak wymaga tego obsługa zgłoszenia, obowiązki prawne lub dochodzenie i obrona roszczeń.</p>
         </section>
         <section id="transfers">
-          <h2><span aria-hidden="true">06</span><span data-i18n="transfers">Service providers</span></h2>
+          <h2><span aria-hidden="true">07</span><span data-i18n="transfers">Service providers</span></h2>
           <p lang="en">Service providers can process data outside the European Economic Area, including in the US. Depending on the service and applicable terms, safeguards can include an adequacy decision or standard contractual clauses. For details or a copy of applicable safeguards, contact me privately on Discord.</p>
           <p lang="en">For requests made in older releases, see the data policies of <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare Workers AI</a> and <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic</a>.</p>
           <p lang="en">See also the privacy and data handling terms of <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://discord.com/privacy">Discord</a>.</p>
@@ -113,7 +129,7 @@
           <p lang="pl">Zobacz też zasady przetwarzania danych w serwisach <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> i <a href="https://discord.com/privacy">Discord</a>.</p>
         </section>
         <section id="rights">
-          <h2><span aria-hidden="true">07</span><span data-i18n="rights">Your rights</span></h2>
+          <h2><span aria-hidden="true">08</span><span data-i18n="rights">Your rights</span></h2>
           <p lang="en">Where applicable, you can request access, correction, erasure, restriction or portability of your data. You can object to processing based on legitimate interests and withdraw consent at any time. You may lodge a complaint with the Polish data protection authority (UODO) or <a href="https://www.edpb.europa.eu/about-edpb/our-members_en">your local supervisory authority</a>.</p>
           <p lang="en">For a request about data handled by Hulldown, contact Krzysztof by private message on the project Discord. I may need enough information to locate the relevant record. Never send your password or API key.</p>
           <p lang="pl">W przypadkach określonych w RODO możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania lub przeniesienia. Możesz wnieść sprzeciw wobec przetwarzania opartego na prawnie uzasadnionym interesie i w każdej chwili wycofać zgodę. Masz prawo złożyć skargę do Prezesa UODO lub <a href="https://www.edpb.europa.eu/about-edpb/our-members_pl">właściwego organu nadzorczego w swoim kraju</a>.</p>

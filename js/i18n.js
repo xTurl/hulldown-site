@@ -90,6 +90,9 @@ const text = {
   controller: ["Controller and contact","Administrator i kontakt"],
   web: ["Website","Strona internetowa"],
   app: ["Desktop app","Aplikacja komputerowa"],
+  wg: ["Optional Wargaming connection", "Opcjonalne połączenie z Wargaming"],
+  qWG: ["What does connecting my WG account add?", "Co daje połączenie konta WG?"],
+  aWG: ["You can track a purchase from your latest WG balance, compare vehicles in your garage and see active reserves in Monitor. Local earnings reports and manual goals work without signing in. WG grants broader access than the app uses. Check the permissions, session length and deletion options in the privacy policy.", "Możesz śledzić postęp zakupu na podstawie salda z WG, porównać pojazdy w garażu i zobaczyć aktywne rezerwy w Monitorze. Raporty zarobków i ręczne cele działają bez logowania. WG przyznaje szerszy dostęp, niż wykorzystuje aplikacja. Zakres uprawnień, czas trwania sesji i sposób usuwania danych znajdziesz w polityce prywatności."],
   providers: ["Coaching and older versions", "Trener i starsze wersje"],
   retention: ["Storage and deletion","Przechowywanie i usuwanie"],
   transfers: ["Service providers","Dostawcy usług"],
@@ -200,7 +203,7 @@ function setLanguage(lang, remember = false) {
       try { history.replaceState(null, '', url); } catch { /* Restricted file URL */ }
     }
   }
-  document.querySelectorAll('[data-page]').forEach(a => { a.href = a.dataset.page + '?lang=' + lang; });
+  document.querySelectorAll('[data-page]').forEach(a => { a.href = a.dataset.page + '?lang=' + lang + (a.dataset.section ? '#' + a.dataset.section : ''); });
   document.documentElement.lang = lang;
   document.title = t(document.body.dataset.title || 'title');
   const description = t(document.body.dataset.description || 'description');
