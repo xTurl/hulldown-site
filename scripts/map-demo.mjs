@@ -55,6 +55,7 @@ export function redshireDemo(gameDir) {
   const require = createRequire(join(app, 'package.json'));
   const load = require('jiti').createJiti(import.meta.url, { fsCache: false });
   const { withMap } = load(join(app, 'src/main/services/spatial/map-files.ts'));
+  const { localSetupIcons } = load(join(app, 'src/main/services/game-icons.ts'));
   const { ridgeAt } = load(join(app, 'src/main/services/spatial/analysis.ts'));
   const { battleLesson } = load(join(app, 'src/main/coach/replay-coach.ts'));
   const { translator } = load(join(app, 'src/shared/i18n/index.ts'));
@@ -127,7 +128,7 @@ export function redshireDemo(gameDir) {
     const { replayTimeline } = load(join(app, 'src/shared/utils/replay-timeline.ts'));
     const { focus } = replayTimeline(map);
     assert(focus.support?.hit?.time === 262 && focus.maneuver, 'Expected a retreat before the IS-7 hit');
-    return { map, rgba: Buffer.from(background).toString('base64'),
+    return { map, icons: localSetupIcons(join(gameDir, 'replays')), rgba: Buffer.from(background).toString('base64'),
       zoom: zoomBackground && Buffer.from(zoomBackground).toString('base64'), reports };
   });
 }

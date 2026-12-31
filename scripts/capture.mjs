@@ -1,4 +1,4 @@
-// Run after building Hulldown. No Electron, real accounts or API requests. Optional WOT_DIR enables the map report.
+// Run after building Hulldown. WOT_DIR enables map reports and original equipment and crew icons.
 import { createRequire } from 'node:module';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
@@ -18,7 +18,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const images = new Map();
 const icons = process.env.SETUP_ICONS_FILE
-  ? JSON.parse(await readFile(process.env.SETUP_ICONS_FILE, 'utf8')) : {};
+  ? JSON.parse(await readFile(process.env.SETUP_ICONS_FILE, 'utf8')) : demo?.icons;
 async function captureLanguage(lang) {
   const pl = lang === 'pl';
   const label = (en, polish) => pl ? polish : en;
@@ -37,7 +37,7 @@ async function captureLanguage(lang) {
     return route.fulfill({ path: join(build, pathname) });
   });
   await page.clock.install({ time: new Date('2026-03-19T20:00:00Z') });
-  await page.addInitScript(setupDemo, { session: globalThis.sampleSession, lang, icons });
+  await page.addInitScript(setupDemo, { session: globalThis.sampleSession, lang, icons: icons ?? {} });
   const open = async path => {
     await page.goto('about:blank');
     await page.goto('https://renderer.invalid/index.html#' + path);
@@ -91,11 +91,26 @@ async function captureLanguage(lang) {
     await open('/compare?a=1&b=2');
     await capture('compare', label('Avg blocked', 'Śr. zablokowane'));
 
-    await page.setViewportSize({ width: 1360, height: 1060 });
-    await open('/tanks/60225?tab=setup');
-    await main.locator('.guide .sample').first().waitFor();
-    await capture('equipment', label('Crew training order', 'Kolejność szkolenia załogi'));
-    await page.setViewportSize({ width: 1360, height: 880 });
+    if (icons) {
+      await page.setViewportSize({ width: 1360, height: 1060 });
+      await open('/tanks/60225?tab=setup');
+      await main.locator('.guide .sample').first().waitFor();
+      const slots = main.locator('.guide .builds li, .guide .matrix tbody :is(th, td)');
+      await slots.locator('img').first().waitFor();
+      const count = await slots.evaluateAll(async cells => {
+        await Promise.all(cells.map(cell => {
+          const icon = cell.querySelector('img');
+          if (!icon?.src.startsWith('data:image/png;base64,')) {
+            throw Error('Missing WoT icon for ' + cell.textContent.trim());
+          }
+          return icon.decode();
+        }));
+        return cells.length;
+      });
+      console.log(lang, count, 'WoT icons verified');
+      await capture('equipment', label('Crew training order', 'Kolejność szkolenia załogi'));
+      await page.setViewportSize({ width: 1360, height: 880 });
+    }
 
     await open('/coach');
     await capture('coach', label('Plan your retreat', 'Zaplanuj odwrót'));

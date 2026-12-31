@@ -19,9 +19,9 @@ CHROME_PATH=/usr/bin/chromium node scripts/capture.mjs ../Hulldown/.vite/rendere
 
 If Playwright Core is already installed elsewhere, install only Sharp and set `PLAYWRIGHT_PATH` to the absolute path of its package directory. The renderer path above is the default when the repositories are siblings.
 
-Each capture produces a lossless WebP for the gallery and a matching PNG fallback. Commit both formats together. The script opens the built renderer in Chromium with a fictional account and blocks requests outside the local bundle. The default run captures eighteen views in English and Polish and keeps the three existing map reports. Set `SCREENSHOT_DIR` to preview changes outside the public gallery.
+Each capture produces a lossless WebP for the gallery and a matching PNG fallback. Commit both formats together. The script opens the built renderer in Chromium with a fictional account and blocks requests outside the local bundle. The default run captures seventeen views in English and Polish and keeps the existing equipment guide and three map reports. Set `SCREENSHOT_DIR` to preview changes outside the public gallery.
 
-The Bourrasque guide reads the equipment statistics and crew plan from the renderer. To show the in-game icons, set `SETUP_ICONS_FILE` to the path of a local JSON object matching the app's `getSetupIcons()` result (icon keys mapped to PNG data URLs). Otherwise the guide shows its offline symbols. Keep the icon file outside the site repository.
+With `WOT_DIR` set, the Bourrasque guide uses Hulldown’s own reader to load equipment, role and perk icons from local game packages. The script checks that every displayed icon loads before saving the gallery. You can also supply `SETUP_ICONS_FILE` to refresh the guide from a local JSON object matching the app's `getSetupIcons()` result (icon keys mapped to PNG data URLs). Keep that file outside the site repository.
 
 ### Coach on the map
 
