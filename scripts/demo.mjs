@@ -208,8 +208,54 @@ export function setupDemo({ session, lang, icons }) {
     [28, 16, 423256], [25, 14, 242326], [22, 11, 43567], [19, 12, 33476],
     [17, 10, -46207], [14, 8, 67623], [11, 6, 43602], [8, 4, 19894],
   ];
+  // Use one fictional balance for the wallet, Monitor and purchase planner.
+  const credits = 4880000;
+  const snapshot = {
+    syncedAt: now, credits, gold: 1250, bonds: 8210, freeXp: 62400,
+    isPremium: true, premiumUntil: now + 18 * day,
+    garage: tanks.map(t => ({ id: t.tankId, name: t.name })),
+    reserves: [
+      { id: 1, count: 1, credits: true, state: 'ACTIVE', expires: now + 35 * 60000,
+        label: pl ? '+50% do kredytów za bitwę na 1 godz.' : '+50% to credits earned in battle for 1 hour' },
+      { id: 2, count: 12, credits: false, state: 'INACTIVE', expires: null,
+        label: pl ? '+100% do PD za bitwę na 1 godz.' : '+100% to Combat XP for 1 hour' },
+    ],
+  };
+  const vehicles = tanks.map((t, i) => {
+    const [battles, wins, net] = recent[i];
+    const seconds = battles * 425;
+    return { key: t.name, name: t.name, type: t.type, tankId: t.tankId, tier: t.tier, premium: t.isPremium,
+      battles, wins, net, timed: battles, timedNet: net, seconds, average: Math.round(net / battles),
+      hourly: Math.round(net * 3600 / seconds), profitable: Math.min(battles, wins + 3),
+      wn8: 2101 - i * 80, wnx: 2319 - i * 80, wnxRated: battles, median: Math.round(net / battles * .88),
+      gross: net + battles * 36000, repairs: battles * 14000, ammo: battles * 18000,
+      consumables: battles * 4000, detailed: battles, unsplit: 0 };
+  });
+  const sum = key => vehicles.reduce((n, vehicle) => n + vehicle[key], 0);
+  const economyTotals = { best: 112850, worst: -68250, median: 4890, winNet: 18570, lossNet: -12360,
+    battles: sum('battles'), timed: sum('timed'), net: sum('net'), gross: sum('gross'),
+    profitable: sum('profitable'), average: Math.round(sum('net') / sum('battles')),
+    hourly: Math.round(sum('net') * 3600 / sum('seconds')), detailed: sum('battles'), ammo: sum('ammo'),
+    repairs: sum('repairs'), consumables: sum('consumables'), unsplit: 0 };
+  const activeDays = days.filter(d => d.startedAt > now - day * 30).reverse();
+  if (activeDays.reduce((n, d) => n + d.netCredits, 0) !== economyTotals.net ||
+      activeDays.reduce((n, d) => n + d.battles, 0) !== economyTotals.battles) {
+    throw Error('The sample tank and daily earnings must agree.');
+  }
+  const readings = [{ at: activeDays[0].startedAt, credits: 0, net: 0, battles: 0 }];
+  for (const [i, d] of activeDays.entries()) {
+    const other = i === 9 ? -250000 : i === 15 ? 50000 : 0;
+    readings.push({ at: d.endedAt, credits: readings.at(-1).credits + d.netCredits + other,
+      net: d.netCredits, battles: d.battles });
+  }
+  const openingBalance = credits - readings.at(-1).credits;
+  for (const r of readings) r.credits += openingBalance;
   window.api = {
-    getAppVersion: async () => '1.16.0', getConfig: async () => cfg, getWhatsNew: async () => ({ show: false }), detectAllPlayers: async () => [],
+    wgAccount: async () => ({ linked: true, expiresAt: now + day, snapshot }),
+    creditGoals: async () => ({ vehicles, premiumBattleAt: null, plan: { goals: [{ id: 1, name: 'Centurion AX', target: 6100000 }],
+      monitor: 1, opening: 0, since: 0, balance: credits, battles: 0, net: 0 } }),
+    creditHistory: async () => ({ enabled: true, readings }),
+    getAppVersion: async () => '1.17.0', getConfig: async () => cfg, getWhatsNew: async () => ({ show: false }), detectAllPlayers: async () => [],
     checkForUpdates: async () => null,
     scanReplays: async () => ({ added: 0, skipped: results.length, errors: 0, backfilled: 0 }),
     getTankList: async () => tanks,
@@ -252,7 +298,8 @@ export function setupDemo({ session, lang, icons }) {
         rawFrags: 14705 + i * 12, rawSurvived: account.survived_battles - (15 - i) * 4, rawSpotted: account.spotted - (15 - i) * 18, rawDroppedCp: 6512 + i * 4 })),
     getRecentStats: async () => ({ battles: 1000, wn8: 2017, wnx: 2245 }),
     getNews: async () => news,
-    getEconomy: async daysBack => days.filter(d => !daysBack || d.startedAt > now - day * daysBack).reverse(),
+    getEconomy: async () => ({ vehicles, totals: economyTotals, previous: null, tanks: vehicles, days: activeDays,
+      tiers: [], damage: [], distribution: [] }),
     getSessions: async (limit = 30) => days.slice(0, limit),
     getTankRecentStats: async () => tanks.map((t, i) => {
       const [battles, wins, netCredits] = recent[i];

@@ -65,8 +65,24 @@ async function captureLanguage(lang) {
 
     await open('/analytics');
     await capture('sessions', label('2,146', '2146'));
-    await button(label('Economy', 'Ekonomia')).click();
-    await capture('economy', label('Net credits by active day', 'Kredyty netto w dniach gry'));
+    await page.setViewportSize({ width: 1360, height: 1100 });
+    await open('/economy');
+    await capture('economy', label('WG wallet', 'Portfel WG'));
+    await page.setViewportSize({ width: 1360, height: 880 });
+    await main.locator('.wg-wallet .figures button').first().click();
+    await main.locator('dialog[open]').waitFor();
+    await capture('garage', 'Progetto 46');
+    await open('/economy?tab=balance');
+    await capture('balance', label('First reading', 'Pierwszy odczyt'));
+    await page.setViewportSize({ width: 1360, height: 1000 });
+    await open('/economy?tab=goals');
+    await capture('goals', 'Centurion AX');
+    await open('/economy');
+    await main.locator('.page-head .tabs button').nth(1).click();
+    await capture('earnings', 'Progetto 46');
+    await main.locator('.page-head .tabs button').nth(2).click();
+    await capture('expenses', label('Expenses by vehicle', 'Wydatki według pojazdu'));
+    await page.setViewportSize({ width: 1360, height: 880 });
     await open('/tanks');
     await capture('tanks_stats', 'Leopard 1');
     await button(label('Recent', 'Ostatnie')).click();

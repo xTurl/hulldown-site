@@ -227,7 +227,11 @@ dd { font: 800 clamp(2rem, 3.4vw, 3.05rem)/1.05 var(--head); letter-spacing: -.0
 #prev svg, #previousView svg { transform: rotate(180deg) }
 /* Application gallery */
 .gallery { padding-block: clamp(58px, 7vw, 106px) }
-.gallery h2, .setup h2 { margin: 14px 0 40px }
+.gallery-heading, .setup h2 { margin: 14px 0 40px }
+.gallery-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px }
+.gallery-heading .under { color: var(--accent); font-weight: 700 }
+.gallery-heading .under:hover { text-decoration: underline; text-underline-offset: 4px }
+.gallery-heading svg { width: 16px; height: 16px }
 .showcase { display: grid; grid-template-columns: 24% minmax(0, 1fr); align-items: start; gap: 5% }
 .view-nav { position: sticky; top: calc(var(--header) + 32px) }
 .choices { border-top: 1px solid var(--line) }
@@ -522,7 +526,7 @@ details[open] summary, summary:hover { color: var(--accent) }
   .setup { grid-template-columns: 45% 50%; gap: 5% }
   #guide { padding: 20px }
   li { gap: 12px; font-size: .93rem }
-  .gallery h2 { margin-bottom: 26px }
+  .gallery-heading { margin-bottom: 26px }
   .caption h3 { font-size: 1.67rem }
   .caption p { font-size: .92rem }
   .invite p { width: 50% }

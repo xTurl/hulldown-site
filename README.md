@@ -1,6 +1,6 @@
 # Hulldown website
 
-Open `index.html` in a browser. The site uses static HTML, CSS and JavaScript with no build step. Text and gallery entries live in `js/i18n.js`. The two languages share the example battles in `js/sample.js`.
+Open `index.html` in a browser. The site uses static HTML, CSS and JavaScript with no build step. Text and gallery entries live in `js/i18n.js`. The wallet, garage, reserves and credit history in the gallery are fictional. The two languages share the example battles in `js/sample.js`.
 
 ## Publish to GitHub Pages
 
@@ -19,13 +19,13 @@ CHROME_PATH=/usr/bin/chromium node scripts/capture.mjs ../Hulldown/.vite/rendere
 
 If Playwright Core is already installed elsewhere, install only Sharp and set `PLAYWRIGHT_PATH` to the absolute path of its package directory. The renderer path above is the default when the repositories are siblings.
 
-Each capture produces a lossless WebP for the gallery and a matching PNG fallback. Commit both formats together. The script opens the built renderer in Chromium with a fictional account and blocks requests outside the local bundle. The default run captures thirteen views in English and Polish and keeps the three existing map reports. Set `SCREENSHOT_DIR` to preview changes outside the public gallery.
+Each capture produces a lossless WebP for the gallery and a matching PNG fallback. Commit both formats together. The script opens the built renderer in Chromium with a fictional account and blocks requests outside the local bundle. The default run captures eighteen views in English and Polish and keeps the three existing map reports. Set `SCREENSHOT_DIR` to preview changes outside the public gallery.
 
 The Bourrasque guide reads the equipment statistics and crew plan from the renderer. To show the in-game icons, set `SETUP_ICONS_FILE` to the path of a local JSON object matching the app's `getSetupIcons()` result (icon keys mapped to PNG data URLs). Otherwise the guide shows its offline symbols. Keep the icon file outside the site repository.
 
 ### Coach on the map
 
-To refresh all sixteen views, set `WOT_DIR` to the WoT client folder containing `res/packages`. The app source defaults to the sibling Hulldown repository. Set `HULLDOWN_SOURCE` to use another checkout with its locked dependencies installed.
+To refresh all twenty-one views, set `WOT_DIR` to the WoT client folder containing `res/packages`. The app source defaults to the sibling Hulldown repository. Set `HULLDOWN_SOURCE` to use another checkout with its locked dependencies installed.
 
 ```sh
 WOT_DIR="/path/to/World of Tanks/eu" CHROME_PATH=/usr/bin/chromium node scripts/capture.mjs

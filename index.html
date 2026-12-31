@@ -19,11 +19,11 @@
   <link rel="icon" href="favicon.ico?v=b9fd337b2740" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg?v=4c2a0c04e34f" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=e50104058a85" sizes="180x180">
-  <link rel="stylesheet" href="css/style.css?v=bfe4158a5c34">
-  <script defer src="js/i18n.js?v=be86b45de826"></script>
+  <link rel="stylesheet" href="css/style.css?v=cf66007fc41c">
+  <script defer src="js/i18n.js?v=d16ea9cafdab"></script>
   <script defer src="js/sample.js?v=04130f11ee1f"></script>
   <script defer src="js/release.js?v=acb415af1233"></script>
-  <script defer src="js/main.js?v=4ab579893f6f"></script>
+  <script defer src="js/main.js?v=8d857b3e7a38"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" width="0" height="0">
@@ -31,6 +31,7 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14a2 2 0 0 0 2 2h15V7m0 5h-5v4h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="stats" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9m6 7V4m6 12v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="app" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -135,7 +136,10 @@
     <section class="wrap gallery" id="screenshots">
       <div id="features">
         <p class="kicker" data-i18n="navScreenshots">Inside the app</p>
-        <h2 data-i18n="gallery">Back in the garage</h2>
+        <div class="gallery-heading">
+          <h2 data-i18n="gallery">Back in the garage</h2>
+          <a class="under" href="#screenshots" data-view="goals"><span data-i18n="newGoals">New in 1.17.0 · Credit goals</span><svg aria-hidden="true"><use href="#chevron"/></svg></a>
+        </div>
       </div>
       <div class="showcase" id="battle-map">
         <div class="view-nav">
@@ -148,11 +152,11 @@
             <p id="viewInfo"></p>
           </div>
           <button class="preview" id="preview" aria-describedby="shot" data-label="open">
-            <img id="shot" width="1350" height="1080" loading="lazy" data-src="screenshots/timeline.webp?v=6ab3e370eb7e" alt="">
-            <noscript><img width="1350" height="1080" loading="lazy" src="screenshots/timeline.png?v=6ab3e370eb7e" alt="Redshire at 3:41. A white circle marks the E 50 M in C6 with 412 of 2,050 HP left. The amber STB-1 in F7 is your platoon mate, 96 m away."></noscript>
+            <img id="shot" width="1350" height="1080" loading="lazy" data-src="screenshots/timeline.webp?v=419c7c50c86b" alt="">
+            <noscript><img width="1350" height="1080" loading="lazy" src="screenshots/timeline.png?v=419c7c50c86b" alt="Redshire at 3:41. A white circle marks the E 50 M in C6 with 412 of 2,050 HP left. The amber STB-1 in F7 is your platoon mate, 96 m away."></noscript>
             <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </button>
-          <p class="note">Hulldown 1.16.0 · <span data-gallery-source>Sample data</span></p>
+          <p class="note">Hulldown 1.17.0 · <span data-gallery-source>Sample data</span></p>
         </div>
       </div>
     </section>
@@ -265,6 +269,11 @@
             <p data-i18n="a9">The map groups tanks by rows or columns based on team starting positions. Use Change split to switch. Coach can flag a loss of support within 150 m and suggest a nearby ally to regroup with. Check the terrain yourself before choosing a route.</p>
           </details>
           <details>
+            <summary data-i18n="qGoals">How many battles until I can buy my next tank?</summary>
+            <p data-i18n="aGoals">In Economy, choose Goals and enter the total price. Use a manual balance or connect WG. The planner uses your last 30 days of reports to estimate battles and play time for up to three vehicles. Pin a goal to Monitor to see how much you still need.</p>
+            <a class="under" href="#screenshots" data-view="goals" data-i18n="seeGoals">See the purchase planner</a>
+          </details>
+          <details>
             <summary data-i18n="qWG">What does connecting my WG account add?</summary>
             <p data-i18n="aWG">You can track a purchase from your latest WG balance, compare vehicles in your garage and see active reserves in Monitor. Local earnings reports and manual goals work without signing in. WG grants broader access than the app uses. Check the permissions, session length and deletion options in the privacy policy.</p>
             <a class="under" data-page="privacy/index.html" data-section="wg" href="privacy/index.html#wg" data-i18n="wg">Optional Wargaming connection</a>
@@ -339,7 +348,7 @@
       <button id="close" autofocus data-label="close">×</button>
     </div>
     <div class="scroll" tabindex="0"></div>
-    <p class="note">Hulldown 1.16.0 · <span data-gallery-source>Sample data</span></p>
+    <p class="note">Hulldown 1.17.0 · <span data-gallery-source>Sample data</span></p>
   </dialog>
 </body>
 </html>

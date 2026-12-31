@@ -75,6 +75,17 @@ try {
   await page.locator('[data-lang=en]').click();
   await shown('equipment.webp');
 
+  for (const file of ['economy', 'garage', 'earnings', 'expenses', 'goals', 'balance']) {
+    await page.selectOption('#mobileView', file);
+    await shown(file + '.webp');
+    const sizeOK = await page.locator('#shot').evaluate(img =>
+      img.naturalWidth === Number(img.getAttribute('width')) && img.naturalHeight === Number(img.getAttribute('height')));
+    assert(sizeOK, 'Wrong dimensions for ' + file);
+  }
+  await page.locator('.gallery-heading a').click();
+  await shown('goals.webp');
+  assert.match(await title.innerText(), /Centurion AX/);
+
   // A language switch must also invalidate any pending navigation.
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
   requested.clear();

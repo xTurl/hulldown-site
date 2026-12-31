@@ -44,6 +44,9 @@ markSection();
 
 // The chart and gallery use the same fictional session and per-tank history.
 const battles = globalThis.sampleSession;
+const polishMaps = { Mines: 'Kopalnie', Paris: 'Paryż', Cliff: 'Urwisko', Fjords: 'Fiordy',
+  Murovanka: 'Murowanka', Glacier: 'Lodowiec', Steppes: 'Step', Malinovka: 'Malinowka' };
+function mapLabel(map) { return currentLang === 'pl' ? polishMaps[map] ?? map : map; }
 let selectedBattle = battles.length - 1;
 let metric = 'damage';
 const number = value => value.toLocaleString(currentLang === 'pl' ? 'pl-PL' : 'en-US');
@@ -87,7 +90,7 @@ function showBattle(index) {
       <strong class="${won ? 'win' : 'loss'}">${t(won ? 'win' : 'loss')}</strong>
     </div>
     <h3>${tank}</h3>
-    <div class="location">${map}</div>
+    <div class="location">${mapLabel(map)}</div>
     <div class="score">
       <span>${t(metric + 'Tab')}</span>
       <b>${number(value)}</b>
@@ -114,7 +117,7 @@ function renderChart() {
     bar.style.setProperty('--value', amount(i) * 100 / limit + '%');
     bar.style.setProperty('--base', baseline(i) * 100 / limit + '%');
     bar.classList.toggle('above', amount(i) >= baseline(i));
-    bar.setAttribute('aria-label', [i + 1, tank, map, t(won ? 'win' : 'loss'),
+    bar.setAttribute('aria-label', [i + 1, tank, mapLabel(map), t(won ? 'win' : 'loss'),
       t(metric + 'Tab') + ' ' + number(amount(i))].join(', '));
   });
   showBattle(selectedBattle);
@@ -131,6 +134,10 @@ byId('next').onclick = () => showBattle(selectedBattle + 1);
 
 // Each battle page has a different height. Center the map on mobile at actual size.
 const screenshots = {
+  economy: { width: 1360, height: 1100 },
+  goals: { width: 1360, height: 1000 },
+  earnings: { width: 1360, height: 1000 },
+  expenses: { width: 1360, height: 1000 },
   timeline: { width: 1350, height: 1080, alt: 'timelineAlt', mapX: .29 },
   support: { width: 1350, height: 1075, alt: 'supportAlt', mapX: .29 },
   equipment: { width: 1360, height: 1060, alt: 'equipmentAlt' },
@@ -143,7 +150,8 @@ const zoom = new Image();
 zoom.id = 'zoom';
 const groups = [
   { key: 'groupBattle', icon: 'target', files: ['timeline', 'support', 'battle-map'] },
-  { key: 'groupStats', icon: 'stats', files: ['dashboard', 'sessions', 'wn8-lab', 'economy'] },
+  { key: 'groupStats', icon: 'stats', files: ['dashboard', 'sessions', 'wn8-lab'] },
+  { key: 'groupEconomy', icon: 'wallet', files: ['economy', 'garage', 'earnings', 'expenses', 'goals', 'balance'] },
   { key: 'groupTanks', icon: 'tank', files: ['equipment', 'tanks_stats', 'compare', 'tanks_credits'] },
   { key: 'groupTips', icon: 'learn', files: ['coach', 'drill-history', 'monitor', 'guides', 'news'] },
 ];
@@ -278,7 +286,7 @@ function displayView(index, src) {
   byId('preview').classList.toggle('map-report', !!frame?.mapX);
   shot.width = frame?.width ?? 1360;
   shot.height = frame?.height ?? 880;
-  shot.alt = frame ? t(frame.alt) : 'Hulldown · ' + local(name);
+  shot.alt = frame?.alt ? t(frame.alt) : 'Hulldown · ' + local(name);
   if (shot.getAttribute('src') !== src) shot.src = src;
   if (dialog.open) updateZoom();
 }
