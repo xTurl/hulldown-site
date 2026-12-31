@@ -43,7 +43,7 @@ The project copy of Excellence includes its own browser check. With Chrome or Ch
 CHROME_PATH=/usr/bin/chromium node .agents/skills/excellence/scripts/review.mjs "file://$PWD/index.html" /tmp/hulldown-review --widths 320,390,820,1280,1920,2560
 ```
 
-Run `CHROME_PATH=/usr/bin/chromium node scripts/check-gallery.mjs` to test gallery loading and keyboard navigation with delayed requests. Check both languages, the mobile menu and battle selection. The site has no analytics tag. Language choices are remembered locally after a manual selection. Check both versions of [the privacy notice](privacy/index.html) whenever providers, storage or consent flows change. The copy of the app license in [license.txt](license.txt) should match Hulldown’s LICENSE.
+Run `CHROME_PATH=/usr/bin/chromium node scripts/check-gallery.mjs` to test gallery loading and keyboard navigation with delayed requests. Check both languages, the mobile menu and battle selection. Language choices are remembered locally after a manual selection. Check both versions of [the privacy notice](privacy/index.html) whenever providers, storage or consent flows change. The copy of the app license in [license.txt](license.txt) should match Hulldown’s LICENSE.
 
 ## Fonts
 
@@ -61,3 +61,11 @@ With the same Chromium setup as above, check updates and failure cases offline o
 CHROME_PATH=/usr/bin/chromium node scripts/check-release.mjs
 CHROME_PATH=/usr/bin/chromium node scripts/share.mjs
 ```
+
+## Website analytics
+
+The consent bar works in local previews. Only `https://hulldown.app` loads Umami Cloud, and only after acceptance. The footer lets visitors withdraw consent or reopen the bar. Both pages share the choice in `hd-analytics-v1` when local storage is available.
+
+We send one page view per page load with consent, plus `download-windows`, `download-linux-appimage`, `download-linux-zip`, `github` and `discord` clicks. A fallback to a GitHub release counts as `github`. Download clicks do not confirm installation. Query strings and fragments are excluded.
+
+Run `CHROME_PATH=/usr/bin/chromium node scripts/check-analytics.mjs` to test with a simulated production origin and a stub tracker. All requests are intercepted locally.
