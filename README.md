@@ -43,7 +43,13 @@ The project copy of Excellence includes its own browser check. With Chrome or Ch
 CHROME_PATH=/usr/bin/chromium node .agents/skills/excellence/scripts/review.mjs "file://$PWD/index.html" /tmp/hulldown-review --widths 320,390,820,1280,1920,2560
 ```
 
-Run `CHROME_PATH=/usr/bin/chromium node scripts/check-gallery.mjs` to test gallery loading and keyboard navigation with delayed requests. Check both languages, the mobile menu and battle selection. The site has no analytics tag. Language choices are remembered locally after a manual selection. Check both versions of [the privacy notice](privacy/index.html) whenever providers, storage or consent flows change. The copy of the app license in [license.txt](license.txt) should match Hulldown’s LICENSE.
+Run `CHROME_PATH=/usr/bin/chromium node scripts/check-gallery.mjs` to test gallery loading and keyboard navigation with delayed requests. Check both languages, the mobile menu and battle selection. Language choices are remembered locally after a manual selection. Check both versions of [the privacy notice](privacy/index.html) whenever providers, storage or consent flows change. The copy of the app license in [license.txt](license.txt) should match Hulldown’s LICENSE.
+
+## Website analytics
+
+Before publishing, open [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) and choose **Manage site** for hulldown.app. Select **Enable with JS Snippet installation** and save with **Update**. Keep proxying enabled for aggregate traffic statistics. Verify that neither page contains an automatically injected beacon in the HTML response. Automatic injection runs independently of consent. The script policy on both pages allows the manual URL and blocks the currently used versioned injection URL as a fallback.
+
+On the public site, `js/analytics.js` loads the beacon after opt-in using the public site token. The footer allows withdrawal and the preference is shared across tabs. Run `CHROME_PATH=/usr/bin/chromium node scripts/check-analytics.mjs` to check both pages offline.
 
 ## Fonts
 
