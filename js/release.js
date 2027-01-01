@@ -31,10 +31,10 @@ function linkAsset(id, assets, tag, file, fallback) {
 async function loadRelease() {
   try {
     const response = await fetch('https://api.github.com/repos/xTurl/Hulldown-releases/releases/latest', {
-      credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(5000),
+      credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) return;
-    const { draft, prerelease, tag_name: tag, published_at, assets } = await response.json();
+    const { draft, prerelease, tag_name: tag, published_at, assets, body } = await response.json();
     if (draft !== false || prerelease !== false || typeof tag !== 'string' ||
       !/^v\d+\.\d+\.\d+$/.test(tag) || !Array.isArray(assets)) return;
     const published = new Date(published_at);
@@ -46,6 +46,13 @@ async function loadRelease() {
     linkAsset('appimage', assets, tag, linux + '.AppImage', 'findAppImage');
     linkAsset('linux', assets, tag, linux + '.zip', 'findLinux');
     document.getElementById('version').href = releasesUrl + '/tag/' + tag;
+    const unsigned = tag === 'v1.17.1' ||
+      (typeof body === 'string' && /^The Windows installer is unsigned\./m.test(body));
+    document.getElementById('unsignedWindows').hidden = !unsigned;
+    const checksums = assets.some(item => item?.name === 'SHA256SUMS' && item.state === 'uploaded' &&
+      Number.isSafeInteger(item.size) && item.size > 0);
+    document.getElementById('checksums').href = releasesUrl +
+      (checksums ? '/download/' + tag + '/SHA256SUMS' : '/tag/' + tag);
     const note = document.getElementById('releaseNote');
     note.hidden = tag !== 'v1.12.2';
     if (!note.hidden) {

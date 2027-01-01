@@ -300,6 +300,7 @@ dialog .note { padding: 10px 15px }
 .packages small { margin-left: auto; font-size: .83rem; white-space: nowrap }
 .release code { color: var(--fg); white-space: nowrap; font-family: var(--mono) }
 .release + .release { margin-top: 12px }
+.release a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
 .version {
   display: flex; width: fit-content; min-height: 44px; align-items: center; gap: .38em;
   font-size: .89rem; font-weight: 700; color: var(--accent); text-wrap: balance;

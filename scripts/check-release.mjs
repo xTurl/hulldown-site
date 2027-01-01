@@ -30,6 +30,8 @@ try {
   const linux = page.locator('#linux');
   const version = page.locator('#version');
   const note = page.locator('#releaseNote');
+  const unsigned = page.locator('#unsignedWindows');
+  const checksums = page.locator('#checksums');
   async function visit(response) {
     reply = response;
     const before = requests;
@@ -48,6 +50,8 @@ try {
   await visit({ json: release });
   assert.equal((await version.textContent()).trim(), 'Wersja 1.12.2 · 8 lipca 2026 · Lista zmian');
   assert.equal(await version.getAttribute('href'), base + '/tag/v1.12.2');
+  assert.equal(await checksums.getAttribute('href'), base + '/tag/v1.12.2');
+  assert(await unsigned.isHidden());
   assert.equal(await installer.getAttribute('href'), base + '/download/v1.12.2/Hulldown-Setup.exe');
   assert.match(await installer.textContent(), /143 MB/);
   assert.equal(await linux.getAttribute('href'), base + '/tag/v1.12.2');
@@ -95,7 +99,21 @@ try {
   assert.equal(await installer.getAttribute('href'), base + '/tag/v1.13.0');
   assert.equal(await linux.getAttribute('href'), base + '/download/v1.13.0/' + zip.name);
 
+  await visit({ json: { ...release, tag_name: 'v1.17.1', assets: [...release.assets,
+    { name: 'SHA256SUMS', state: 'uploaded', size: 282, browser_download_url: 'https://demo.invalid/' }] } });
+  assert.equal(await checksums.getAttribute('href'), base + '/download/v1.17.1/SHA256SUMS');
+  assert(await unsigned.isVisible());
+  assert.match(await unsigned.textContent(), /nie ma podpisu/);
+  await page.locator('[data-lang="en"]').click();
+  assert.match(await unsigned.textContent(), /unsigned/);
+  const patch = { ...release, tag_name: 'v1.17.2' };
+  await visit({ json: { ...patch, body: 'Release notes\r\n\r\nThe Windows installer is unsigned. Windows may show an unknown publisher.' } });
+  assert(await unsigned.isVisible());
+  assert.doesNotMatch(await unsigned.textContent(), /1\.17\.1/);
+  await visit({ json: { ...patch, body: 'The Windows installer has a verified Authenticode signature.' } });
+  assert(await unsigned.isHidden());
   await visit({ json: { ...release, tag_name: 'v2.0.0', published_at: '2027-01-01T01:00:00Z' } });
+  assert(await unsigned.isHidden());
   assert.equal((await version.textContent()).trim(), 'Wersja 2.0.0 · 1 stycznia 2027 · Lista zmian');
   assert.equal(await installer.getAttribute('href'), base + '/download/v2.0.0/Hulldown-Setup.exe');
   assert(await note.isHidden());
@@ -108,6 +126,7 @@ try {
     await visit(response);
     assert.equal(await installer.getAttribute('href'), base + '/latest/download/Hulldown-Setup.exe');
     assert.equal(await version.getAttribute('href'), base + '/latest');
+    assert.equal(await checksums.getAttribute('href'), base + '/latest');
     assert.equal(await linux.getAttribute('href'), base + '/latest');
     assert.equal(await appImage.getAttribute('href'), base + '/latest');
     assert.match(await version.textContent(), /Najnowsze wydanie/);

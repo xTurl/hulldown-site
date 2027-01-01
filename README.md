@@ -59,7 +59,7 @@ The local WOFF2 assets are subsets of Open Sans Regular, Bold and Condensed Extr
 
 Hulldown publishes a stable version tag with `Hulldown-Setup.exe`, `hulldown-linux-x64-<version>.AppImage`, `hulldown-linux-x64-<version>.zip` and `SHA256SUMS` to [Hulldown-releases](https://github.com/xTurl/Hulldown-releases/releases). The links follow the latest stable release. Each Linux format has a separate link and size. If a file is missing, its link opens the release page. Refresh the gallery version label only when you replace the screenshots.
 
-Near the download section, `js/release.js` requests GitHub's latest release once per page load. Sizes use decimal MB and the date uses UTC. Both downloads and the release notes share a tag. Missing or incomplete files link to that release. If the API is unavailable, the Windows link points to the latest installer and the Linux link opens the latest release. Only v1.12.2 displays its specific Claude key warning.
+Near the download section, `js/release.js` requests GitHub's latest release once per page load. Sizes use decimal MB and the date uses UTC. Downloads, checksums and release notes share a tag. Missing or incomplete files link to that release. If the API is unavailable, the Windows link points to the latest installer and the Linux and checksum links open the latest release. The Claude warning applies to v1.12.2. The unsigned installer notice appears for v1.17.1 and for releases whose notes include a line starting with `The Windows installer is unsigned.` Check both languages before publishing.
 
 With the same Chromium setup as above, check updates and failure cases offline or regenerate the social card after artwork changes.
 
